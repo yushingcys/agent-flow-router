@@ -2562,7 +2562,12 @@
         "vaquill#us/statutes/section/{act_id}/cross-state",
         "vaquill#us/statutes/section/{act_id}/definitions",
         "vaquill#us/statutes/section/{act_id}/related",
-        "vaquill#us/statutes/sections"
+        "vaquill#us/statutes/sections",
+        "xai#v1/videos/edits",
+        "xai#v1/videos/extensions",
+        "xai#v1/videos/grok-imagine-video",
+        "xai#v1/videos/grok-imagine-video-1.5",
+        "xai#v1/videos/grok-imagine-video-1.5-lite"
     ],
     "resources": [
         "agentline/phone-number",

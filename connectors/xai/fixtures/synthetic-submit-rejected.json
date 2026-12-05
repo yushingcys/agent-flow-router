@@ -1,0 +1,19 @@
+{
+    "name": "synthetic-submit-rejected",
+    "description": "Synthetic xAI rejected submit: HTTP 400 with flat code+error envelope settles as provider error DATA with zero usage.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 400,
+                "body": {
+                    "code": "Client specified an invalid argument",
+                    "error": "Invalid resolution for model grok-imagine-video"
+                }
+            }
+        }
+    ]
+}
