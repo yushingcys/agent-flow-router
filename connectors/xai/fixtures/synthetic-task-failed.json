@@ -1,0 +1,34 @@
+{
+    "name": "synthetic-task-failed",
+    "description": "Synthetic xAI task failure: poll returns status=failed on HTTP 200; lifecycle synthesizes HTTP 500 with zero usage.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "request_id": "c5f3220a-6766-42f6-f297-33749091606c"
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.origin}}/v1/videos/c5f3220a-6766-42f6-f297-33749091606c"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "status": "failed",
+                    "error": {
+                        "code": "generation_failed",
+                        "message": "Video generation failed upstream"
+                    }
+                }
+            }
+        }
+    ]
+}

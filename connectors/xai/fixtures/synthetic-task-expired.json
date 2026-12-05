@@ -1,0 +1,30 @@
+{
+    "name": "synthetic-task-expired",
+    "description": "Synthetic xAI expired task: poll returns status=expired on HTTP 200; lifecycle synthesizes HTTP 500 with zero usage.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "request_id": "d604331b-7877-4307-0308-44850102717d"
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.origin}}/v1/videos/d604331b-7877-4307-0308-44850102717d"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "status": "expired"
+                }
+            }
+        }
+    ]
+}

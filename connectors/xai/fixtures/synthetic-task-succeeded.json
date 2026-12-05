@@ -1,0 +1,53 @@
+{
+    "name": "synthetic-task-succeeded",
+    "description": "Synthetic happy xAI Grok Imagine Video chain: submit parks RUNNING with request_id, one pending poll tick, then terminal done poll with video.url, video.duration=6, respect_moderation=true, and authoritative usage.cost_in_usd_ticks ($0.84 = 6s at 720p on 1.5).",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "request_id": "a3d1008e-4544-40d4-d075-11527e794e4a"
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.origin}}/v1/videos/a3d1008e-4544-40d4-d075-11527e794e4a"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "status": "pending",
+                    "progress": 42
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.origin}}/v1/videos/a3d1008e-4544-40d4-d075-11527e794e4a"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "status": "done",
+                    "video": {
+                        "url": "https://vidgen.x.ai/xai-vidgen-bucket/xai-video-redacted.mp4",
+                        "duration": 6,
+                        "respect_moderation": true
+                    },
+                    "model": "grok-imagine-video-1.5",
+                    "usage": {
+                        "cost_in_usd_ticks": 8400000000
+                    },
+                    "progress": 100
+                }
+            }
+        }
+    ]
+}

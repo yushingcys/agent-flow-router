@@ -1,0 +1,49 @@
+{
+    "name": "synthetic-task-succeeded-no-usage",
+    "description": "Synthetic happy xAI chain without usage.cost_in_usd_ticks: exercises the derived-fold fallback across all five endpoints using video.duration=6.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "request_id": "b4e2119f-5655-41e5-e186-22638f805f5b"
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.origin}}/v1/videos/b4e2119f-5655-41e5-e186-22638f805f5b"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "status": "in_progress",
+                    "progress": 55
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.origin}}/v1/videos/b4e2119f-5655-41e5-e186-22638f805f5b"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "status": "done",
+                    "video": {
+                        "url": "https://vidgen.x.ai/xai-vidgen-bucket/xai-video-fallback.mp4",
+                        "duration": 6,
+                        "respect_moderation": true
+                    },
+                    "progress": 100
+                }
+            }
+        }
+    ]
+}

@@ -1,0 +1,30 @@
+{
+    "name": "synthetic-poll-failed",
+    "description": "Synthetic xAI transient poll 503: poll throws retriable error instead of abandoning an in-flight paid generation.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "request_id": "0937664e-0100-4630-3631-77183435040a"
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.origin}}/v1/videos/0937664e-0100-4630-3631-77183435040a"
+            },
+            "res": {
+                "status": 503,
+                "body": {
+                    "error": "Service temporarily unavailable"
+                }
+            }
+        }
+    ]
+}
