@@ -1,0 +1,30 @@
+{
+    "name": "synthetic-reddit-search",
+    "description": "SYNTHETIC happy chain for scrapecreators#v1/reddit/search modeled on docs.scrapecreators.com/openapi.json. Includes credits_charged and credits_remaining to verify consolidate settlement and balance stripping.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.url}}?query=ai+agents"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "success": true,
+                    "credits_remaining": 24999,
+                    "credits_charged": 1,
+                    "posts": [
+                        {
+                            "id": "1abcde",
+                            "title": "Building AI agents with MCP",
+                            "subreddit": "LocalLLaMA",
+                            "score": 142,
+                            "num_comments": 28
+                        }
+                    ],
+                    "after": "t3_1abcde"
+                }
+            }
+        }
+    ]
+}

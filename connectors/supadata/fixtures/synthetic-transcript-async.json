@@ -1,0 +1,61 @@
+{
+    "name": "synthetic-transcript-async",
+    "description": "SYNTHETIC async 202 -> active -> completed chain for supadata#v1/transcript AI fallback (6 credits precharged on 202).",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.url}}?url=https%3A%2F%2Fwww.tiktok.com%2F%40user%2Fvideo%2F123456&mode=generate"
+            },
+            "res": {
+                "status": 202,
+                "headers": {
+                    "x-billable-requests": "6"
+                },
+                "body": {
+                    "jobId": "job-supa-001"
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.origin}}/v1/transcript/job-supa-001"
+            },
+            "res": {
+                "status": 200,
+                "headers": {
+                    "x-billable-requests": "0"
+                },
+                "body": {
+                    "status": "active"
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.origin}}/v1/transcript/job-supa-001"
+            },
+            "res": {
+                "status": 200,
+                "headers": {
+                    "x-billable-requests": "0"
+                },
+                "body": {
+                    "status": "completed",
+                    "lang": "en",
+                    "availableLangs": ["en"],
+                    "content": [
+                        {
+                            "text": "Generated AI transcript text",
+                            "offset": 0,
+                            "duration": 4000,
+                            "lang": "en"
+                        }
+                    ]
+                }
+            }
+        }
+    ]
+}

@@ -1,0 +1,30 @@
+{
+    "name": "synthetic-transcript-sync",
+    "description": "SYNTHETIC sync 200 response for supadata#v1/transcript with native captions and x-billable-requests: 1.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.url}}?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DdQw4w9WgXcQ&lang=en"
+            },
+            "res": {
+                "status": 200,
+                "headers": {
+                    "x-billable-requests": "1"
+                },
+                "body": {
+                    "lang": "en",
+                    "availableLangs": ["en", "es"],
+                    "content": [
+                        {
+                            "text": "We're no strangers to love",
+                            "offset": 18800,
+                            "duration": 2000,
+                            "lang": "en"
+                        }
+                    ]
+                }
+            }
+        }
+    ]
+}

@@ -1,0 +1,27 @@
+{
+    "name": "synthetic-instagram-comments",
+    "description": "SYNTHETIC happy chain for scrapecreators#v2/instagram/post/comments without replies (1 credit).",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.url}}?url=https%3A%2F%2Fwww.instagram.com%2Freel%2FDOq6eV6iIgD"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "success": true,
+                    "credits_remaining": 24941,
+                    "credits_charged": 1,
+                    "comments": [
+                        {
+                            "id": "17890001",
+                            "text": "Great breakdown!",
+                            "user": { "username": "viewer1" }
+                        }
+                    ]
+                }
+            }
+        }
+    ]
+}

@@ -44,6 +44,7 @@ export const RECORDED_RES_HEADERS = [
     "x-api-units-cost-total-actual",
     "x-api-cache",
     "x-credits-charged",
+    "x-billable-requests",
 ] as const;
 
 export const zRecordedCall = z.object({

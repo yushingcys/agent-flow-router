@@ -1,0 +1,23 @@
+{
+    "name": "synthetic-transcript-206",
+    "description": "SYNTHETIC HTTP 206 transcript-unavailable response for supadata#v1/transcript (Supadata bills 1 credit for definitive lookup).",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.url}}?url=https%3A%2F%2Fwww.tiktok.com%2F%40user%2Fvideo%2F123456&mode=native"
+            },
+            "res": {
+                "status": 206,
+                "headers": {
+                    "x-billable-requests": "1"
+                },
+                "body": {
+                    "error": "transcript-unavailable",
+                    "message": "Transcript Unavailable",
+                    "details": "This video has no native captions. Use mode=auto or mode=generate."
+                }
+            }
+        }
+    ]
+}

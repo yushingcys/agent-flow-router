@@ -1,0 +1,26 @@
+{
+    "name": "synthetic-metadata",
+    "description": "SYNTHETIC happy chain for supadata#v1/metadata.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.url}}?url=https%3A%2F%2Fwww.tiktok.com%2F%40creator%2Fvideo%2F123456"
+            },
+            "res": {
+                "status": 200,
+                "headers": {
+                    "x-billable-requests": "1"
+                },
+                "body": {
+                    "platform": "tiktok",
+                    "type": "video",
+                    "id": "123456",
+                    "url": "https://www.tiktok.com/@creator/video/123456",
+                    "title": "Sample TikTok",
+                    "stats": { "views": 50000, "likes": 4200 }
+                }
+            }
+        }
+    ]
+}

@@ -1,0 +1,20 @@
+{
+    "name": "synthetic-unauthorized",
+    "description": "SYNTHETIC 401 unauthorized response from Supadata.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.url}}?url=https%3A%2F%2Fwww.tiktok.com%2F%40creator%2Fvideo%2F123456"
+            },
+            "res": {
+                "status": 401,
+                "body": {
+                    "error": "unauthorized",
+                    "message": "Unauthorized",
+                    "details": "Invalid or missing x-api-key header"
+                }
+            }
+        }
+    ]
+}

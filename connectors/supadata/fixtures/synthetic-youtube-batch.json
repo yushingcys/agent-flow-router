@@ -1,0 +1,43 @@
+{
+    "name": "synthetic-youtube-batch",
+    "description": "SYNTHETIC async 200 -> completed chain for supadata#v1/youtube/transcript/batch (2 credits).",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 200,
+                "headers": {
+                    "x-billable-requests": "2"
+                },
+                "body": {
+                    "jobId": "job-batch-001"
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.origin}}/v1/youtube/batch/job-batch-001"
+            },
+            "res": {
+                "status": 200,
+                "headers": {
+                    "x-billable-requests": "0"
+                },
+                "body": {
+                    "status": "completed",
+                    "results": [
+                        {
+                            "videoId": "dQw4w9WgXcQ",
+                            "transcript": { "lang": "en", "content": "Hello" }
+                        }
+                    ],
+                    "stats": { "total": 1, "succeeded": 1, "failed": 0 }
+                }
+            }
+        }
+    ]
+}

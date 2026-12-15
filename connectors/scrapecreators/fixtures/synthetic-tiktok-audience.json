@@ -1,0 +1,28 @@
+{
+    "name": "synthetic-tiktok-audience",
+    "description": "SYNTHETIC happy chain for scrapecreators#v1/tiktok/user/audience (26 credits flat).",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.url}}?handle=charlidamelio"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "success": true,
+                    "credits_remaining": 24943,
+                    "credits_charged": 26,
+                    "audienceLocations": [
+                        {
+                            "country": "United States",
+                            "countryCode": "US",
+                            "count": 1200000,
+                            "percentage": 48.2
+                        }
+                    ]
+                }
+            }
+        }
+    ]
+}

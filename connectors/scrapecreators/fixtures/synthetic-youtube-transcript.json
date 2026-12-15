@@ -1,0 +1,28 @@
+{
+    "name": "synthetic-youtube-transcript",
+    "description": "SYNTHETIC happy chain for scrapecreators#v1/youtube/video/transcript (1 credit).",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.url}}?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DdQw4w9WgXcQ"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "success": true,
+                    "credits_remaining": 24942,
+                    "credits_charged": 1,
+                    "transcript": [
+                        {
+                            "text": "Never gonna give you up",
+                            "startMs": "18800",
+                            "endMs": "20800"
+                        }
+                    ],
+                    "transcript_only_text": "Never gonna give you up"
+                }
+            }
+        }
+    ]
+}

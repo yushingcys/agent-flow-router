@@ -1,0 +1,24 @@
+{
+    "name": "synthetic-twitter-profile",
+    "description": "SYNTHETIC happy chain for scrapecreators#v1/twitter/profile (1 credit).",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.url}}?handle=openai"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "success": true,
+                    "credits_remaining": 24925,
+                    "credits_charged": 1,
+                    "legacy": {
+                        "screen_name": "OpenAI",
+                        "followers_count": 3500000
+                    }
+                }
+            }
+        }
+    ]
+}
