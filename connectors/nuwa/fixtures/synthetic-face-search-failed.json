@@ -1,0 +1,37 @@
+{
+    "name": "synthetic-face-search-failed",
+    "description": "Synthetic Nuwa face-search task failure: poll returns status=failed on HTTP 200; lifecycle synthesizes HTTP 500 with zero usage.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 202,
+                "body": {
+                    "search_id": "fs_failed_001",
+                    "status": "processing",
+                    "message": "Search started."
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.origin}}/api/v1/face-search/fs_failed_001"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "search_id": "fs_failed_001",
+                    "status": "failed",
+                    "error": {
+                        "code": "SEARCH_FAILED",
+                        "message": "Face indexing backend failed"
+                    }
+                }
+            }
+        }
+    ]
+}
