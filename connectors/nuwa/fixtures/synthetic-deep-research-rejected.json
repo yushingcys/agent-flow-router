@@ -1,0 +1,21 @@
+{
+    "name": "synthetic-deep-research-rejected",
+    "description": "Synthetic Nuwa deep-research 401 INVALID_KEY: settles as provider error DATA with zero usage and digested error message.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 401,
+                "body": {
+                    "error": {
+                        "code": "INVALID_KEY",
+                        "message": "Invalid or revoked API key"
+                    }
+                }
+            }
+        }
+    ]
+}

@@ -1,0 +1,21 @@
+{
+    "name": "synthetic-face-search-quota",
+    "description": "Synthetic Nuwa 429 QUOTA_EXCEEDED on submit: mapped to HTTP 402 with zero usage so hosts recognize account quota exhaustion.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 429,
+                "body": {
+                    "error": {
+                        "code": "QUOTA_EXCEEDED",
+                        "message": "Monthly credit quota exceeded"
+                    }
+                }
+            }
+        }
+    ]
+}

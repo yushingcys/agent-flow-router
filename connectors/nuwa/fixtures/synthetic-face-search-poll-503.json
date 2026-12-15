@@ -1,0 +1,35 @@
+{
+    "name": "synthetic-face-search-poll-503",
+    "description": "Synthetic Nuwa transient poll 503: poll throws retriable error rather than abandoning an already-billed face search.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 202,
+                "body": {
+                    "search_id": "fs_poll503_001",
+                    "status": "processing",
+                    "message": "Search started."
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.origin}}/api/v1/face-search/fs_poll503_001"
+            },
+            "res": {
+                "status": 503,
+                "body": {
+                    "error": {
+                        "code": "UPSTREAM_UNAVAILABLE",
+                        "message": "Temporary gateway outage"
+                    }
+                }
+            }
+        }
+    ]
+}

@@ -1,0 +1,59 @@
+{
+    "name": "synthetic-face-search-succeeded",
+    "description": "Synthetic happy Nuwa face-search chain: multipart POST returns HTTP 202 with search_id, one processing poll tick, then completed poll with matched results.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 202,
+                "body": {
+                    "search_id": "fs_01j8nuwa99example",
+                    "status": "processing",
+                    "message": "Search started. Poll GET /api/v1/face-search/fs_01j8nuwa99example for results."
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.origin}}/api/v1/face-search/fs_01j8nuwa99example"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "search_id": "fs_01j8nuwa99example",
+                    "status": "processing",
+                    "results": [],
+                    "total_results": 0,
+                    "max_score": null
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.origin}}/api/v1/face-search/fs_01j8nuwa99example"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "search_id": "fs_01j8nuwa99example",
+                    "status": "completed",
+                    "results": [
+                        {
+                            "index": 0,
+                            "score": 94.5,
+                            "url": "https://example.test/profile/alice",
+                            "image": "data:image/webp;base64,UklGRh4AAABXRUJQVlA4TBEAAAAvAAAAAAfQ//73v/+BiOh/AAA="
+                        }
+                    ],
+                    "total_results": 1,
+                    "max_score": 94.5
+                }
+            }
+        }
+    ]
+}

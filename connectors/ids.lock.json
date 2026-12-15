@@ -1110,6 +1110,8 @@
         "mrscraper#youtube/comments",
         "mrscraper#youtube/video",
         "mrscraper#zepto/product",
+        "nuwa#v1/deep-research",
+        "nuwa#v1/face-search",
         "octen#broad-search",
         "octen#embedding",
         "octen#extract",

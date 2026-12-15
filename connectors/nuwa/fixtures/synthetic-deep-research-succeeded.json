@@ -1,0 +1,29 @@
+{
+    "name": "synthetic-deep-research-succeeded",
+    "description": "Synthetic happy Nuwa deep-research call: synchronous POST returns summary, facts, and cited sources and bills 20 credits.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "query": "What is Agent Flow?",
+                    "summary": "Agent Flow is a hosted MCP gateway providing pay-per-call third-party APIs from one prepaid balance.",
+                    "facts": [
+                        "Exposes priced third-party endpoints over MCP",
+                        "Uses reserve-before-dispatch prepaid wallet billing with signed receipts"
+                    ],
+                    "sources": [
+                        {
+                            "title": "Agent Flow",
+                            "url": "https://letagentflow.com"
+                        }
+                    ]
+                }
+            }
+        }
+    ]
+}
