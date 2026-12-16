@@ -1,0 +1,24 @@
+{
+    "name": "synthetic-ratings-ok",
+    "description": "Synthetic happy Appfigures ratings report response with 1-to-5 star breakdown.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.url}}?products=40749212101&start_date=2025-10-01&end_date=2025-10-31&group_by=product"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "40749212101": {
+                        "product_id": 40749212101,
+                        "breakdown": [12000, 8500, 21000, 145000, 1850000],
+                        "new": [120, 85, 210, 1450, 18500],
+                        "total": 2036500,
+                        "average": 4.87
+                    }
+                }
+            }
+        }
+    ]
+}

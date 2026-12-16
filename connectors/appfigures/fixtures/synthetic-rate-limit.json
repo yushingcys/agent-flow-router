@@ -1,0 +1,20 @@
+{
+    "name": "synthetic-rate-limit",
+    "description": "Synthetic Appfigures 420 rate-limit error response settling zero usage.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.origin}}/v2/products/search/duolingo"
+            },
+            "res": {
+                "status": 420,
+                "body": {
+                    "status": 420,
+                    "message": "Chill Out!",
+                    "additional": "used 1000 of 1000 daily requests"
+                }
+            }
+        }
+    ]
+}

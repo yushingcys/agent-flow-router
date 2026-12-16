@@ -1,0 +1,31 @@
+{
+    "name": "synthetic-profile-ok",
+    "description": "Synthetic happy FMP Stable company profile response for AAPL.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.url}}?symbol=AAPL&apikey=test-key"
+            },
+            "res": {
+                "status": 200,
+                "body": [
+                    {
+                        "symbol": "AAPL",
+                        "price": 229.5,
+                        "marketCap": 3480000000000,
+                        "beta": 1.24,
+                        "companyName": "Apple Inc.",
+                        "currency": "USD",
+                        "exchange": "NASDAQ",
+                        "industry": "Consumer Electronics",
+                        "sector": "Technology",
+                        "ceo": "Timothy D. Cook",
+                        "fullTimeEmployees": "164000",
+                        "website": "https://www.apple.com"
+                    }
+                ]
+            }
+        }
+    ]
+}

@@ -1,0 +1,30 @@
+{
+    "name": "synthetic-income-statement-ok",
+    "description": "Synthetic happy FMP Stable income-statement response returning annual revenue, gross profit, and net income.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.url}}?symbol=AAPL&period=annual&limit=5&apikey=test-key"
+            },
+            "res": {
+                "status": 200,
+                "body": [
+                    {
+                        "date": "2025-09-27",
+                        "symbol": "AAPL",
+                        "reportedCurrency": "USD",
+                        "fiscalYear": "2025",
+                        "period": "FY",
+                        "revenue": 416000000000,
+                        "grossProfit": 193000000000,
+                        "operatingIncome": 131000000000,
+                        "ebitda": 143000000000,
+                        "netIncome": 106000000000,
+                        "epsDiluted": 6.95
+                    }
+                ]
+            }
+        }
+    ]
+}

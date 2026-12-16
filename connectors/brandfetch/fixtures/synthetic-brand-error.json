@@ -1,0 +1,20 @@
+{
+    "name": "synthetic-brand-error",
+    "description": "Synthetic Brandfetch 401 authorization_required error response settling zero usage.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.origin}}/v2/brands/stripe.com"
+            },
+            "res": {
+                "status": 401,
+                "body": {
+                    "message": "Unauthorized. Please provide a valid authorization header",
+                    "error": "authorization_required",
+                    "docs": "https://docs.brandfetch.com/brand-api/overview#errors"
+                }
+            }
+        }
+    ]
+}

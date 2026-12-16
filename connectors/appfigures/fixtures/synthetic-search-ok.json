@@ -1,0 +1,28 @@
+{
+    "name": "synthetic-search-ok",
+    "description": "Synthetic happy Appfigures global product search returning matching iOS/Android app metadata.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.origin}}/v2/products/search/duolingo?filter=ios&count=10"
+            },
+            "res": {
+                "status": 200,
+                "body": [
+                    {
+                        "id": 40749212101,
+                        "name": "Duolingo - Language Lessons",
+                        "developer": "Duolingo",
+                        "store": "apple",
+                        "storefront": "apple:ios",
+                        "vendor_identifier": "570060128",
+                        "bundle_identifier": "com.duolingo.DuolingoMobile",
+                        "version": "7.50.0",
+                        "price": { "currency": "USD", "price": "0.00" }
+                    }
+                ]
+            }
+        }
+    ]
+}

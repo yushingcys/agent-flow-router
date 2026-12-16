@@ -1,0 +1,28 @@
+{
+    "name": "synthetic-person-enrich-ok",
+    "description": "Synthetic happy Crustdata person enrichment returning one executive profile.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.url}}?linkedin_profile_url=https%3A%2F%2Fwww.linkedin.com%2Fin%2Falex-example%2F"
+            },
+            "res": {
+                "status": 200,
+                "body": [
+                    {
+                        "name": "Alex Example",
+                        "title": "Chief Technology Officer",
+                        "linkedin_profile_url": "https://www.linkedin.com/in/alex-example/",
+                        "current_employers": [
+                            {
+                                "employer_name": "Acme Corp",
+                                "employee_title": "Chief Technology Officer"
+                            }
+                        ]
+                    }
+                ]
+            }
+        }
+    ]
+}

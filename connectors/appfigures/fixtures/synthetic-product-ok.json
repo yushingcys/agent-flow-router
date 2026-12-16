@@ -1,0 +1,27 @@
+{
+    "name": "synthetic-product-ok",
+    "description": "Synthetic happy Appfigures single product metadata lookup by Appfigures product ID.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.origin}}/v2/products/40749212101"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "id": 40749212101,
+                    "name": "Duolingo - Language Lessons",
+                    "developer": "Duolingo",
+                    "store": "apple",
+                    "storefront": "apple:ios",
+                    "vendor_identifier": "570060128",
+                    "bundle_identifier": "com.duolingo.DuolingoMobile",
+                    "version": "7.50.0",
+                    "release_date": "2012-11-13T00:00:00",
+                    "updated_date": "2025-11-01T12:00:00"
+                }
+            }
+        }
+    ]
+}

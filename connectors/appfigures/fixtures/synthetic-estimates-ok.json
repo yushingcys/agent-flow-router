@@ -1,0 +1,23 @@
+{
+    "name": "synthetic-estimates-ok",
+    "description": "Synthetic happy Appfigures App Intelligence download and revenue estimates report.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.url}}?products=40749212101&start_date=2025-10-01&end_date=2025-10-31&group_by=product"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "40749212101": {
+                        "product_id": 40749212101,
+                        "downloads": 4250000,
+                        "revenue": "18400000.00",
+                        "store": "apple"
+                    }
+                }
+            }
+        }
+    ]
+}
