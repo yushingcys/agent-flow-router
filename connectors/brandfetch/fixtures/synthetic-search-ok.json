@@ -1,0 +1,24 @@
+{
+    "name": "synthetic-search-ok",
+    "description": "Synthetic happy Brandfetch brand search returning matching brands with domains and icons.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.origin}}/v2/search/stripe"
+            },
+            "res": {
+                "status": 200,
+                "body": [
+                    {
+                        "name": "Stripe",
+                        "domain": "stripe.com",
+                        "claimed": true,
+                        "icon": "https://cdn.brandfetch.io/stripe.com/icon.webp",
+                        "brandId": "id_stripe_example"
+                    }
+                ]
+            }
+        }
+    ]
+}

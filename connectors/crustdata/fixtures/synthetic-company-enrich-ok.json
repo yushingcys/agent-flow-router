@@ -1,0 +1,30 @@
+{
+    "name": "synthetic-company-enrich-ok",
+    "description": "Synthetic happy Crustdata company enrichment response with funding, headcount, and growth signals.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.url}}?company_domain=stripe.com"
+            },
+            "res": {
+                "status": 200,
+                "body": [
+                    {
+                        "company_id": 1001,
+                        "company_name": "Stripe",
+                        "company_website_domain": "stripe.com",
+                        "headcount": {
+                            "linkedin_headcount": 8200,
+                            "linkedin_headcount_yoy_percent": 11.4
+                        },
+                        "funding_and_investment": {
+                            "last_funding_round_type": "Series I",
+                            "crunchbase_total_investment_usd": 8700000000
+                        }
+                    }
+                ]
+            }
+        }
+    ]
+}

@@ -1,0 +1,18 @@
+{
+    "name": "synthetic-plan-gated",
+    "description": "Synthetic FMP 402 restricted/premium-only error response settling zero usage.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.url}}?symbol=AAPL&year=2025&quarter=3&apikey=test-key"
+            },
+            "res": {
+                "status": 402,
+                "body": {
+                    "Error Message": "Restricted Endpoint: earnings call transcripts require an Ultimate subscription."
+                }
+            }
+        }
+    ]
+}

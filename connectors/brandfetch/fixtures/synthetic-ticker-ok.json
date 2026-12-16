@@ -1,0 +1,40 @@
+{
+    "name": "synthetic-ticker-ok",
+    "description": "Synthetic happy Brandfetch brand lookup by stock ticker returning logos, colors, fonts, and firmographics.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.origin}}/v2/brands/ticker/AAPL"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "id": "id_aapl_example",
+                    "name": "Apple",
+                    "domain": "apple.com",
+                    "claimed": true,
+                    "logos": [
+                        {
+                            "theme": "dark",
+                            "type": "symbol",
+                            "formats": [
+                                {
+                                    "src": "https://cdn.brandfetch.io/apple.com/symbol.svg",
+                                    "format": "svg"
+                                }
+                            ]
+                        }
+                    ],
+                    "colors": [
+                        {
+                            "hex": "#000000",
+                            "type": "dark",
+                            "brightness": 0
+                        }
+                    ]
+                }
+            }
+        }
+    ]
+}

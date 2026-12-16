@@ -1,0 +1,22 @@
+{
+    "name": "synthetic-company-enrich-realtime-ok",
+    "description": "Synthetic happy Crustdata realtime company enrichment response settling 5 credits.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.url}}?company_domain=stripe.com&enrich_realtime=true"
+            },
+            "res": {
+                "status": 200,
+                "body": [
+                    {
+                        "company_id": 1001,
+                        "company_name": "Stripe",
+                        "company_website_domain": "stripe.com"
+                    }
+                ]
+            }
+        }
+    ]
+}

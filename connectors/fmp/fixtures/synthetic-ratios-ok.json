@@ -1,0 +1,28 @@
+{
+    "name": "synthetic-ratios-ok",
+    "description": "Synthetic happy FMP Stable ratios response returning margins and valuation multiples.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.url}}?symbol=AAPL&limit=5&apikey=test-key"
+            },
+            "res": {
+                "status": 200,
+                "body": [
+                    {
+                        "symbol": "AAPL",
+                        "date": "2025-09-27",
+                        "period": "FY",
+                        "grossProfitMargin": 0.4639,
+                        "operatingProfitMargin": 0.3149,
+                        "netProfitMargin": 0.2548,
+                        "priceToEarningsRatio": 33.02,
+                        "priceToSalesRatio": 8.37,
+                        "returnOnEquity": 1.48
+                    }
+                ]
+            }
+        }
+    ]
+}

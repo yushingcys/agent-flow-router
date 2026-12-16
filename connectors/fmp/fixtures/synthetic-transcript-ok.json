@@ -1,0 +1,24 @@
+{
+    "name": "synthetic-transcript-ok",
+    "description": "Synthetic happy FMP Stable earnings call transcript response.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.url}}?symbol=AAPL&year=2025&quarter=3&apikey=test-key"
+            },
+            "res": {
+                "status": 200,
+                "body": [
+                    {
+                        "symbol": "AAPL",
+                        "period": "Q3",
+                        "year": 2025,
+                        "date": "2025-07-31 17:00:00",
+                        "content": "Operator: Good day, and welcome to the Apple Q3 FY 2025 Earnings Conference Call."
+                    }
+                ]
+            }
+        }
+    ]
+}

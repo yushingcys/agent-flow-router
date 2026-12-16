@@ -1,0 +1,31 @@
+{
+    "name": "synthetic-company-search-ok",
+    "description": "Synthetic happy Crustdata companydb search returning two matching companies.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "companies": [
+                        {
+                            "company_id": 1001,
+                            "company_name": "Stripe",
+                            "company_website_domain": "stripe.com"
+                        },
+                        {
+                            "company_id": 1002,
+                            "company_name": "Adyen",
+                            "company_website_domain": "adyen.com"
+                        }
+                    ],
+                    "total_count": 2,
+                    "next_cursor": null
+                }
+            }
+        }
+    ]
+}
