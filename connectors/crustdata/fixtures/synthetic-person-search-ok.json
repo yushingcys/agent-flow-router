@@ -1,6 +1,6 @@
 {
     "name": "synthetic-person-search-ok",
-    "description": "Synthetic happy Crustdata persondb search returning two matching profiles.",
+    "description": "Synthetic Crustdata v2 person search returning two matching profiles with x-credits-used header.",
     "calls": [
         {
             "req": {
@@ -9,15 +9,24 @@
             },
             "res": {
                 "status": 200,
+                "headers": {
+                    "x-credits-used": "0.46"
+                },
                 "body": {
                     "profiles": [
                         {
-                            "name": "Alex Example",
-                            "title": "Chief Technology Officer"
+                            "crustdata_person_id": 2001,
+                            "basic_profile": {
+                                "name": "Alex Example",
+                                "current_title": "Chief Technology Officer"
+                            }
                         },
                         {
-                            "name": "Jordan Sample",
-                            "title": "VP of Engineering"
+                            "crustdata_person_id": 2002,
+                            "basic_profile": {
+                                "name": "Jordan Sample",
+                                "current_title": "VP of Engineering"
+                            }
                         }
                     ],
                     "total_count": 2,

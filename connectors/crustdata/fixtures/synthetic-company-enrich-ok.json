@@ -1,27 +1,33 @@
 {
     "name": "synthetic-company-enrich-ok",
-    "description": "Synthetic happy Crustdata company enrichment response with funding, headcount, and growth signals.",
+    "description": "Synthetic Crustdata v2 company enrichment response with x-credits-used header.",
     "calls": [
         {
             "req": {
-                "method": "GET",
-                "url": "{{request.url}}?company_domain=stripe.com"
+                "method": "POST",
+                "url": "{{request.url}}"
             },
             "res": {
                 "status": 200,
+                "headers": {
+                    "x-credits-used": "2"
+                },
                 "body": [
                     {
-                        "company_id": 1001,
-                        "company_name": "Stripe",
-                        "company_website_domain": "stripe.com",
-                        "headcount": {
-                            "linkedin_headcount": 8200,
-                            "linkedin_headcount_yoy_percent": 11.4
-                        },
-                        "funding_and_investment": {
-                            "last_funding_round_type": "Series I",
-                            "crunchbase_total_investment_usd": 8700000000
-                        }
+                        "matched_on": "stripe.com",
+                        "match_type": "domain",
+                        "matches": [
+                            {
+                                "confidence_score": 1.0,
+                                "company_data": {
+                                    "crustdata_company_id": 1001,
+                                    "basic_info": {
+                                        "name": "Stripe",
+                                        "primary_domain": "stripe.com"
+                                    }
+                                }
+                            }
+                        ]
                     }
                 ]
             }

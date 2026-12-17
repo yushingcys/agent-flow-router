@@ -1,28 +1,28 @@
 import { defineEndpoint, Unit, UsageModelKind } from "@shared/core";
-import { zPersonEnrichQueryParams } from "./schema/inputs.ts";
+import { zPersonEnrichBody } from "./schema/inputs.ts";
 
-/** GET /screener/person/enrich — enrich founder/executive profiles by LinkedIn URL or email. */
+/** POST /person/enrich — enrich founder/executive profiles by LinkedIn URL or Crustdata ID. */
 export default defineEndpoint({
     meta: {
         displayName: "Enrich Person",
         summary:
-            "Enrich executive or founder profiles by LinkedIn URL or business email with work history, education, and skills.",
+            "Enrich executive or founder profiles by LinkedIn URL or Crustdata ID with work history, education, and skills.",
         description:
-            "Retrieve structured professional profiles from Crustdata using " +
-            "comma-separated LinkedIn profile URLs or business email " +
-            "addresses: current role and employer, full career timeline, " +
-            "education, skills, location, and optional live enrichment " +
-            "(`enrich_realtime: true`).",
+            "Retrieve structured professional profiles from Crustdata (API " +
+            "`2025-11-01`) using `professional_network_profile_urls` or " +
+            "`crustdata_person_ids`: current role and employer, full career " +
+            "timeline, education, skills, location, and optional contact " +
+            "fields.",
         docsUrl: "https://docs.crustdata.com/docs/api/person-enrichment",
         categories: ["people-enrichment"],
         notes: [
-            "Provide at least one identifier: `linkedin_profile_url` or `business_email`.",
-            "Costs 1 Crustdata credit per profile returned from cache, or 5 credits per profile when `enrich_realtime: true`.",
+            "Provide exactly one identifier array: `professional_network_profile_urls` or `crustdata_person_ids`.",
+            "Costs 1 base Crustdata credit per matched profile (settled from Crustdata's `x-credits-used` header when present).",
         ],
     },
-    endpoint: "/screener/person/enrich",
-    request: { method: "GET", path: "/screener/person/enrich" },
-    input: { schema: { queryParams: zPersonEnrichQueryParams } },
+    endpoint: "/person/enrich",
+    request: { method: "POST", path: "/person/enrich" },
+    input: { schema: { body: zPersonEnrichBody } },
     usage: {
         model: {
             kind: UsageModelKind.PER_UNIT,
@@ -31,24 +31,43 @@ export default defineEndpoint({
             consumes: { credit: "default", amount: 1 },
         },
         estimate: ({ data }) => {
-            const q = data.input.queryParams ?? {};
-            const raw = q.linkedin_profile_url ?? q.business_email ?? "";
-            const n = raw.split(",").filter((s) => s.trim() !== "").length;
-            const profiles = n > 0 ? n : 1;
+            const b = data.input.body;
+            const list = b.professional_network_profile_urls ??
+                b.crustdata_person_ids ?? [];
+            const profiles = list.length > 0 ? list.length : 1;
             return {
                 counts: {
-                    CREDIT: profiles * (q.enrich_realtime ? 5 : 1),
+                    CREDIT: profiles,
                 },
             };
         },
-        evidence: ({ data }) => {
-            const q = data.input.queryParams ?? {};
-            const profiles = Array.isArray(data.output)
-                ? data.output.length
-                : 1;
+        evidence: ({ data, utils }) => {
+            const headerCredits = utils.json.optionalGet(
+                data.lifecycle?.state ?? null,
+                "$.data.actualCredits",
+            );
+            if (typeof headerCredits === "number") {
+                return { counts: { CREDIT: headerCredits } };
+            }
+            let matches = 0;
+            if (Array.isArray(data.output)) {
+                for (const item of data.output) {
+                    if (
+                        item && typeof item === "object" &&
+                        Array.isArray((item as { matches?: unknown }).matches)
+                    ) {
+                        matches += (item as { matches: unknown[] }).matches
+                            .length;
+                    } else {
+                        matches += 1;
+                    }
+                }
+            } else if (data.output && typeof data.output === "object") {
+                matches = 1;
+            }
             return {
                 counts: {
-                    CREDIT: profiles * (q.enrich_realtime ? 5 : 1),
+                    CREDIT: matches,
                 },
             };
         },

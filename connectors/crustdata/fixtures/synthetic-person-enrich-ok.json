@@ -1,23 +1,32 @@
 {
     "name": "synthetic-person-enrich-ok",
-    "description": "Synthetic happy Crustdata person enrichment returning one executive profile.",
+    "description": "Synthetic Crustdata v2 person enrichment returning one executive profile with x-credits-used header.",
     "calls": [
         {
             "req": {
-                "method": "GET",
-                "url": "{{request.url}}?linkedin_profile_url=https%3A%2F%2Fwww.linkedin.com%2Fin%2Falex-example%2F"
+                "method": "POST",
+                "url": "{{request.url}}"
             },
             "res": {
                 "status": 200,
+                "headers": {
+                    "x-credits-used": "1"
+                },
                 "body": [
                     {
-                        "name": "Alex Example",
-                        "title": "Chief Technology Officer",
-                        "linkedin_profile_url": "https://www.linkedin.com/in/alex-example/",
-                        "current_employers": [
+                        "matched_on": "https://www.linkedin.com/in/alex-example/",
+                        "match_type": "professional_network_profile_url",
+                        "match_status": "matched",
+                        "matches": [
                             {
-                                "employer_name": "Acme Corp",
-                                "employee_title": "Chief Technology Officer"
+                                "confidence_score": 1.0,
+                                "person_data": {
+                                    "basic_profile": {
+                                        "first_name": "Alex",
+                                        "last_name": "Example",
+                                        "current_title": "Chief Technology Officer"
+                                    }
+                                }
                             }
                         ]
                     }

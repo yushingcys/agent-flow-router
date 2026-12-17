@@ -1,15 +1,24 @@
 import { z } from "zod";
 
-/** `POST /screener/persondb/search` request body (docs.crustdata.com). */
+/** `POST /person/search` request body (`x-api-version: 2025-11-01`). */
 export const zPersonSearchBody = z.strictObject({
-    filters: z.record(z.string(), z.unknown()).describe(
-        "Crustdata person filter object, e.g. `{ filter_type: 'current_employers.title', type: '(.)', value: 'CTO' }` " +
-            "or a compound `{ op: 'and', conditions: [...] }` tree.",
+    search: z.strictObject({
+        query: z.string().min(1).describe(
+            "Natural-language semantic search query, e.g. 'AI infrastructure VC investor San Francisco'.",
+        ),
+    }).optional().describe(
+        "Semantic search specification. Provide at least one of `search` or `filters`.",
+    ),
+    filters: z.record(z.string(), z.unknown()).optional().describe(
+        "Structured Crustdata v2 person filter object. Provide at least one of `search` or `filters`.",
     ),
     limit: z.number().int().min(1).max(1000).optional().describe(
-        "Maximum person profiles to return per page (1-1000, default 25). Billed at 0.03 credits per result.",
+        "Maximum person profiles to return per page (1-1000, default 10). Base cost is 0.03 credits per result.",
     ),
     cursor: z.string().min(1).optional().describe(
         "Pagination cursor returned by a previous search response.",
+    ),
+    fields: z.array(z.string().min(1)).optional().describe(
+        "Optional list of additional field groups to return.",
     ),
 });
