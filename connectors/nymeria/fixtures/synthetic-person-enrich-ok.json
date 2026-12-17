@@ -1,0 +1,61 @@
+{
+    "name": "synthetic-person-enrich-ok",
+    "description": "Synthetic Nymeria v4/person/enrich 200 response with contact details and linked social profiles.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.url}}?profile=linkedin.com%2Fin%2Fmarenoakhollow"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "status": 200,
+                    "data": {
+                        "id": "c91d7e02-3f58-8a6b-9c14-d20b7a51e3f8",
+                        "first_name": "maren",
+                        "last_name": "oakhollow",
+                        "full_name": "maren oakhollow",
+                        "industry": "industrial automation",
+                        "location_name": "madison, wisconsin",
+                        "location_country": "united states",
+                        "job_title": "head of talent",
+                        "job_company_name": "fernhill robotics",
+                        "linkedin_username": "marenoakhollow",
+                        "linkedin_url": "https://www.linkedin.com/in/marenoakhollow",
+                        "work_email": "maren@fernhill.io",
+                        "personal_emails": ["maren@acme.com"],
+                        "emails": [
+                            {
+                                "type": "professional",
+                                "name": "maren",
+                                "domain": "fernhill.io",
+                                "address": "maren@fernhill.io"
+                            },
+                            {
+                                "type": "personal",
+                                "name": "maren",
+                                "domain": "acme.com",
+                                "address": "maren@acme.com"
+                            }
+                        ],
+                        "mobile_phone": "+16085550142",
+                        "phone_numbers": ["+16085550142"],
+                        "profiles": [
+                            {
+                                "network": "linkedin",
+                                "url": "https://www.linkedin.com/in/marenoakhollow",
+                                "username": "marenoakhollow"
+                            },
+                            {
+                                "network": "twitter",
+                                "url": "https://twitter.com/marenoakhollow",
+                                "username": "marenoakhollow"
+                            }
+                        ]
+                    }
+                }
+            }
+        }
+    ]
+}

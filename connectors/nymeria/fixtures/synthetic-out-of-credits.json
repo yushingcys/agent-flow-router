@@ -1,0 +1,22 @@
+{
+    "name": "synthetic-out-of-credits",
+    "description": "Synthetic Nymeria 402 account_error response settling zero credits.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.url}}?profile=linkedin.com%2Fin%2Fmarenoakhollow"
+            },
+            "res": {
+                "status": 402,
+                "body": {
+                    "status": 402,
+                    "error": {
+                        "type": "account_error",
+                        "message": "Your plan has run out of credit or has expired."
+                    }
+                }
+            }
+        }
+    ]
+}

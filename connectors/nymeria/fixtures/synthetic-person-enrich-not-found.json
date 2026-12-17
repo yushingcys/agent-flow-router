@@ -1,0 +1,22 @@
+{
+    "name": "synthetic-person-enrich-not-found",
+    "description": "Synthetic Nymeria v4/person/enrich 404 not_found response settling zero credits.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.url}}?email=nobody%40nowhere.invalid"
+            },
+            "res": {
+                "status": 404,
+                "body": {
+                    "status": 404,
+                    "error": {
+                        "type": "not_found",
+                        "message": "No matching person was found."
+                    }
+                }
+            }
+        }
+    ]
+}

@@ -1,0 +1,37 @@
+{
+    "name": "synthetic-media-likers-ok",
+    "description": "Synthetic HikerAPI v3/media/likers 200 response.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.url}}?id=3169346321139418017"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "users": [
+                        {
+                            "pk": "1001",
+                            "id": "1001",
+                            "username": "maya_chen",
+                            "full_name": "Maya Chen",
+                            "is_private": false,
+                            "is_verified": false
+                        },
+                        {
+                            "pk": "1003",
+                            "id": "1003",
+                            "username": "sam_lee",
+                            "full_name": "Sam Lee",
+                            "is_private": false,
+                            "is_verified": true
+                        }
+                    ],
+                    "user_count": 2,
+                    "status": "ok"
+                }
+            }
+        }
+    ]
+}

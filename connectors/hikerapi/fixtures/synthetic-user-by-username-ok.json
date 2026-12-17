@@ -1,0 +1,31 @@
+{
+    "name": "synthetic-user-by-username-ok",
+    "description": "Synthetic HikerAPI v2/user/by/username 200 response for an Instagram profile.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.url}}?username=example_founder&safe_int=true"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "user": {
+                        "pk": "25025320",
+                        "id": "25025320",
+                        "username": "example_founder",
+                        "full_name": "Alex Rivera",
+                        "biography": "Building robotics @ Fernhill",
+                        "follower_count": 4820,
+                        "following_count": 412,
+                        "media_count": 96,
+                        "is_private": false,
+                        "is_verified": false,
+                        "profile_pic_url": "https://cdn.example.com/avatar-25025320.jpg"
+                    },
+                    "status": "ok"
+                }
+            }
+        }
+    ]
+}

@@ -1,0 +1,24 @@
+{
+    "name": "synthetic-person-search-empty",
+    "description": "Synthetic Nymeria v4/person/search 200 response with zero matches settling 0 credits.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.url}}?company=nonexistent-org-xyz&limit=10"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "status": 200,
+                    "meta": {
+                        "company": "nonexistent-org-xyz",
+                        "limit": 10,
+                        "offset": 0
+                    },
+                    "data": []
+                }
+            }
+        }
+    ]
+}
