@@ -1,16 +1,20 @@
 {
     "name": "synthetic-auth-error",
-    "description": "Synthetic Crustdata 401 invalid token error settling zero usage.",
+    "description": "Synthetic Crustdata v2 401 invalid token error settling zero usage.",
     "calls": [
         {
             "req": {
-                "method": "GET",
-                "url": "{{request.url}}?company_domain=stripe.com"
+                "method": "POST",
+                "url": "{{request.url}}"
             },
             "res": {
                 "status": 401,
                 "body": {
-                    "detail": "Invalid token."
+                    "error": {
+                        "type": "authentication_error",
+                        "message": "Invalid token.",
+                        "metadata": []
+                    }
                 }
             }
         }

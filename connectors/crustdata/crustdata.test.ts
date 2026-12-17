@@ -29,65 +29,65 @@ async function estimateFor(
     return loaded.estimate(input);
 }
 
-Deno.test("crustdata: bundle contains company and person enrich/search endpoints", async () => {
+Deno.test("crustdata: bundle contains v2 company and person enrich/search endpoints", async () => {
     const bundle = await testBundle();
     const ids = Object.keys(bundle.endpoints)
         .filter((id) => id.startsWith("crustdata#"))
         .sort();
     assertEquals(ids, [
-        "crustdata#screener/company",
-        "crustdata#screener/companydb/search",
-        "crustdata#screener/person/enrich",
-        "crustdata#screener/persondb/search",
+        "crustdata#company/enrich",
+        "crustdata#company/search",
+        "crustdata#person/enrich",
+        "crustdata#person/search",
     ]);
 });
 
-Deno.test("crustdata#screener/company: settles 1 credit cached and 5 credits realtime", async () => {
+Deno.test("crustdata#company/enrich: settles from x-credits-used header (base and premium fields)", async () => {
     const fixture = await loadFixture(
         `${HERE}fixtures/synthetic-company-enrich-ok.json`,
     );
-    const cached = await runEndpoint({
-        unit: await testSealedUnit("crustdata#screener/company"),
-        input: { queryParams: { company_domain: "stripe.com" } },
+    const base = await runEndpoint({
+        unit: await testSealedUnit("crustdata#company/enrich"),
+        input: { body: { domains: ["stripe.com"] } },
         mode: "replay",
         fixture,
     });
-    assertEquals(cached.httpStatus, 200);
-    assertEquals(cached.usage, {
-        credits: { default: 1 },
-        evidence: { CREDIT: 1 },
+    assertEquals(base.httpStatus, 200);
+    assertEquals(base.usage, {
+        credits: { default: 2 },
+        evidence: { CREDIT: 2 },
     });
 
-    const realtimeFixture = await loadFixture(
+    const premiumFixture = await loadFixture(
         `${HERE}fixtures/synthetic-company-enrich-realtime-ok.json`,
     );
-    const realtime = await runEndpoint({
-        unit: await testSealedUnit("crustdata#screener/company"),
+    const premium = await runEndpoint({
+        unit: await testSealedUnit("crustdata#company/enrich"),
         input: {
-            queryParams: {
-                company_domain: "stripe.com",
-                enrich_realtime: true,
+            body: {
+                domains: ["stripe.com"],
+                fields: ["basic_info", "technographics"],
             },
         },
         mode: "replay",
-        fixture: realtimeFixture,
+        fixture: premiumFixture,
     });
-    assertEquals(realtime.httpStatus, 200);
-    assertEquals(realtime.usage, {
-        credits: { default: 5 },
-        evidence: { CREDIT: 5 },
+    assertEquals(premium.httpStatus, 200);
+    assertEquals(premium.usage, {
+        credits: { default: 4 },
+        evidence: { CREDIT: 4 },
     });
 });
 
-Deno.test("crustdata#screener/companydb/search: settles 0.03 credits per returned company", async () => {
+Deno.test("crustdata#company/search: settles from x-credits-used header", async () => {
     const fixture = await loadFixture(
         `${HERE}fixtures/synthetic-company-search-ok.json`,
     );
     const result = await runEndpoint({
-        unit: await testSealedUnit("crustdata#screener/companydb/search"),
+        unit: await testSealedUnit("crustdata#company/search"),
         input: {
             body: {
-                filters: { filter_type: "headcount", type: ">=", value: 50 },
+                search: { query: "AI developer tools" },
                 limit: 10,
             },
         },
@@ -97,20 +97,21 @@ Deno.test("crustdata#screener/companydb/search: settles 0.03 credits per returne
     assertEquals(result.httpStatus, 200);
     assertEquals(result.usage, {
         credits: { default: 0.06 },
-        evidence: { RESULT: 2 },
+        evidence: { CREDIT: 6 },
     });
 });
 
-Deno.test("crustdata#screener/person/enrich and #screener/persondb/search settle expected credits", async () => {
+Deno.test("crustdata#person/enrich and #person/search settle from x-credits-used header", async () => {
     const enrichFixture = await loadFixture(
         `${HERE}fixtures/synthetic-person-enrich-ok.json`,
     );
     const enriched = await runEndpoint({
-        unit: await testSealedUnit("crustdata#screener/person/enrich"),
+        unit: await testSealedUnit("crustdata#person/enrich"),
         input: {
-            queryParams: {
-                linkedin_profile_url:
+            body: {
+                professional_network_profile_urls: [
                     "https://www.linkedin.com/in/alex-example/",
+                ],
             },
         },
         mode: "replay",
@@ -126,14 +127,10 @@ Deno.test("crustdata#screener/person/enrich and #screener/persondb/search settle
         `${HERE}fixtures/synthetic-person-search-ok.json`,
     );
     const searched = await runEndpoint({
-        unit: await testSealedUnit("crustdata#screener/persondb/search"),
+        unit: await testSealedUnit("crustdata#person/search"),
         input: {
             body: {
-                filters: {
-                    filter_type: "current_employers.title",
-                    type: "(.)",
-                    value: "CTO",
-                },
+                search: { query: "AI infrastructure investor San Francisco" },
                 limit: 10,
             },
         },
@@ -142,34 +139,44 @@ Deno.test("crustdata#screener/person/enrich and #screener/persondb/search settle
     });
     assertEquals(searched.httpStatus, 200);
     assertEquals(searched.usage, {
-        credits: { default: 0.06 },
-        evidence: { RESULT: 2 },
+        credits: { default: 0.46 },
+        evidence: { CREDIT: 46 },
     });
 });
 
-Deno.test("crustdata: sends Authorization Token header and digests 401 at zero cost", async () => {
+Deno.test("crustdata: sends Authorization Bearer + x-api-version header and digests 401 at zero cost", async () => {
     let authHeader: string | null = null;
+    let versionHeader: string | null = null;
     const engine = new Engine({
         transport: directTransport({
             params: () => Promise.resolve({ apiKey: "cd_secret_tok" }),
             fetch: (input, init) => {
                 const req = new Request(input, init);
                 authHeader = req.headers.get("authorization");
+                versionHeader = req.headers.get("x-api-version");
                 return Promise.resolve(
-                    Response.json({ detail: "Invalid token." }, {
-                        status: 401,
-                    }),
+                    Response.json(
+                        {
+                            error: {
+                                type: "authentication_error",
+                                message: "Invalid token.",
+                                metadata: [],
+                            },
+                        },
+                        { status: 401 },
+                    ),
                 );
             },
         }),
     });
     const loaded = await engine.load(
-        await testSealedUnit("crustdata#screener/company"),
+        await testSealedUnit("crustdata#company/enrich"),
     );
     const res = await loaded.run({
-        queryParams: { company_domain: "stripe.com" },
+        body: { domains: ["stripe.com"] },
     });
-    assertEquals(authHeader, "Token cd_secret_tok");
+    assertEquals(authHeader, "Bearer cd_secret_tok");
+    assertEquals(versionHeader, "2025-11-01");
     assertEquals(res.isProviderError, true);
     assertEquals(res.httpStatus, 401);
     assertEquals(res.usage, { credits: {}, evidence: {} });
@@ -180,8 +187,8 @@ Deno.test("crustdata: sends Authorization Token header and digests 401 at zero c
         `${HERE}fixtures/synthetic-auth-error.json`,
     );
     const replayed = await runEndpoint({
-        unit: await testSealedUnit("crustdata#screener/company"),
-        input: { queryParams: { company_domain: "stripe.com" } },
+        unit: await testSealedUnit("crustdata#company/enrich"),
+        input: { body: { domains: ["stripe.com"] } },
         mode: "replay",
         fixture,
     });
@@ -189,47 +196,45 @@ Deno.test("crustdata: sends Authorization Token header and digests 401 at zero c
     assertEquals(replayed.usage, { credits: {}, evidence: {} });
 });
 
-Deno.test("crustdata: estimates scale with comma-separated identifiers, realtime flag, and default limit", async () => {
+Deno.test("crustdata: estimates scale with identifier count and limit", async () => {
     assertEquals(
-        await estimateFor("crustdata#screener/company", {
-            queryParams: { company_domain: "stripe.com,figma.com" },
+        await estimateFor("crustdata#company/enrich", {
+            body: { domains: ["stripe.com", "figma.com"] },
+        }),
+        { credits: { default: 4 }, evidence: { CREDIT: 4 } },
+    );
+    assertEquals(
+        await estimateFor("crustdata#person/enrich", {
+            body: {
+                professional_network_profile_urls: [
+                    "https://www.linkedin.com/in/a",
+                    "https://www.linkedin.com/in/b",
+                ],
+            },
         }),
         { credits: { default: 2 }, evidence: { CREDIT: 2 } },
     );
     assertEquals(
-        await estimateFor("crustdata#screener/company", {
-            queryParams: {
-                company_domain: "stripe.com,figma.com",
-                enrich_realtime: true,
+        await estimateFor("crustdata#company/search", {
+            body: {
+                search: { query: "AI developer tools" },
             },
         }),
-        { credits: { default: 10 }, evidence: { CREDIT: 10 } },
+        { credits: { default: 0.3 }, evidence: { CREDIT: 30 } },
     );
     assertEquals(
-        await estimateFor("crustdata#screener/companydb/search", {
+        await estimateFor("crustdata#person/search", {
             body: {
-                filters: { filter_type: "headcount", type: ">=", value: 50 },
+                search: { query: "CTO" },
+                limit: 20,
             },
         }),
-        { credits: { default: 0.75 }, evidence: { RESULT: 25 } },
-    );
-    assertEquals(
-        await estimateFor("crustdata#screener/persondb/search", {
-            body: {
-                filters: {
-                    filter_type: "current_employers.title",
-                    type: "(.)",
-                    value: "CEO",
-                },
-                limit: 10,
-            },
-        }),
-        { credits: { default: 0.3 }, evidence: { RESULT: 10 } },
+        { credits: { default: 0.6 }, evidence: { CREDIT: 60 } },
     );
     await assertRejects(
         () =>
-            estimateFor("crustdata#screener/companydb/search", {
-                body: { filters: {}, limit: 0 },
+            estimateFor("crustdata#company/search", {
+                body: { search: { query: "AI" }, limit: 0 },
             }),
         Error,
         "INVALID_INPUT",
@@ -237,12 +242,12 @@ Deno.test("crustdata: estimates scale with comma-separated identifiers, realtime
 });
 
 Deno.test({
-    name: "crustdata#screener/company live: enriches stripe.com",
+    name: "crustdata#company/enrich live: enriches notion.so",
     ignore: liveSkip("crustdata"),
     fn: async () => {
         const result = await runEndpoint({
-            unit: await testSealedUnit("crustdata#screener/company"),
-            input: { queryParams: { company_domain: "stripe.com" } },
+            unit: await testSealedUnit("crustdata#company/enrich"),
+            input: { body: { domains: ["notion.so"] } },
             mode: "live",
         });
         assertEquals(result.httpStatus, 200);

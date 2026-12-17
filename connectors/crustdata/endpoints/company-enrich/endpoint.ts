@@ -1,18 +1,19 @@
 import { defineEndpoint, Unit, UsageModelKind } from "@shared/core";
-import { zCompanyEnrichQueryParams } from "./schema/inputs.ts";
+import { zCompanyEnrichBody } from "./schema/inputs.ts";
 
-/** GET /screener/company — enrich companies with funding, headcount, and growth signals. */
+/** POST /company/enrich — enrich companies with funding, headcount, and growth signals. */
 export default defineEndpoint({
     meta: {
         displayName: "Enrich Company",
         summary:
             "Enrich companies by domain, name, or LinkedIn URL with funding, headcount growth, web traffic, and job signals.",
         description:
-            "Retrieve deep B2B company intelligence from Crustdata for one or " +
-            "more companies (comma-separated domains, names, LinkedIn URLs, or " +
-            "IDs): firmographics, total and departmental headcount growth, " +
-            "funding rounds and investors, web traffic trends, LinkedIn " +
-            "follower growth, active job openings, and news signals.",
+            "Retrieve deep B2B company intelligence from Crustdata (API " +
+            "`2025-11-01`) for one or more companies using `domains`, " +
+            "`names`, `professional_network_profile_urls`, or " +
+            "`crustdata_company_ids`: firmographics, headcount growth, " +
+            "funding rounds and investors, web traffic trends, job openings, " +
+            "and news signals.",
         docsUrl: "https://docs.crustdata.com/docs/api/company-enrichment",
         categories: [
             "company-enrichment",
@@ -20,13 +21,13 @@ export default defineEndpoint({
             "company-news",
         ],
         notes: [
-            "Provide at least one identifier: `company_domain`, `company_name`, `company_linkedin_url`, or `company_id`.",
-            "Costs 1 Crustdata credit per company returned from cache, or 5 credits per company when `enrich_realtime: true`.",
+            "Provide exactly one identifier array: `domains`, `names`, `professional_network_profile_urls`, or `crustdata_company_ids`.",
+            "Costs 2 base Crustdata credits per matched company (settled from Crustdata's `x-credits-used` header when present).",
         ],
     },
-    endpoint: "/screener/company",
-    request: { method: "GET", path: "/screener/company" },
-    input: { schema: { queryParams: zCompanyEnrichQueryParams } },
+    endpoint: "/company/enrich",
+    request: { method: "POST", path: "/company/enrich" },
+    input: { schema: { body: zCompanyEnrichBody } },
     usage: {
         model: {
             kind: UsageModelKind.PER_UNIT,
@@ -35,25 +36,44 @@ export default defineEndpoint({
             consumes: { credit: "default", amount: 1 },
         },
         estimate: ({ data }) => {
-            const q = data.input.queryParams ?? {};
-            const raw = q.company_domain ?? q.company_name ??
-                q.company_linkedin_url ?? q.company_id ?? "";
-            const n = raw.split(",").filter((s) => s.trim() !== "").length;
-            const companies = n > 0 ? n : 1;
+            const b = data.input.body;
+            const list = b.domains ?? b.names ??
+                b.professional_network_profile_urls ??
+                b.crustdata_company_ids ?? [];
+            const companies = list.length > 0 ? list.length : 1;
             return {
                 counts: {
-                    CREDIT: companies * (q.enrich_realtime ? 5 : 1),
+                    CREDIT: companies * 2,
                 },
             };
         },
-        evidence: ({ data }) => {
-            const q = data.input.queryParams ?? {};
-            const companies = Array.isArray(data.output)
-                ? data.output.length
-                : 1;
+        evidence: ({ data, utils }) => {
+            const headerCredits = utils.json.optionalGet(
+                data.lifecycle?.state ?? null,
+                "$.data.actualCredits",
+            );
+            if (typeof headerCredits === "number") {
+                return { counts: { CREDIT: headerCredits } };
+            }
+            let matches = 0;
+            if (Array.isArray(data.output)) {
+                for (const item of data.output) {
+                    if (
+                        item && typeof item === "object" &&
+                        Array.isArray((item as { matches?: unknown }).matches)
+                    ) {
+                        matches += (item as { matches: unknown[] }).matches
+                            .length;
+                    } else {
+                        matches += 1;
+                    }
+                }
+            } else if (data.output && typeof data.output === "object") {
+                matches = 1;
+            }
             return {
                 counts: {
-                    CREDIT: companies * (q.enrich_realtime ? 5 : 1),
+                    CREDIT: matches * 2,
                 },
             };
         },

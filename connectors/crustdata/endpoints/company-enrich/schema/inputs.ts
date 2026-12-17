@@ -1,23 +1,22 @@
 import { z } from "zod";
 
-/** `GET /screener/company` query parameters (docs.crustdata.com). */
-export const zCompanyEnrichQueryParams = z.strictObject({
-    company_domain: z.string().min(1).optional().describe(
-        "Comma-separated company domains to enrich, e.g. 'stripe.com' or 'stripe.com,figma.com'.",
+/** `POST /company/enrich` request body (`x-api-version: 2025-11-01`). */
+export const zCompanyEnrichBody = z.strictObject({
+    domains: z.array(z.string().min(1)).min(1).max(25).optional().describe(
+        "Company website domains to enrich, e.g. `['notion.so']`. Provide exactly one identifier list.",
     ),
-    company_name: z.string().min(1).optional().describe(
-        "Comma-separated company names to enrich, e.g. 'Stripe,Figma'.",
+    names: z.array(z.string().min(1)).min(1).max(25).optional().describe(
+        "Company names to enrich, e.g. `['Stripe', 'Figma']`. Provide exactly one identifier list.",
     ),
-    company_linkedin_url: z.string().min(1).optional().describe(
-        "Comma-separated LinkedIn company profile URLs.",
-    ),
-    company_id: z.string().min(1).optional().describe(
-        "Comma-separated Crustdata numeric company IDs.",
-    ),
-    fields: z.string().min(1).optional().describe(
-        "Comma-separated subset of fields to return (e.g. 'company_name,headcount,funding_and_investment,web_traffic').",
-    ),
-    enrich_realtime: z.boolean().optional().describe(
-        "When true, trigger live real-time enrichment instead of cached database records (5 credits/company instead of 1).",
+    professional_network_profile_urls: z.array(z.string().min(1)).min(1).max(25)
+        .optional().describe(
+            "LinkedIn company profile URLs to enrich. Provide exactly one identifier list.",
+        ),
+    crustdata_company_ids: z.array(z.number().int().positive()).min(1).max(25)
+        .optional().describe(
+            "Crustdata numeric company IDs to enrich. Provide exactly one identifier list.",
+        ),
+    fields: z.array(z.string().min(1)).optional().describe(
+        "Optional list of field groups to return (e.g. `['basic_info', 'funding', 'headcount']`). Premium fields (`technographics`, `social_posts`) add credits.",
     ),
 });

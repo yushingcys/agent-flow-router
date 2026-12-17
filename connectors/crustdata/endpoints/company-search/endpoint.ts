@@ -3,48 +3,60 @@ import { zCompanySearchBody } from "./schema/inputs.ts";
 
 const shape = zCompanySearchBody.shape;
 
-/** POST /screener/companydb/search — screen companies by growth, funding, headcount, and industry. */
+/** POST /company/search — search companies semantically or with structured filters. */
 export default defineEndpoint({
     meta: {
         displayName: "Search Companies",
         summary:
-            "Search Crustdata's company database using structured filters (funding, headcount, growth, industry, location).",
+            "Search Crustdata's company database by semantic query or structured filters (funding, headcount, growth, industry, location).",
         description:
-            "Screen Crustdata's database of 60M+ companies using composable " +
-            "filter trees (`op: 'and' | 'or'`, `conditions`) over headcount, " +
-            "department growth, total funding raised, investor stage, " +
-            "industry, geography, and tech stack. Ideal for building " +
-            "competitive landscapes and market maps.",
+            "Search Crustdata's database of 60M+ companies (API `2025-11-01`) " +
+            "using a natural-language `search: { query }` and/or composable " +
+            "`filters` over headcount, department growth, funding raised, " +
+            "industry, geography, and tech stack.",
         docsUrl: "https://docs.crustdata.com/docs/api/company-search",
         categories: ["company-enrichment", "funding-data"],
         notes: [
-            "Billed at 0.03 Crustdata credits per company result returned (`limit` defaults to 25).",
-            "Empty result pages settle at 0 credits.",
+            "Provide at least one of `search: { query: '...' }` or `filters`.",
+            "Base cost is 0.03 credits per company returned (`limit` defaults to 10); actual settlement reads Crustdata's `x-credits-used` header when present.",
         ],
     },
-    endpoint: "/screener/companydb/search",
-    request: { method: "POST", path: "/screener/companydb/search" },
+    endpoint: "/company/search",
+    request: { method: "POST", path: "/company/search" },
     input: {
         schema: {
             body: zCompanySearchBody.extend({
-                limit: shape.limit.unwrap().default(25),
+                limit: shape.limit.unwrap().default(10),
             }),
         },
     },
     usage: {
         model: {
             kind: UsageModelKind.PER_UNIT,
-            unit: Unit.RESULT,
-            label: "companies returned",
-            consumes: { credit: "default", amount: 0.03 },
+            unit: Unit.CREDIT,
+            label: "0.01 credits",
+            consumes: { credit: "default", amount: 0.01 },
         },
         estimate: ({ data }) => ({
-            counts: { RESULT: data.input.body.limit },
-        }),
-        evidence: ({ data, utils }) => ({
             counts: {
-                RESULT: utils.json.optionalLen(data.output, "$.companies") ?? 0,
+                CREDIT: data.input.body.limit * 3,
             },
         }),
+        evidence: ({ data, utils }) => {
+            const headerCredits = utils.json.optionalGet(
+                data.lifecycle?.state ?? null,
+                "$.data.actualCredits",
+            );
+            if (typeof headerCredits === "number") {
+                return { counts: { CREDIT: Math.round(headerCredits * 100) } };
+            }
+            const count = utils.json.optionalLen(data.output, "$.companies") ??
+                0;
+            return {
+                counts: {
+                    CREDIT: count * 3,
+                },
+            };
+        },
     },
 });

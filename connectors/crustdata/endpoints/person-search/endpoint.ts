@@ -3,47 +3,60 @@ import { zPersonSearchBody } from "./schema/inputs.ts";
 
 const shape = zPersonSearchBody.shape;
 
-/** POST /screener/persondb/search — search professionals by title, company, seniority, and location. */
+/** POST /person/search — search professionals semantically or by structured filters. */
 export default defineEndpoint({
     meta: {
         displayName: "Search People",
         summary:
-            "Search Crustdata's people database by job title, company, seniority, skills, or location.",
+            "Search Crustdata's people database by natural-language query or structured filters (job title, company, seniority, skills, location).",
         description:
-            "Query Crustdata's database of professional profiles using " +
-            "composable filter trees over current and past employers, job " +
-            "titles, seniority levels, geography, and skills. Useful for " +
-            "mapping competitor leadership teams, founders, and key hires.",
+            "Query Crustdata's database of professional profiles (API " +
+            "`2025-11-01`) using a natural-language `search: { query }` " +
+            "and/or composable `filters` over current and past employers, job " +
+            "titles, seniority levels, geography, and skills.",
         docsUrl: "https://docs.crustdata.com/docs/api/person-search",
         categories: ["people-enrichment"],
         notes: [
-            "Billed at 0.03 Crustdata credits per person profile returned (`limit` defaults to 25).",
-            "Empty result pages settle at 0 credits.",
+            "Provide at least one of `search: { query: '...' }` or `filters`.",
+            "Base cost is 0.03 credits per profile returned (`limit` defaults to 10); actual settlement reads Crustdata's `x-credits-used` header when present.",
         ],
     },
-    endpoint: "/screener/persondb/search",
-    request: { method: "POST", path: "/screener/persondb/search" },
+    endpoint: "/person/search",
+    request: { method: "POST", path: "/person/search" },
     input: {
         schema: {
             body: zPersonSearchBody.extend({
-                limit: shape.limit.unwrap().default(25),
+                limit: shape.limit.unwrap().default(10),
             }),
         },
     },
     usage: {
         model: {
             kind: UsageModelKind.PER_UNIT,
-            unit: Unit.RESULT,
-            label: "profiles returned",
-            consumes: { credit: "default", amount: 0.03 },
+            unit: Unit.CREDIT,
+            label: "0.01 credits",
+            consumes: { credit: "default", amount: 0.01 },
         },
         estimate: ({ data }) => ({
-            counts: { RESULT: data.input.body.limit },
-        }),
-        evidence: ({ data, utils }) => ({
             counts: {
-                RESULT: utils.json.optionalLen(data.output, "$.profiles") ?? 0,
+                CREDIT: data.input.body.limit * 3,
             },
         }),
+        evidence: ({ data, utils }) => {
+            const headerCredits = utils.json.optionalGet(
+                data.lifecycle?.state ?? null,
+                "$.data.actualCredits",
+            );
+            if (typeof headerCredits === "number") {
+                return { counts: { CREDIT: Math.round(headerCredits * 100) } };
+            }
+            const count = utils.json.optionalLen(data.output, "$.profiles") ??
+                0;
+            return {
+                counts: {
+                    CREDIT: count * 3,
+                },
+            };
+        },
     },
 });

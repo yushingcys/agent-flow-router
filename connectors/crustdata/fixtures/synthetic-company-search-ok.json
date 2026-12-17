@@ -1,6 +1,6 @@
 {
     "name": "synthetic-company-search-ok",
-    "description": "Synthetic happy Crustdata companydb search returning two matching companies.",
+    "description": "Synthetic Crustdata v2 company search returning two matching companies with x-credits-used header.",
     "calls": [
         {
             "req": {
@@ -9,17 +9,24 @@
             },
             "res": {
                 "status": 200,
+                "headers": {
+                    "x-credits-used": "0.06"
+                },
                 "body": {
                     "companies": [
                         {
-                            "company_id": 1001,
-                            "company_name": "Stripe",
-                            "company_website_domain": "stripe.com"
+                            "crustdata_company_id": 1001,
+                            "basic_info": {
+                                "name": "Stripe",
+                                "primary_domain": "stripe.com"
+                            }
                         },
                         {
-                            "company_id": 1002,
-                            "company_name": "Adyen",
-                            "company_website_domain": "adyen.com"
+                            "crustdata_company_id": 1002,
+                            "basic_info": {
+                                "name": "Adyen",
+                                "primary_domain": "adyen.com"
+                            }
                         }
                     ],
                     "total_count": 2,
