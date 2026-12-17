@@ -1,0 +1,37 @@
+{
+    "name": "synthetic-user-followers-ok",
+    "description": "Synthetic HikerAPI g2/user/followers 200 paginated response.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.url}}?user_id=25025320"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "response": {
+                        "users": [
+                            {
+                                "pk": "1001",
+                                "username": "maya_chen",
+                                "full_name": "Maya Chen",
+                                "is_private": false,
+                                "is_verified": false
+                            },
+                            {
+                                "pk": "1002",
+                                "username": "devon_park",
+                                "full_name": "Devon Park",
+                                "is_private": true,
+                                "is_verified": false
+                            }
+                        ],
+                        "has_more": true
+                    },
+                    "next_page_id": "cursor_followers_p2"
+                }
+            }
+        }
+    ]
+}

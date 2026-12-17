@@ -1,0 +1,54 @@
+{
+    "name": "synthetic-person-search-ok",
+    "description": "Synthetic Nymeria v4/person/search 200 response returning 2 people (2 credits).",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.url}}?title=head+of+talent&title=head+of+people&country=united+states&limit=2"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "status": 200,
+                    "meta": {
+                        "title": ["head of talent", "head of people"],
+                        "country": "united states",
+                        "limit": 2,
+                        "offset": 0
+                    },
+                    "data": [
+                        {
+                            "id": "c91d7e02-3f58-8a6b-9c14-d20b7a51e3f8",
+                            "full_name": "maren oakhollow",
+                            "job_title": "head of talent",
+                            "job_company_name": "fernhill robotics",
+                            "work_email": "maren@fernhill.io",
+                            "profiles": [
+                                {
+                                    "network": "linkedin",
+                                    "url": "https://www.linkedin.com/in/marenoakhollow",
+                                    "username": "marenoakhollow"
+                                }
+                            ]
+                        },
+                        {
+                            "id": "a21b4c09-1e44-4d2a-8b91-9f3c1e7b2a10",
+                            "full_name": "jordan kessler",
+                            "job_title": "head of people",
+                            "job_company_name": "northstar bio",
+                            "work_email": "jordan@northstar.example",
+                            "profiles": [
+                                {
+                                    "network": "linkedin",
+                                    "url": "https://www.linkedin.com/in/jordankessler",
+                                    "username": "jordankessler"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            }
+        }
+    ]
+}

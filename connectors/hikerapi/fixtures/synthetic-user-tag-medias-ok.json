@@ -1,0 +1,37 @@
+{
+    "name": "synthetic-user-tag-medias-ok",
+    "description": "Synthetic HikerAPI v2/user/tag/medias 200 response with tagged posts.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.url}}?user_id=25025320&safe_int=true"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "response": {
+                        "items": [
+                            {
+                                "pk": "3169346321139418017",
+                                "code": "CxYz123AbCd",
+                                "user": {
+                                    "pk": "1001",
+                                    "username": "maya_chen",
+                                    "full_name": "Maya Chen"
+                                },
+                                "caption": {
+                                    "text": "Demo day dinner with @example_founder!"
+                                },
+                                "like_count": 84,
+                                "comment_count": 12
+                            }
+                        ],
+                        "more_available": false
+                    },
+                    "next_page_id": null
+                }
+            }
+        }
+    ]
+}

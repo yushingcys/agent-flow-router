@@ -1,0 +1,30 @@
+{
+    "name": "synthetic-user-following-ok",
+    "description": "Synthetic HikerAPI g2/user/following 200 paginated response.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.url}}?user_id=25025320&page_id=cursor_following_p1"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "response": {
+                        "users": [
+                            {
+                                "pk": "1001",
+                                "username": "maya_chen",
+                                "full_name": "Maya Chen",
+                                "is_private": false,
+                                "is_verified": false
+                            }
+                        ],
+                        "has_more": false
+                    },
+                    "next_page_id": null
+                }
+            }
+        }
+    ]
+}

@@ -1,0 +1,24 @@
+{
+    "name": "synthetic-email-verify-ok",
+    "description": "Synthetic Nymeria v4/email/verify 200 response confirming a deliverable email.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.url}}?email=maren%40fernhill.io"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "status": 200,
+                    "data": {
+                        "result": "valid",
+                        "flags": ["has_dns", "smtp_connectable"],
+                        "suggested_correction": "",
+                        "execution_time": 212
+                    }
+                }
+            }
+        }
+    ]
+}

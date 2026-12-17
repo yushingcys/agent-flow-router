@@ -1,0 +1,19 @@
+{
+    "name": "synthetic-error",
+    "description": "Synthetic HikerAPI 404 UserNotFound error response settling zero usage.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.url}}?username=no_such_user_xyz"
+            },
+            "res": {
+                "status": 404,
+                "body": {
+                    "detail": "User not found",
+                    "exc_type": "UserNotFound"
+                }
+            }
+        }
+    ]
+}

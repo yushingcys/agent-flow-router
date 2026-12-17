@@ -1,0 +1,34 @@
+{
+    "name": "synthetic-media-comments-ok",
+    "description": "Synthetic HikerAPI v2/media/comments 200 response.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.url}}?id=3169346321139418017&sort_order=recent"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "response": {
+                        "comments": [
+                            {
+                                "pk": "18012345678901234",
+                                "text": "Congrats on the launch! See you Friday.",
+                                "created_at": 1730000000,
+                                "user": {
+                                    "pk": "1001",
+                                    "username": "maya_chen",
+                                    "full_name": "Maya Chen"
+                                }
+                            }
+                        ],
+                        "comment_count": 12,
+                        "has_more_comments": true
+                    },
+                    "next_page_id": "cursor_comments_p2"
+                }
+            }
+        }
+    ]
+}
