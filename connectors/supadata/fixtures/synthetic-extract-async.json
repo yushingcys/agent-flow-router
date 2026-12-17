@@ -1,0 +1,40 @@
+{
+    "name": "synthetic-extract-async",
+    "description": "SYNTHETIC async 202 -> completed chain for supadata#v1/extract (10 credits).",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 202,
+                "headers": {
+                    "x-billable-requests": "10"
+                },
+                "body": {
+                    "jobId": "job-extract-001"
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.origin}}/v1/extract/job-extract-001"
+            },
+            "res": {
+                "status": 200,
+                "headers": {
+                    "x-billable-requests": "0"
+                },
+                "body": {
+                    "status": "completed",
+                    "data": {
+                        "topics": ["MCP", "Social APIs"],
+                        "summary": "Overview of social data APIs."
+                    }
+                }
+            }
+        }
+    ]
+}

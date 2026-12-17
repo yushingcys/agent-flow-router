@@ -1,0 +1,30 @@
+{
+    "name": "synthetic-tiktok-transcript",
+    "description": "SYNTHETIC happy chain for scrapecreators#v1/tiktok/video/transcript with long AI transcription charging 30 credits via credits_charged.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.url}}?url=https%3A%2F%2Fwww.tiktok.com%2F%40creator%2Fvideo%2F7499229683859426602&use_ai_as_fallback=true&allow_long_transcription=true"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "success": true,
+                    "credits_remaining": 24969,
+                    "credits_charged": 30,
+                    "id": "7499229683859426602",
+                    "url": "https://www.tiktok.com/@creator/video/7499229683859426602",
+                    "transcript": "Welcome back to the channel, today we are testing social APIs.",
+                    "transcript_with_timestamp": [
+                        {
+                            "start": 0,
+                            "end": 3.5,
+                            "text": "Welcome back to the channel, today we are testing social APIs."
+                        }
+                    ]
+                }
+            }
+        }
+    ]
+}

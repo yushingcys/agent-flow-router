@@ -1,0 +1,29 @@
+{
+    "name": "synthetic-instagram-comments-replies",
+    "description": "SYNTHETIC happy chain for scrapecreators#v2/instagram/post/comments with include_replies=true (15 credits).",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.url}}?url=https%3A%2F%2Fwww.instagram.com%2Freel%2FDOq6eV6iIgD&include_replies=true"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "success": true,
+                    "credits_remaining": 24926,
+                    "credits_charged": 15,
+                    "comments": [
+                        {
+                            "id": "17890001",
+                            "text": "Great breakdown!",
+                            "replies": [
+                                { "id": "17890002", "text": "Thanks!" }
+                            ]
+                        }
+                    ]
+                }
+            }
+        }
+    ]
+}

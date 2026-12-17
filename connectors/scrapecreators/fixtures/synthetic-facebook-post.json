@@ -1,0 +1,22 @@
+{
+    "name": "synthetic-facebook-post",
+    "description": "SYNTHETIC happy chain for scrapecreators#v1/facebook/post (1 credit).",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.url}}?url=https%3A%2F%2Fwww.facebook.com%2Fmeta%2Fposts%2F123456"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "success": true,
+                    "credits_remaining": 24924,
+                    "credits_charged": 1,
+                    "post_id": "123456",
+                    "reaction_count": 420
+                }
+            }
+        }
+    ]
+}

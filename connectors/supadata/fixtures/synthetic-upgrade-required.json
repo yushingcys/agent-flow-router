@@ -1,0 +1,20 @@
+{
+    "name": "synthetic-upgrade-required",
+    "description": "SYNTHETIC 402 upgrade-required response from Supadata.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.url}}?videoId=dQw4w9WgXcQ&lang=es"
+            },
+            "res": {
+                "status": 402,
+                "body": {
+                    "error": "upgrade-required",
+                    "message": "Upgrade Required",
+                    "details": "This endpoint requires a Pro plan or higher."
+                }
+            }
+        }
+    ]
+}

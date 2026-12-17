@@ -1,0 +1,28 @@
+{
+    "name": "synthetic-youtube-search",
+    "description": "SYNTHETIC happy chain for supadata#v1/youtube/search.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.url}}?query=ai+agents&type=video"
+            },
+            "res": {
+                "status": 200,
+                "headers": {
+                    "x-billable-requests": "1"
+                },
+                "body": {
+                    "results": [
+                        {
+                            "type": "video",
+                            "id": "dQw4w9WgXcQ",
+                            "title": "AI Agents Explained"
+                        }
+                    ],
+                    "nextPageToken": "tok-2"
+                }
+            }
+        }
+    ]
+}

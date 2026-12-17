@@ -18,7 +18,7 @@ Deno.test("tikhub: generated endpoints share one auth, one pool, and a flat USD 
     const ids = Object.keys(bundle.endpoints).filter((id) =>
         id.startsWith("tikhub#")
     );
-    assertEquals(ids.length, 894);
+    assertEquals(ids.length, 900);
     const auth = bundle.endpoints[ids[0]].auth.inject.$fn.key;
     const fromError = bundle.endpoints[ids[0]].output.fromError?.$fn.key;
     for (const id of ids) {

@@ -1,0 +1,20 @@
+{
+    "name": "synthetic-payment-required",
+    "description": "SYNTHETIC 402 insufficient credits response from ScrapeCreators.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.url}}?query=ai+agents"
+            },
+            "res": {
+                "status": 402,
+                "body": {
+                    "success": false,
+                    "error": "insufficient_credits",
+                    "message": "Not enough credits remaining"
+                }
+            }
+        }
+    ]
+}
