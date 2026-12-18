@@ -5,8 +5,8 @@ import { defineResource } from "@shared/core";
  * agentmail/inbox - an email inbox owned by this workspace. The externalId
  * is AgentMail's `inbox_id`, which IS the email address.
  *
- * USAGE: one FIXED line, $1 per month, CREATION_TIME-anchored (Monid's
- * "Email inbox" resource, from $1.00 per month, read 2026-10-27). The first
+ * USAGE: one FIXED line, $1 per month, CREATION_TIME-anchored
+ * ("Email inbox" resource, from $1.00 per month, read 2026-10-27). The first
  * month is charged by /create-inboxes itself.
  *
  * AgentMail deletes an inbox immediately and permanently, so

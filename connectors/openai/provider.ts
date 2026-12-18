@@ -6,7 +6,7 @@ import { defineProvider, presets } from "@shared/core";
  * `POST /v1/images/edits` (multipart). One Bearer-auth API at
  * `https://api.openai.com`.
  *
- * Each endpoint pins one model family under Monid's path
+ * Each endpoint pins one model family under its catalog path
  * (`openai#v1/image/<model>[-edit]`): gpt-image-2 (April 2026, quality
  * low/medium/high) and the GPT Image 2.5 pair gpt-image-2.5-sunburst
  * (editing precision) and gpt-image-2.5-flare (speed), which add the
@@ -14,8 +14,7 @@ import { defineProvider, presets } from "@shared/core";
  * family's alias and its dated snapshot.
  *
  * BILLING in US dollars at OpenAI's per-token card, the same for all
- * three models (OpenAI model pages, read 2026-10-29; Monid lists the
- * same): text input $5 / 1M tokens, image input $8 / 1M, image output
+ * three models (OpenAI model pages, read 2026-10-29): text input $5 / 1M tokens, image input $8 / 1M, image output
  * $30 / 1M. Every response reports `usage` with the input split into
  * text and image tokens, so the run settles on those counts. Cached
  * input discounts are not reported per response and are not modeled.

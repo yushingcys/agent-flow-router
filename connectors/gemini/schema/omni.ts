@@ -186,7 +186,7 @@ type BoundBody = {
 /**
  * The pre-run hold: video output tokens for the requested seconds at the
  * resolution's rate. 720p is Google's published 5,792 tokens/s; the other
- * tiers scale it by Monid's per-second card (360p 0.04, 720p 0.11, 1080p
+ * tiers scale it by the per-second rate card (360p 0.04, 720p 0.11, 1080p
  * 0.16, 4k 0.31 USD). ponytail: no duration holds the 10 s maximum (an
  * extension also holds the up-to-10 s source it returns), and input and
  * thinking tokens are not held; the run settles on Google's usage.

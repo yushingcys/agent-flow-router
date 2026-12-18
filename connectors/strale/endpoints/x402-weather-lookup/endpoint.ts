@@ -12,7 +12,7 @@ export default defineEndpoint({
             "Get the current weather and a 7-day forecast for a place or coordinates, from Open-Meteo. Source: Open-Meteo API (open-source weather forecast data).",
         categories: ["reference-data"],
         notes: [
-            "Runs the same Strale capability as `x402/v2/weather-lookup`; Monid lists both x402 protocol versions of it.",
+            "Runs the same Strale capability as `x402/v2/weather-lookup`; both x402 protocol versions are listed.",
         ],
     },
     endpoint: "/x402/weather-lookup",

@@ -14,7 +14,7 @@ const fixtures = fromFileUrl(new URL("./fixtures/", import.meta.url));
 const fixture = (name: string) => loadFixture(`${fixtures}${name}.json`);
 
 /** Every SerpApi endpoint in this catalog and the engine it runs;
- *  null = no engine. The original Monid list (2026-10-27) plus the
+ *  null = no engine. The initial catalog list (2026-10-27) plus the
  *  retail engines added for product comparison. */
 const ENGINES: Record<string, string | null> = {
     "airbnb/search": "airbnb",

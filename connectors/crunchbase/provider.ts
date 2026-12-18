@@ -5,8 +5,8 @@ import { defineProvider, presets, UsageModelKind } from "@shared/core";
  * Crunchbase Enterprise API v4 (`https://api.crunchbase.com/v4/data`),
  * authenticated by the `X-cb-user-key` header (docs api-essentials).
  *
- * Monid lists this provider as a parse.bot scraper with snake_case tool
- * names; each doc keeps Monid's path as its `endpoint` id and calls the
+ * Each doc keeps its snake_case catalog path as its `endpoint` id and calls
+ * the
  * real v4 route (design D22): entity lookups, single-card lookups
  * (`founders` / `jobs` / `raised_funding_rounds` ...), and the POST search
  * API.

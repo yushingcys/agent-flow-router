@@ -12,7 +12,7 @@ export default defineEndpoint({
             "Infer a phone number's line type from numbering-plan data. Returns line-type flags, SMS capability and country where available. Source: libphonenumber-js (Google libphonenumber port).",
         categories: ["data-validation"],
         notes: [
-            "Runs the same Strale capability as `x402/phone-type-detect`; Monid lists both x402 protocol versions of it.",
+            "Runs the same Strale capability as `x402/phone-type-detect`; both x402 protocol versions are listed.",
         ],
     },
     endpoint: "/x402/v2/phone-type-detect",

@@ -29,7 +29,7 @@ function capture(body: unknown) {
     return { engine, seen };
 }
 
-Deno.test("fishaudio: eight endpoints under Monid's paths, one auth fn", async () => {
+Deno.test("fishaudio: eight catalog endpoints, one auth fn", async () => {
     const bundle = await testBundle();
     const ids = Object.keys(bundle.endpoints)
         .filter((id) => id.startsWith("fishaudio#")).sort();

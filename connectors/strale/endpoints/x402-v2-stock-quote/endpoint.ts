@@ -12,7 +12,7 @@ export default defineEndpoint({
             "Look up a stock ticker's latest reported price, change, volume and available market status. Source: Yahoo Finance API (real-time market data).",
         categories: ["financial-data"],
         notes: [
-            "Runs the same Strale capability as `x402/stock-quote`; Monid lists both x402 protocol versions of it.",
+            "Runs the same Strale capability as `x402/stock-quote`; both x402 protocol versions are listed.",
         ],
     },
     endpoint: "/x402/v2/stock-quote",

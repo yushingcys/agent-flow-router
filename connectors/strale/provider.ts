@@ -6,12 +6,12 @@ import { defineProvider, presets } from "@shared/core";
  * IBAN / VAT / LEI validation, web and domain checks, document and text
  * extraction, developer utilities, and multi-step "solutions" that bundle
  * several checks into one priced call. A provider name cannot carry a dot
- * (design D1): Monid's slug is `api.strale.io`.
+ * (design D1): upstream host is `api.strale.io`.
  *
  * ONE WIRE SURFACE, keyed: a capability runs as `POST /v1/do
  * {capability_slug, inputs, max_price_cents}`, a solution as `POST
  * /v1/solutions/<slug>/execute {inputs, max_price_cents}`, Bearer
- * `sk_live_...`. Endpoint ids are Monid's x402 paths (`x402/<slug>`,
+ * `sk_live_...`. Endpoint ids are Strale's x402 paths (`x402/<slug>`,
  * `x402/v2/<slug>`, `x402/solutions/<slug>`), declared as `endpoint:`
  * (design D22). Each endpoint's input body is the capability's own
  * `inputs` object; its `toRequest` wraps it with the fixed slug and a

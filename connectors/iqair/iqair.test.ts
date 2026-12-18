@@ -12,7 +12,7 @@ import {
 const fixtures = fromFileUrl(new URL("./fixtures/", import.meta.url));
 const fixture = (name: string) => loadFixture(`${fixtures}${name}.json`);
 
-Deno.test("iqair: the 2 Monid ids with an API equivalent, per-call billing", async () => {
+Deno.test("iqair: the 2 catalog ids with an API equivalent, per-call billing", async () => {
     const bundle = await testBundle();
     const ids = Object.keys(bundle.endpoints).filter((id) =>
         id.startsWith("iqair#")

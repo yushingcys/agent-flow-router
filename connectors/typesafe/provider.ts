@@ -4,7 +4,7 @@ import { defineProvider, presets } from "@shared/core";
  * TypeSafe (typesafe.ai) - Jev, a System One decision model. One
  * synchronous JSON endpoint, `POST https://api.typesafe.ai/v1/systemone`,
  * Bearer auth (api.typesafe.ai/openapi.json v0.2.0, read 2026-10-29).
- * Monid lists it as `/systemone`, so the id keeps that path and the wire
+ * The catalog exposes it as `/systemone`, so the id keeps that path and the wire
  * path rides in `request.path` (design D22).
  *
  * BILLING. TypeSafe bills input tokens only - $0.042 per million on every

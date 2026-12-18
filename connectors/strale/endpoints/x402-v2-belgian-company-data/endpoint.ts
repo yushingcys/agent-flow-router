@@ -13,7 +13,7 @@ export default defineEndpoint({
         categories: ["company-enrichment"],
         notes: [
             "Provide at least one of: `enterprise_number`, `company_name`, `name`, `query`, `task`.",
-            "Runs the same Strale capability as `x402/belgian-company-data`; Monid lists both x402 protocol versions of it.",
+            "Runs the same Strale capability as `x402/belgian-company-data`; both x402 protocol versions are listed.",
         ],
     },
     endpoint: "/x402/v2/belgian-company-data",

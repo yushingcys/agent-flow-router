@@ -32,8 +32,8 @@ const INPUTS = JSON.parse(
     await Deno.readTextFile(`${HERE}test-inputs.json`),
 ) as Record<string, Record<string, Json>>;
 
-/** Monid's 23 Topaz paths (monid.ai/tools/topaz, 2026-10-27). */
-const MONID_PATHS = [
+/** The 23 Topaz catalog paths. */
+const TOPAZ_PATHS = [
     "image/denoise",
     "image/denoise-generative",
     "image/lighting",
@@ -114,9 +114,9 @@ const run = async (id: string, fixture: string, input = inputFor(id)) =>
         fixture: await loadFixture(`${HERE}fixtures/${fixture}.json`),
     });
 
-Deno.test("topaz: the endpoint ids are exactly Monid's paths", async () => {
-    assertEquals(await ids(""), MONID_PATHS.map((p) => `topaz#${p}`));
-    assertEquals(Object.keys(HOLD).sort(), MONID_PATHS);
+Deno.test("topaz: the endpoint ids match the catalog paths", async () => {
+    assertEquals(await ids(""), TOPAZ_PATHS.map((p) => `topaz#${p}`));
+    assertEquals(Object.keys(HOLD).sort(), TOPAZ_PATHS);
 });
 
 Deno.test("topaz: every image endpoint completes the shared chain on Topaz's billed credits", async () => {
@@ -152,7 +152,7 @@ Deno.test("topaz: every video endpoint completes the shared chain on the cost lo
 });
 
 Deno.test("topaz: the hold is the vendor rate over the requested output", async () => {
-    for (const path of MONID_PATHS) {
+    for (const path of TOPAZ_PATHS) {
         const id = `topaz#${path}`;
         const estimate = await estimateEndpoint(
             await testSealedUnit(id),

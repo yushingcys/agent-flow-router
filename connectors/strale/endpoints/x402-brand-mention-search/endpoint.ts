@@ -12,7 +12,7 @@ export default defineEndpoint({
             "Find mentions of a brand on Google: link, title, snippet, sentiment and type of source for each. Source: Serper.dev API (Google Search results, brand monitoring).",
         categories: ["company-enrichment", "seo"],
         notes: [
-            "Runs the same Strale capability as `x402/v2/brand-mention-search`; Monid lists both x402 protocol versions of it.",
+            "Runs the same Strale capability as `x402/v2/brand-mention-search`; both x402 protocol versions are listed.",
         ],
     },
     endpoint: "/x402/brand-mention-search",

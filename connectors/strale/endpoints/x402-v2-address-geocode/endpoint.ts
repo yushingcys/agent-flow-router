@@ -12,7 +12,7 @@ export default defineEndpoint({
             "Turn an address into latitude and longitude, with its components and bounding box, from OpenStreetMap. Source: OpenStreetMap Nominatim.",
         categories: ["reference-data"],
         notes: [
-            "Runs the same Strale capability as `x402/address-geocode`; Monid lists both x402 protocol versions of it.",
+            "Runs the same Strale capability as `x402/address-geocode`; both x402 protocol versions are listed.",
         ],
     },
     endpoint: "/x402/v2/address-geocode",

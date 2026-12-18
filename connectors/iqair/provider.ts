@@ -4,17 +4,15 @@ import { defineProvider, UsageModelKind } from "@shared/core";
  * IQAir AirVisual API (api-docs.iqair.com) - real-time air quality and
  * weather for cities worldwide.
  *
- * Monid lists IQAir as a parse.bot scraper (snake_case tool names,
- * docUrl parse.bot/marketplace/iqair-com-api). IQAir has a real keyed
- * API, so the endpoints with an API equivalent keep Monid's id
+ * IQAir has a real keyed API, so the endpoints with an API equivalent keep
+ * their snake_case catalog id
  * (`endpoint:`) and call `https://api.airvisual.com/v2` instead. Auth is
  * the `key` QUERY parameter (no header form is documented), so
  * `deno task record` keeps it in the recorded URL: scrub it by hand.
  *
  * Rate card: AirVisual plans meter API calls (per-minute and monthly
  * call quotas per key, `call_limit_reached` past them), with no cost in
- * the response. One pool `default` = API calls, PER_CALL 1. Monid's
- * prices are the scraper's, not IQAir's.
+ * the response. One pool `default` = API calls, PER_CALL 1.
  *
  * Not mapped (no API equivalent): get_world_air_quality (iqair.com's
  * world ranking pages) and get_map_data (iqair.com's map tiles).

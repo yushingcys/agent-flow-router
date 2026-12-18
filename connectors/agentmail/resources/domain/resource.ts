@@ -6,8 +6,8 @@ import { defineResource } from "@shared/core";
  * externalId is AgentMail's `domain_id`; the domain name rides in `data` so
  * /create-inboxes can check an inbox's domain against the owned set.
  *
- * USAGE: one FIXED line, $1 per month, CREATION_TIME-anchored (Monid's
- * "Custom email domain" resource, read 2026-10-27). The first month is
+ * USAGE: one FIXED line, $1 per month, CREATION_TIME-anchored
+ * ("Custom email domain" resource, read 2026-10-27). The first month is
  * charged by /create-domains itself.
  *
  * Deletion is immediate upstream, so /release-domains deletes in the run

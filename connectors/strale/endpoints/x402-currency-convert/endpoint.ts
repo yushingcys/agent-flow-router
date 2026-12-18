@@ -12,7 +12,7 @@ export default defineEndpoint({
             "Convert an amount between currencies at European Central Bank rates. Returns the converted amount and the rate. Source: European Central Bank daily reference rates.",
         categories: ["financial-data"],
         notes: [
-            "Runs the same Strale capability as `x402/v2/currency-convert`; Monid lists both x402 protocol versions of it.",
+            "Runs the same Strale capability as `x402/v2/currency-convert`; both x402 protocol versions are listed.",
         ],
     },
     endpoint: "/x402/currency-convert",

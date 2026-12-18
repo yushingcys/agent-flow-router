@@ -26,7 +26,7 @@ const BODIES: Record<string, Json> = {
     "gemini#v1/video/omni-flash-extend": { input: [VIDEO, TEXT] },
 };
 
-Deno.test("gemini: five Omni endpoints under Monid's paths plus the file reader, shared fns", async () => {
+Deno.test("gemini: five Omni endpoints plus the file reader, shared fns", async () => {
     const bundle = await testBundle();
     const ids = Object.keys(bundle.endpoints)
         .filter((id) => id.startsWith("gemini#")).sort();

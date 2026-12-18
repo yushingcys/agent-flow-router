@@ -10,8 +10,8 @@ import { defineProvider, presets } from "@shared/core";
  * with Contact Data / Premium / Premium with Contact Data, and Company
  * Base / Premium. The product is an ACCOUNT fact - an account holds one
  * person product and one company product, and a response carries only
- * the fields that product covers. Monid lists the six products as six
- * paths; each doc here keeps Monid's path as its `endpoint` id and sends
+ * the fields that product covers. Each of the six products has its own
+ * `endpoint` id and sends
  * the vendor's one shared wire path (design D22, the contactout twins).
  *
  * BILLING: "every record the API returns costs one credit of that

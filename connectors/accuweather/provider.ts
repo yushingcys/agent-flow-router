@@ -4,10 +4,9 @@ import { defineProvider, presets, UsageModelKind } from "@shared/core";
  * AccuWeather Core Weather API (developer.accuweather.com) - location
  * search, current conditions, and daily forecasts.
  *
- * Monid lists AccuWeather as a parse.bot scraper (snake_case tool names,
- * docUrl parse.bot/marketplace/accuweather-com-api). AccuWeather has a
- * real keyed API, so each endpoint keeps Monid's id (`endpoint:`) and
- * calls `https://dataservice.accuweather.com` instead. Auth is
+ * Each endpoint keeps its snake_case catalog id (`endpoint:`) and
+ * calls AccuWeather's real keyed API at
+ * `https://dataservice.accuweather.com`. Auth is
  * `Authorization: Bearer <key>` (developer.accuweather.com/documentation/
  * authentication, read 2026-10-29); the legacy `apikey` query parameter
  * is not used.
@@ -15,7 +14,7 @@ import { defineProvider, presets, UsageModelKind } from "@shared/core";
  * Rate card: AccuWeather plans meter API calls (a daily or monthly call
  * quota per key), with no per-call cost in the response. One pool
  * `default` = API calls, PER_CALL 1; get_weather makes two calls and
- * draws 2. Monid's prices are the scraper's, not AccuWeather's.
+ * draws 2.
  */
 export default defineProvider({
     name: "accuweather",

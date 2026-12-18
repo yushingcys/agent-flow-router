@@ -81,7 +81,7 @@ for (
     }
 }
 
-Deno.test("elevenlabs: nine endpoints under Monid's paths, one auth fn, dollars", async () => {
+Deno.test("elevenlabs: nine catalog endpoints, one auth fn, dollars", async () => {
     const bundle = await testBundle();
     const ids = Object.keys(bundle.endpoints)
         .filter((id) => id.startsWith("elevenlabs#")).sort();

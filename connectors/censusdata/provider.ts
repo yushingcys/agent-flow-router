@@ -4,8 +4,8 @@ import { defineProvider, presets, UsageModelKind } from "@shared/core";
  * censusdata.xyz - a hosted agent that answers plain-English US Census
  * Bureau (American Community Survey) questions from live Census API data
  * (https://censusdata.xyz/skill, OpenAPI at
- * https://censusdata.xyz/openapi.json, read 2026-10-29). Monid's slug is
- * `censusdata.xyz`; a provider name cannot carry a dot (design D1).
+ * https://censusdata.xyz/openapi.json, read 2026-10-29). The upstream domain
+ * is `censusdata.xyz`; a provider name cannot carry a dot (design D1).
  *
  * Two GETs on `https://censusdata.xyz`, input as query params, auth the
  * `X-API-Key` header (the vendor also takes an `api_key` query param; the

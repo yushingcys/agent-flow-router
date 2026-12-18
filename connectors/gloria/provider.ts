@@ -5,12 +5,12 @@ import { defineProvider, presets, UsageModelKind } from "@shared/core";
  * ticker summaries, and Polymarket scorings from Crypto Briefing's
  * Gloria Data Platform.
  *
- * Monid sells Gloria's x402 surface (`https://api.itsgloria.ai/<path>`,
+ * Gloria exposes an x402 surface (`https://api.itsgloria.ai/<path>`,
  * slug `api.itsgloria.ai`; a provider name here cannot carry a dot -
  * design D1). We call the token REST API instead,
  * `https://ai-hub.cryptobriefing.com`, with the account's API token as
  * `Authorization: Bearer` (the REST API also takes `?token=`, which we
- * never use so the token stays out of URLs). Ids keep Monid's paths
+ * never use so the token stays out of URLs). Ids keep the x402 paths
  * (`endpoint:`); `request.path` is the REST route
  * (docs: github.com/cryptobriefing/gloria-docs, the live OpenAPI at
  * ai-hub.cryptobriefing.com/openapi.json, read 2026-10-29).

@@ -12,7 +12,7 @@ export default defineEndpoint({
             "Identify possible countries and identifier types from a company registration number's format. Returns candidate matches and confidence levels. Source: Algorithmic (pattern matching for org number formats across 20+ countries).",
         categories: ["company-enrichment"],
         notes: [
-            "Runs the same Strale capability as `x402/v2/company-id-detect`; Monid lists both x402 protocol versions of it.",
+            "Runs the same Strale capability as `x402/v2/company-id-detect`; both x402 protocol versions are listed.",
         ],
     },
     endpoint: "/x402/company-id-detect",

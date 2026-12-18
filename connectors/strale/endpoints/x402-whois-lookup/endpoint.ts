@@ -12,7 +12,7 @@ export default defineEndpoint({
             "Look up a domain's WHOIS record: registrar, creation and expiry dates, name servers, registrant details and the raw record. Source: WHOIS protocol (ICANN-accredited registrar databases).",
         categories: ["domain-intelligence"],
         notes: [
-            "Runs the same Strale capability as `x402/v2/whois-lookup`; Monid lists both x402 protocol versions of it.",
+            "Runs the same Strale capability as `x402/v2/whois-lookup`; both x402 protocol versions are listed.",
         ],
     },
     endpoint: "/x402/whois-lookup",

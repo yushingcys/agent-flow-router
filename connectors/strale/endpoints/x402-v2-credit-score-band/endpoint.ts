@@ -12,7 +12,7 @@ export default defineEndpoint({
             "Map a supplied credit score to a risk band using supported scoring systems. Returns the band, estimated percentile and interpretation. Source: Strale credit reference (published scoring guidelines).",
         categories: ["data-processing"],
         notes: [
-            "Runs the same Strale capability as `x402/credit-score-band`; Monid lists both x402 protocol versions of it.",
+            "Runs the same Strale capability as `x402/credit-score-band`; both x402 protocol versions are listed.",
         ],
     },
     endpoint: "/x402/v2/credit-score-band",

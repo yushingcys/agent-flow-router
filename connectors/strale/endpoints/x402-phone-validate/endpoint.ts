@@ -12,7 +12,7 @@ export default defineEndpoint({
             "Check a phone number's format and numbering-plan rules. Returns its E.164 form, country and available line type without confirming activity. Source: libphonenumber-js (Google libphonenumber port).",
         categories: ["data-validation"],
         notes: [
-            "Runs the same Strale capability as `x402/v2/phone-validate`; Monid lists both x402 protocol versions of it.",
+            "Runs the same Strale capability as `x402/v2/phone-validate`; both x402 protocol versions are listed.",
         ],
     },
     endpoint: "/x402/phone-validate",

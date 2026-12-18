@@ -99,4 +99,4 @@ Replay tests use fixtures and do not call paid providers. Run `deno task test:li
 
 ## License
 
-MIT. The engine, compiler, and many connector definitions derive from Monid's MIT-licensed connector framework. See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES). This repository begins with a fresh history containing only the extracted public router.
+MIT. See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES). This repository begins with a fresh history containing only the extracted public router.

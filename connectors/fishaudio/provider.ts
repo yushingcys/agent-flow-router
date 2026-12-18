@@ -12,8 +12,7 @@ import { defineProvider, presets } from "@shared/core";
  * uploads take base64 audio and go out multipart.
  *
  * BILLING in US dollars at Fish Audio's pay-as-you-go card
- * (docs.fish.audio pricing-and-rate-limits, read 2026-10-27; Monid lists the
- * same): TTS $15 per million UTF-8 bytes of text ($50 on drama-3), speech to
+ * (docs.fish.audio pricing-and-rate-limits, read 2026-10-27): TTS $15 per million UTF-8 bytes of text ($50 on drama-3), speech to
  * text $0.36 per audio hour rounded up to the second, voice design $0.01 per
  * successful request; voice library and model management are free. No
  * response reports a cost, so the derived fold is the bill.

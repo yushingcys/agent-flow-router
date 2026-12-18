@@ -4,7 +4,7 @@ import { zTtsFields } from "../../schema/tts.ts";
 import { voiceGateStart } from "../../schema/voice-gate.ts";
 
 /**
- * Monid's Turbo Free promo listing. Same HeyGen call as /text-to-speech
+ * Turbo Free promo listing. Same HeyGen call as /text-to-speech
  * (`POST /v3/models/audio/tts`) with `model` pinned to HeyGen's own free
  * `heygen-voice-1-turbo-free`, which HeyGen bills at $0 through
  * 2026-11-30. HeyGen never upgrades a free request to a paid model.

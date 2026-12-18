@@ -10,7 +10,7 @@ import { defineProvider, UsageModelKind } from "@shared/core";
  * ONE wire call for almost everything: `GET https://serpapi.com/search`
  * with an `engine` query parameter choosing the backend. Each endpoint
  * here is one engine (or one engine in one mode), so the public identity
- * is Monid's `<platform>/<name>` path (`endpoint`), and the engine rides
+ * is the `<platform>/<name>` path (`endpoint`), and the engine rides
  * as a fixed `engine` query parameter bound in each endpoint.ts
  * (`zEngine`). Auth is the `api_key` QUERY parameter - SerpApi documents
  * no header form - so `deno task record` would keep the key in the
@@ -19,12 +19,11 @@ import { defineProvider, UsageModelKind } from "@shared/core";
  * Rate card: SerpApi meters "searches" - one per successful call, cached
  * and errored searches free; Extract crawl mode bills one per extracted
  * page. One pool `default`, PER_CALL 1; the crawl endpoint overrides with
- * PER_UNIT RESULT. Monid sells every endpoint here at $0.015 a search
- * (monid.ai/tools/serpapi, read 2026-10-27).
+ * PER_UNIT RESULT. Standard search endpoints are priced at $0.015 a search
+ * (read 2026-10-27).
  *
  * Not exposed: `async` (submit-then-poll through the Searches Archive
- * API), `output` (html / md bodies instead of JSON), and the engines
- * Monid does not list.
+ * API), `output` (html / md bodies instead of JSON), and unlisted engines.
  */
 export default defineProvider({
     name: "serpapi",

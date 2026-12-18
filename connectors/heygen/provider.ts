@@ -18,8 +18,8 @@ import { defineProvider, presets } from "@shared/core";
  * workspace, and inline base64 would bloat the run record.
  *
  * BILLING in US dollars - HeyGen's API wallet is dollar-denominated. Rates
- * are HeyGen's self-serve API prices as Monid lists them with no markup
- * (monid.ai/tools/heygen, read 2026-10-29; platform.heygen.com/pricing is a
+ * are HeyGen's self-serve API prices with no markup
+ * (read 2026-10-29; platform.heygen.com/pricing is a
  * signed-in dashboard). No response carries a dollar figure, so there is no
  * `usage.consolidate`: the derived fold is the bill.
  */

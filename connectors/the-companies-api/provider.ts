@@ -7,8 +7,8 @@ import { defineProvider } from "@shared/core";
  * authenticated by `Authorization: Basic <api token>` (docs
  * api/authentication - the token itself, not a base64 user:password).
  *
- * Monid lists this provider as a parse.bot scraper with snake_case tool
- * names; each doc keeps Monid's path as its `endpoint` id and calls the
+ * Each doc keeps its snake_case catalog path as its `endpoint` id and calls
+ * the
  * vendor's real route (design D22).
  *
  * BILLING: one prepaid credit pool (`default`). Billed responses report

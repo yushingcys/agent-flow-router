@@ -12,7 +12,7 @@ export default defineEndpoint({
             "Check an IBAN's format, length and checksum, and split out the country, bank code and branch code. Source: Algorithmic validation (ISO 13616 IBAN standard + bank registry).",
         categories: ["data-validation"],
         notes: [
-            "Runs the same Strale capability as `x402/v2/iban-validate`; Monid lists both x402 protocol versions of it.",
+            "Runs the same Strale capability as `x402/v2/iban-validate`; both x402 protocol versions are listed.",
         ],
     },
     endpoint: "/x402/iban-validate",

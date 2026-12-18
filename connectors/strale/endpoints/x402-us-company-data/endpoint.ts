@@ -13,7 +13,7 @@ export default defineEndpoint({
         categories: ["company-enrichment"],
         notes: [
             "Provide at least one of: `company`, `cik`, `company_name`, `ticker`.",
-            "Runs the same Strale capability as `x402/v2/us-company-data`; Monid lists both x402 protocol versions of it.",
+            "Runs the same Strale capability as `x402/v2/us-company-data`; both x402 protocol versions are listed.",
         ],
     },
     endpoint: "/x402/us-company-data",

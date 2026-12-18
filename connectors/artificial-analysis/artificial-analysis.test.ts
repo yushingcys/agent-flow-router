@@ -11,7 +11,7 @@ import {
 const fixtures = fromFileUrl(new URL("./fixtures/", import.meta.url));
 const fixture = (name: string) => loadFixture(`${fixtures}${name}.json`);
 
-/** Monid id -> the V2 Data API route it calls. */
+/** Catalog endpoint id -> the V2 Data API route it calls. */
 const ROUTES: Record<string, string> = {
     "get_models_list": "/language/models/free",
     "get_model_detail": "/language/models/{slug}",
@@ -19,7 +19,7 @@ const ROUTES: Record<string, string> = {
     "get_speech_image_video_models": "/media/{media_type}/models/free",
 };
 
-Deno.test("artificial-analysis: Monid ids, x-api-key auth, all FREE", async () => {
+Deno.test("artificial-analysis: catalog ids, x-api-key auth, all FREE", async () => {
     const bundle = await testBundle();
     const ids = Object.keys(bundle.endpoints).filter((id) =>
         id.startsWith("artificial-analysis#")

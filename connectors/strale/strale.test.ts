@@ -12,7 +12,7 @@ const fixtures = fromFileUrl(new URL("./fixtures/", import.meta.url));
 const fixture = (name: string) => loadFixture(`${fixtures}${name}.json`);
 type Body = Record<string, unknown> & { result: Record<string, unknown> };
 
-Deno.test("strale: 188 Monid paths, capabilities via /v1/do with their slug fixed, solutions via execute", async () => {
+Deno.test("strale: 188 catalog paths, capabilities via /v1/do with their slug fixed, solutions via execute", async () => {
     const bundle = await testBundle();
     const docs = Object.values(bundle.endpoints).filter((d) =>
         d.provider === "strale"

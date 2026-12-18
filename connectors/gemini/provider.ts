@@ -8,7 +8,7 @@ import { defineProvider, presets } from "@shared/core";
  * Omni runs on the Interactions API, not Veo's `:predictLongRunning`: each
  * endpoint creates a background interaction (`POST /v1beta/interactions`
  * with `background: true`) and polls `GET /v1beta/interactions/{id}`
- * (`schema/omni.ts`). Each Monid path pins one Omni task mode
+ * (`schema/omni.ts`). Each catalog path pins one Omni task mode
  * (`generation_config.video_config.task`).
  *
  * The finished video is delivered by uri by default: it lives in the

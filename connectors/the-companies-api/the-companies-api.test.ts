@@ -12,7 +12,7 @@ const fixtures = fromFileUrl(new URL("./fixtures/", import.meta.url));
 const fixture = (name: string) => loadFixture(`${fixtures}${name}.json`);
 const P = "the-companies-api#";
 
-Deno.test("the-companies-api: Monid ids over the real v2 routes", async () => {
+Deno.test("the-companies-api: catalog ids over the real v2 routes", async () => {
     const bundle = await testBundle();
     const urls = Object.fromEntries(
         Object.values(bundle.endpoints)

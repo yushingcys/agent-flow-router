@@ -12,7 +12,7 @@ import {
 const fixtures = fromFileUrl(new URL("./fixtures/", import.meta.url));
 const fixture = (name: string) => loadFixture(`${fixtures}${name}.json`);
 
-/** Monid's five x402 paths (api.itsgloria.ai) and the REST route each
+/** Five x402 paths (api.itsgloria.ai) and the REST route each
  *  one calls. */
 const ROUTES: Record<string, string> = {
     "news": "/news",
@@ -22,7 +22,7 @@ const ROUTES: Record<string, string> = {
     "recaps": "/recaps",
 };
 
-Deno.test("gloria: Monid's 5 ids, one bearer auth, REST routes, per call", async () => {
+Deno.test("gloria: 5 catalog ids, one bearer auth, REST routes, per call", async () => {
     const bundle = await testBundle();
     const ids = Object.keys(bundle.endpoints).filter((id) =>
         id.startsWith("gloria#")

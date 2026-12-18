@@ -12,7 +12,7 @@ export default defineEndpoint({
             "Search Google and get structured results: title, link, snippet and position for each. Source: Serper.dev API (Google Search results).",
         categories: ["web-scraping"],
         notes: [
-            "Runs the same Strale capability as `x402/google-search`; Monid lists both x402 protocol versions of it.",
+            "Runs the same Strale capability as `x402/google-search`; both x402 protocol versions are listed.",
         ],
     },
     endpoint: "/x402/v2/google-search",

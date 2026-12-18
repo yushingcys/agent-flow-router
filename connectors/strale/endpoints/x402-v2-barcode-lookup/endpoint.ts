@@ -12,7 +12,7 @@ export default defineEndpoint({
             "Look up a product by UPC or EAN barcode. Returns the product name, brand and available nutrition details and images. Source: Open Food Facts API (barcode product database).",
         categories: ["reference-data"],
         notes: [
-            "Runs the same Strale capability as `x402/barcode-lookup`; Monid lists both x402 protocol versions of it.",
+            "Runs the same Strale capability as `x402/barcode-lookup`; both x402 protocol versions are listed.",
         ],
     },
     endpoint: "/x402/v2/barcode-lookup",

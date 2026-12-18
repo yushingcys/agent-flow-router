@@ -12,7 +12,7 @@ import {
 const fixtures = fromFileUrl(new URL("./fixtures/", import.meta.url));
 const fixture = (name: string) => loadFixture(`${fixtures}${name}.json`);
 
-Deno.test("browserbase: Monid's ids over the account API, one auth fn, dollars", async () => {
+Deno.test("browserbase: catalog ids over the account API, one auth fn, dollars", async () => {
     const bundle = await testBundle();
     const urls = Object.fromEntries(
         Object.entries(bundle.endpoints)

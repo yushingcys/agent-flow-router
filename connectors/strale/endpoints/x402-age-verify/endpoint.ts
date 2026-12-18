@@ -12,7 +12,7 @@ export default defineEndpoint({
             "Check whether a date of birth meets a minimum age. Returns the exact age, whether the threshold is met, and the days until it is. Source: Strale age calculator (pure date math).",
         categories: ["data-validation"],
         notes: [
-            "Runs the same Strale capability as `x402/v2/age-verify`; Monid lists both x402 protocol versions of it.",
+            "Runs the same Strale capability as `x402/v2/age-verify`; both x402 protocol versions are listed.",
         ],
     },
     endpoint: "/x402/age-verify",

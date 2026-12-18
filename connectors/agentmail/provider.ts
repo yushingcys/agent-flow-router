@@ -14,7 +14,7 @@ import { defineProvider, presets } from "@shared/core";
  * `inbox_id` the binding pre-gates, so upstream itself confines the read or
  * write to that inbox.
  *
- * RATE CARD (Monid, monid.ai/tools/agentmail, read 2026-10-27): an inbox
+ * RATE CARD (read 2026-10-27): an inbox
  * and a custom domain are $1/month each, a send / reply / forward / draft
  * send is $0.001, everything else is free. The pool is US dollars.
  */

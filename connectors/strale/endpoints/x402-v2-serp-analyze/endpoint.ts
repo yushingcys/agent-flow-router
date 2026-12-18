@@ -12,7 +12,7 @@ export default defineEndpoint({
             "Analyse Google results for a keyword: organic results, featured snippet, People Also Ask and other result features. Source: Serper.dev API (SERP analysis and feature extraction).",
         categories: ["reference-data"],
         notes: [
-            "Runs the same Strale capability as `x402/serp-analyze`; Monid lists both x402 protocol versions of it.",
+            "Runs the same Strale capability as `x402/serp-analyze`; both x402 protocol versions are listed.",
         ],
     },
     endpoint: "/x402/v2/serp-analyze",

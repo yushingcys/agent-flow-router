@@ -5,9 +5,8 @@ import { defineProvider, presets, UsageModelKind } from "@shared/core";
  * AI models: intelligence indices, speed, latency, prices, and arena Elo
  * rankings for image, video, and speech models.
  *
- * Monid lists a parse.bot scraper of the website (snake_case tool names,
- * docUrl parse.bot/marketplace/artificialanalysis-ai-api). We keep Monid's
- * ids via `endpoint` and call the vendor's own V2 Data API instead
+ * Each endpoint keeps its snake_case catalog id via `endpoint` and calls
+ * the vendor's own V2 Data API
  * (`https://artificialanalysis.ai/api/v2`, OpenAPI at `/api/v2/openapi`,
  * read 2026-10-29), `x-api-key` header auth. The legacy `/api/v2/data/*`
  * routes the older documentation page shows retire on 2026-11-04 (410

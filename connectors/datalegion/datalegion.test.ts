@@ -19,7 +19,7 @@ const PRODUCTS: Record<string, string> = {
     "datalegion#person/enrich/premium/pii": "person_premium_contact",
 };
 
-Deno.test("datalegion: six Monid product ids over two wire paths, one pool each", async () => {
+Deno.test("datalegion: six product ids over two wire paths, one pool each", async () => {
     const bundle = await testBundle();
     const docs = Object.values(bundle.endpoints).filter((d) =>
         d.provider === "datalegion"
