@@ -30,7 +30,7 @@ const VOICE: OwnedResource = {
 };
 const PUBLIC_VOICE = "83548de556df48ba8c09c42a57c51d85";
 
-Deno.test("heygen: ten endpoints under Monid's paths, one auth fn, shared lifecycle fns", async () => {
+Deno.test("heygen: ten catalog endpoints, one auth fn, shared lifecycle fns", async () => {
     const bundle = await testBundle();
     const ids = Object.keys(bundle.endpoints)
         .filter((id) => id.startsWith("heygen#")).sort();

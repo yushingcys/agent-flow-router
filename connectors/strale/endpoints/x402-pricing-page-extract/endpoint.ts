@@ -12,7 +12,7 @@ export default defineEndpoint({
             "Read a SaaS pricing page: plans, prices, features per plan, billing periods, trials and guarantees. Source: Pricing pages (web scraping) + Claude API extraction.",
         categories: ["company-enrichment", "seo"],
         notes: [
-            "Runs the same Strale capability as `x402/v2/pricing-page-extract`; Monid lists both x402 protocol versions of it.",
+            "Runs the same Strale capability as `x402/v2/pricing-page-extract`; both x402 protocol versions are listed.",
         ],
     },
     endpoint: "/x402/pricing-page-extract",

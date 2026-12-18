@@ -14,8 +14,7 @@ import { defineProvider, presets } from "@shared/core";
  * stay declarative.
  *
  * BILLING in US dollars at ElevenLabs' published API prices
- * (elevenlabs.io/pricing/api, read 2026-10-27), which are also Monid's
- * listing: TTS $0.08 / 1K characters ($0.04 on Flash/Turbo), Scribe $0.22 /
+ * (elevenlabs.io/pricing/api, read 2026-10-27): TTS $0.08 / 1K characters ($0.04 on Flash/Turbo), Scribe $0.22 /
  * audio hour (+$0.05 keyterms, +$0.07 transcript editing), sound effects,
  * voice changer and voice isolator $0.12 / minute, music $0.15 / minute,
  * forced alignment $0.22 / hour. No response carries a dollar figure, so

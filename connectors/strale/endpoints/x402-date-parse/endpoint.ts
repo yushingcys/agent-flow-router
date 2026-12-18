@@ -12,7 +12,7 @@ export default defineEndpoint({
             "Turn ambiguous dates such as '3/4/25', 'March 4th', '4. mars 2025' or '2025-W14' into ISO 8601, and flag the ambiguous ones. Source: Algorithmic (date/time format normalization, no external data).",
         categories: ["data-processing"],
         notes: [
-            "Runs the same Strale capability as `x402/v2/date-parse`; Monid lists both x402 protocol versions of it.",
+            "Runs the same Strale capability as `x402/v2/date-parse`; both x402 protocol versions are listed.",
         ],
     },
     endpoint: "/x402/date-parse",

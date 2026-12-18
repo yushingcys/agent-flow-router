@@ -13,7 +13,7 @@ const fixtures = fromFileUrl(new URL("./fixtures/", import.meta.url));
 const fixture = (name: string) => loadFixture(`${fixtures}${name}.json`);
 const ORIGIN = "https://dataservice.accuweather.com";
 
-Deno.test("accuweather: Monid's 3 ids, real API urls, per-call billing", async () => {
+Deno.test("accuweather: 3 catalog ids, real API urls, per-call billing", async () => {
     const bundle = await testBundle();
     const ids = Object.keys(bundle.endpoints).filter((id) =>
         id.startsWith("accuweather#")

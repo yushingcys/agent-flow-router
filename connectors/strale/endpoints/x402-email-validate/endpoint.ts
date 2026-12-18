@@ -12,7 +12,7 @@ export default defineEndpoint({
             "Check email syntax, mail-server records, disposable domains, role addresses and likely typos. Returns checks without confirming a mailbox exists. Source: Algorithmic (syntax) + DNS protocol (MX record verification).",
         categories: ["data-validation"],
         notes: [
-            "Runs the same Strale capability as `x402/v2/email-validate`; Monid lists both x402 protocol versions of it.",
+            "Runs the same Strale capability as `x402/v2/email-validate`; both x402 protocol versions are listed.",
         ],
     },
     endpoint: "/x402/email-validate",

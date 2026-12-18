@@ -12,7 +12,7 @@ export default defineEndpoint({
             "Read visible reviews from a supported public product or review page, including ratings, themes and sentiment. Source: E-commerce product pages (web scraping) + Claude API extraction.",
         categories: ["reference-data"],
         notes: [
-            "Runs the same Strale capability as `x402/v2/product-reviews-extract`; Monid lists both x402 protocol versions of it.",
+            "Runs the same Strale capability as `x402/v2/product-reviews-extract`; both x402 protocol versions are listed.",
         ],
     },
     endpoint: "/x402/product-reviews-extract",

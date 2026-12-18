@@ -12,7 +12,7 @@ export default defineEndpoint({
             "Find possible backlinks to a domain from search results and web archives. Returns linking pages and available link details. Source: CommonCrawl index (public backlink database).",
         categories: ["reference-data"],
         notes: [
-            "Runs the same Strale capability as `x402/v2/backlink-check`; Monid lists both x402 protocol versions of it.",
+            "Runs the same Strale capability as `x402/v2/backlink-check`; both x402 protocol versions are listed.",
         ],
     },
     endpoint: "/x402/backlink-check",

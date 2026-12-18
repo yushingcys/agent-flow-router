@@ -12,7 +12,7 @@ export default defineEndpoint({
             "Look up a UK company's reported persons of significant control in Companies House, including ownership and control details. Source: Companies House Persons of Significant Control (UK).",
         categories: ["compliance"],
         notes: [
-            "Runs the same Strale capability as `x402/v2/beneficial-ownership-lookup`; Monid lists both x402 protocol versions of it.",
+            "Runs the same Strale capability as `x402/v2/beneficial-ownership-lookup`; both x402 protocol versions are listed.",
         ],
     },
     endpoint: "/x402/beneficial-ownership-lookup",

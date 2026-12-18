@@ -12,7 +12,7 @@ export default defineEndpoint({
             "Fetch a file from a URL and return it as base64 with its content type and a data URI, ready to embed. Source: HTTP fetch + Base64 encoding (no external API).",
         categories: ["data-processing"],
         notes: [
-            "Runs the same Strale capability as `x402/base64-encode-url`; Monid lists both x402 protocol versions of it.",
+            "Runs the same Strale capability as `x402/base64-encode-url`; both x402 protocol versions are listed.",
         ],
     },
     endpoint: "/x402/v2/base64-encode-url",

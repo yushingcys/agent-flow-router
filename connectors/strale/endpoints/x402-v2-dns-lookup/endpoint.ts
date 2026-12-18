@@ -12,7 +12,7 @@ export default defineEndpoint({
             "Look up a domain's DNS records (A, AAAA, MX, NS, TXT and CNAME), with SPF and DMARC picked out. Source: DNS protocol (authoritative nameservers).",
         categories: ["domain-intelligence"],
         notes: [
-            "Runs the same Strale capability as `x402/dns-lookup`; Monid lists both x402 protocol versions of it.",
+            "Runs the same Strale capability as `x402/dns-lookup`; both x402 protocol versions are listed.",
         ],
     },
     endpoint: "/x402/v2/dns-lookup",

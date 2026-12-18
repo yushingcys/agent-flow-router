@@ -1,7 +1,7 @@
 import { defineEndpoint } from "@shared/core";
 import { zPmScoringsQuery } from "./schema/inputs.ts";
 
-/** GET /pm/scorings - Monid's x402 `/pm-scorings`. */
+/** GET /pm/scorings - x402 `/pm-scorings`. */
 export default defineEndpoint({
     meta: {
         displayName: "Polymarket News Scorings",

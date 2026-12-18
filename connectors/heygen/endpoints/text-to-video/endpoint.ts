@@ -14,7 +14,7 @@ import {
  * HeyGen Video text-to-video: `POST /v3/models/videos` with
  * `mode: "text_to_video"`, then poll. Rate card per second of output by
  * resolution, with a higher per-second rate for the WHOLE clip once it
- * runs past 15 s (Monid's "clip over 15 s" tier, no markup).
+ * runs past 15 s (the "clip over 15 s" tier, no markup).
  */
 export const zT2vBody = z.object({
     model: z.literal("heygen-video-1").optional(),

@@ -2,7 +2,7 @@ import { defineEndpoint, UsageModelKind } from "@shared/core";
 import { zVoicePathParams } from "../../schema/voice.ts";
 
 /**
- * GET /model/{id} - one voice. Free. Identity is Monid's `/voices/get`: the
+ * GET /model/{id} - one voice. Free. Identity is `/voices/get`: the
  * vendor path is shared with the delete below.
  */
 export default defineEndpoint({

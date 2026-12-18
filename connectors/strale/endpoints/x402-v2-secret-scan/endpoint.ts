@@ -12,7 +12,7 @@ export default defineEndpoint({
             "Scan code, config or logs for leaked secrets: AWS keys, GitHub tokens, Stripe keys, API keys, private keys, database URLs and JWTs. Source: Algorithmic (regex pattern matching for secrets/credentials).",
         categories: ["developer-tools"],
         notes: [
-            "Runs the same Strale capability as `x402/secret-scan`; Monid lists both x402 protocol versions of it.",
+            "Runs the same Strale capability as `x402/secret-scan`; both x402 protocol versions are listed.",
         ],
     },
     endpoint: "/x402/v2/secret-scan",

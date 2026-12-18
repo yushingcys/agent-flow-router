@@ -12,7 +12,7 @@ export default defineEndpoint({
             "Check whether a date is a business day in a country, counting weekends and public holidays. Returns the next business day when it is not. Source: Strale calendar engine + Nager.Date API.",
         categories: ["data-validation"],
         notes: [
-            "Runs the same Strale capability as `x402/v2/business-day-check`; Monid lists both x402 protocol versions of it.",
+            "Runs the same Strale capability as `x402/v2/business-day-check`; both x402 protocol versions are listed.",
         ],
     },
     endpoint: "/x402/business-day-check",

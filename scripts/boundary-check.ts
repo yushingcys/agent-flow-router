@@ -30,12 +30,11 @@ for (const file of files) {
     if (!allowedFiles.has(file) && !allowedRoots.has(file.split("/")[0])) {
         failures.push(file);
     }
-    if (file === "scripts/monid-prices.ts") failures.push(file);
     if ((await Deno.lstat(file)).isSymlink) failures.push(`${file}: symlink`);
     if (!file.endsWith(".ts")) continue;
     const source = await Deno.readTextFile(file);
     if (
-        /(?:from|import)\s*[('"].*(?:agentflow\/|monid-prices\.json|\/access\.ts|\/wallet\.ts|\/accounts\.ts)/
+        /(?:from|import)\s*[('"].*(?:agentflow\/|catalog-prices\.json|\/access\.ts|\/wallet\.ts|\/accounts\.ts)/
             .test(source)
     ) {
         failures.push(`${file}: private product import`);

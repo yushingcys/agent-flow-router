@@ -15,7 +15,7 @@ const CENT = 1e-12;
 /** The PNG signature - a pretend image. */
 const PNG = { base64: "iVBORw0KGgo=", contentType: "image/png" };
 
-Deno.test("openai: six endpoints under Monid's paths, shared fns", async () => {
+Deno.test("openai: six catalog endpoints, shared fns", async () => {
     const bundle = await testBundle();
     const ids = Object.keys(bundle.endpoints)
         .filter((id) => id.startsWith("openai#")).sort();

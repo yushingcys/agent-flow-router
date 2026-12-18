@@ -12,7 +12,7 @@ export default defineEndpoint({
             "Check supported VAT numbers against registry services, returning validity and available company details, with cache information when used. Source: VIES (EU VAT Information Exchange System, European Commission).",
         categories: ["data-validation"],
         notes: [
-            "Runs the same Strale capability as `x402/vat-validate`; Monid lists both x402 protocol versions of it.",
+            "Runs the same Strale capability as `x402/vat-validate`; both x402 protocol versions are listed.",
         ],
     },
     endpoint: "/x402/v2/vat-validate",

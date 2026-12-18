@@ -12,7 +12,7 @@ export default defineEndpoint({
             "Read the sentiment of a text (positive, negative, neutral or mixed) with confidence scores and the sentiment towards each aspect. Source: Claude API (sentiment analysis).",
         categories: ["text-processing"],
         notes: [
-            "Runs the same Strale capability as `x402/v2/sentiment-analyze`; Monid lists both x402 protocol versions of it.",
+            "Runs the same Strale capability as `x402/v2/sentiment-analyze`; both x402 protocol versions are listed.",
         ],
     },
     endpoint: "/x402/sentiment-analyze",

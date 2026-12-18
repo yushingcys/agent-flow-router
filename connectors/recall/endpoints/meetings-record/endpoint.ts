@@ -8,7 +8,7 @@ import { defineEndpoint, type Json, Unit, UsageModelKind } from "@shared/core";
  * artifacts have finished processing; settle on the bot's own timeline.
  * Stop leaves the call (or deletes a bot that has not started).
  *
- * The body is a curated surface (Monid's), not Recall's full BotRequest:
+ * The body is a curated surface, not Recall's full BotRequest:
  * `start` builds `recording_config` and `automatic_leave` from it. Recall
  * has no idempotency key, so a retried start tick can create a second bot
  * (known gap, as with kling).

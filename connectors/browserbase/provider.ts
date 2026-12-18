@@ -5,7 +5,7 @@ import { defineProvider, presets } from "@shared/core";
  * Fetch and Search APIs. Synchronous JSON endpoints against
  * `https://api.browserbase.com`, auth `X-BB-API-Key: <key>`.
  *
- * Endpoint ids follow Monid's listing, which sells Browserbase's own
+ * Endpoint ids follow Browserbase's own
  * pay-per-use gateway (x402.browserbase.com, read 2026-10-27): `/fetch`,
  * `/search`, `/browser/session/create` and `/browser/session/{id}/extend`.
  * The gateway takes crypto payments only, so the connector calls the

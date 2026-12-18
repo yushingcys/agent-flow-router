@@ -12,7 +12,7 @@ export default defineEndpoint({
             "Check a container number, identify its carrier and try to read tracking details. Returns available status information and tracking links. Source: Shipping line tracking portals (web scraping with rendering fallback).",
         categories: ["reference-data"],
         notes: [
-            "Runs the same Strale capability as `x402/container-track`; Monid lists both x402 protocol versions of it.",
+            "Runs the same Strale capability as `x402/container-track`; both x402 protocol versions are listed.",
         ],
     },
     endpoint: "/x402/v2/container-track",

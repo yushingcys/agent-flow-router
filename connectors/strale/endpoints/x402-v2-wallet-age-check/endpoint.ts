@@ -12,7 +12,7 @@ export default defineEndpoint({
             "Find when a wallet first became active on Ethereum mainnet and its age in days. A new wallet moving large sums is a warning sign. Source: Alchemy JSON-RPC and transfer index on Ethereum, Base, Arbitrum One, OP Mainnet and Polygon PoS.",
         categories: ["onchain-data"],
         notes: [
-            "Runs the same Strale capability as `x402/wallet-age-check`; Monid lists both x402 protocol versions of it.",
+            "Runs the same Strale capability as `x402/wallet-age-check`; both x402 protocol versions are listed.",
         ],
     },
     endpoint: "/x402/v2/wallet-age-check",

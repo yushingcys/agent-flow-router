@@ -12,7 +12,7 @@ export default defineEndpoint({
             "Analyse the technology behind a domain from its headers, HTML, scripts, DNS and meta tags: frontend, analytics, CDN, hosting, CMS and more. Source: HTTP fetch + Claude API (technology stack analysis).",
         categories: ["company-enrichment"],
         notes: [
-            "Runs the same Strale capability as `x402/company-tech-stack`; Monid lists both x402 protocol versions of it.",
+            "Runs the same Strale capability as `x402/company-tech-stack`; both x402 protocol versions are listed.",
         ],
     },
     endpoint: "/x402/v2/company-tech-stack",

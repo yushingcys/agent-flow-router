@@ -14,7 +14,7 @@ import { defineProvider, presets } from "@shared/core";
  *     there is nothing to upload), polled on `/video/{id}/status`. The
  *     lifecycle lives in `schema/video.ts`.
  *
- * Each endpoint follows Monid's path for the same tool (`topaz#video/upscale`
+ * Each endpoint uses a normalized path for the tool (`topaz#video/upscale`
  * is one model family on Topaz's shared `/video/` route), so the vendor
  * route rides `request.path` and the identity rides `endpoint`.
  *
@@ -50,7 +50,7 @@ export default defineProvider({
             "(seconds for images, minutes or longer for video).",
             "Sources are fetched by Topaz from a public https:// URL; file " +
             "uploads are not supported.",
-            "Billing is in Topaz credits (US$0.10 each at Monid's list " +
+            "Billing is in Topaz credits (US$0.10 each at list " +
             "price), charged only for completed jobs. The run settles on " +
             "the credits Topaz reports; the pre-run hold is an estimate.",
             "Result links are presigned and expire (images after 1 hour, " +
@@ -65,8 +65,7 @@ export default defineProvider({
         credits: {
             default: {
                 label: "Topaz credits",
-                description:
-                    "Topaz Labs API credits; Monid lists them at US$0.10 each.",
+                description: "Topaz Labs API credits, listed at US$0.10 each.",
             },
         },
         /** The vendor's own meter on the completed job: an image status

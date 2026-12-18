@@ -12,7 +12,7 @@ import {
 const fixtures = fromFileUrl(new URL("./fixtures/", import.meta.url));
 const fixture = (name: string) => loadFixture(`${fixtures}${name}.json`);
 
-Deno.test("censusdata: Monid's two endpoints, query per call, explore free", async () => {
+Deno.test("censusdata: two catalog endpoints, query per call, explore free", async () => {
     const bundle = await testBundle();
     const ids = Object.keys(bundle.endpoints).filter((id) =>
         id.startsWith("censusdata#")

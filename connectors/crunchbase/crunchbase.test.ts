@@ -13,7 +13,7 @@ const fixture = (name: string) => loadFixture(`${fixtures}${name}.json`);
 const base = "https://api.crunchbase.com/v4/data";
 const org = `${base}/entities/organizations/{entity_id}`;
 
-Deno.test("crunchbase: Monid ids over the real v4 routes, one call each", async () => {
+Deno.test("crunchbase: catalog ids over the real v4 routes, one call each", async () => {
     const bundle = await testBundle();
     const docs = Object.values(bundle.endpoints).filter((d) =>
         d.provider === "crunchbase"

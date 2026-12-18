@@ -3,7 +3,7 @@ import { z } from "zod";
 /** `GET /media/{media_type}/models/free` path parameter. The music
  *  rankings (`music/instrumental`, `music/with-vocals`) are left out: the
  *  engine percent-encodes a path parameter, so a two-segment value cannot
- *  ride in one placeholder, and Monid's endpoint covers speech, image, and
+ *  ride in one placeholder, and this endpoint covers speech, image, and
  *  video only. */
 export const zMediaModelsPath = z.strictObject({
     media_type: z.enum([

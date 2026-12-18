@@ -1,7 +1,7 @@
 import { defineEndpoint } from "@shared/core";
 import { zNewsByKeywordQuery } from "./schema/inputs.ts";
 
-/** GET /news?keyword= - Monid's x402 `/news-by-keyword` is the REST news
+/** GET /news?keyword= - x402 `/news-by-keyword` maps to the REST news
  *  feed with a required keyword. */
 export default defineEndpoint({
     meta: {

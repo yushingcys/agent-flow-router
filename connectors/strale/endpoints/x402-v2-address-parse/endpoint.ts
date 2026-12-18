@@ -12,7 +12,7 @@ export default defineEndpoint({
             "Split a free-text postal address into street, city, postal code, region and country, with a formatted address and confidence estimate. Source: Algorithmic (address component extraction, no external data).",
         categories: ["data-processing"],
         notes: [
-            "Runs the same Strale capability as `x402/address-parse`; Monid lists both x402 protocol versions of it.",
+            "Runs the same Strale capability as `x402/address-parse`; both x402 protocol versions are listed.",
         ],
     },
     endpoint: "/x402/v2/address-parse",
