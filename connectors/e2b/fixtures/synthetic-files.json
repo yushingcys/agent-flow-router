@@ -1,0 +1,46 @@
+{
+    "name": "synthetic-files",
+    "description": "SYNTHETIC upload then download through envd's /files, each after a connect.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "https://api.e2b.app/v2/sandboxes/sbx1/connect",
+                "body": {
+                    "timeout": 60
+                }
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "templateID": "nlhz8vlwyupq845jsdg9",
+                    "sandboxID": "sbx1",
+                    "clientID": "6532622b",
+                    "alias": "code-interpreter-v1",
+                    "envdVersion": "0.12.0",
+                    "envdAccessToken": "envd-token",
+                    "trafficAccessToken": "traffic-token",
+                    "domain": null,
+                    "cpuCount": 2,
+                    "memoryMB": 1024
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "POST",
+                "url": "https://49983-sbx1.e2b.app/files?path=%2Fhome%2Fuser%2Fa.bin"
+            },
+            "res": {
+                "status": 200,
+                "body": [
+                    {
+                        "path": "/home/user/a.bin",
+                        "name": "a.bin",
+                        "type": "file"
+                    }
+                ]
+            }
+        }
+    ]
+}

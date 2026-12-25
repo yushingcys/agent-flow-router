@@ -1,0 +1,31 @@
+{
+    "name": "synthetic-browser-created",
+    "description": "SYNTHETIC rented browser in the documented 201 shape.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "https://api.browser-use.com/api/v4/browsers"
+            },
+            "res": {
+                "status": 201,
+                "body": {
+                    "id": "brw1",
+                    "status": "active",
+                    "liveUrl": "https://live.browser-use.com/x",
+                    "cdpUrl": "https://cdp.browser-use.com/x",
+                    "timeoutAt": "2026-12-25T11:00:00Z",
+                    "startedAt": "2026-12-25T10:00:00Z",
+                    "finishedAt": null,
+                    "proxyUsedMb": "0",
+                    "proxyCost": "0",
+                    "browserCost": "0.06",
+                    "agentSessionId": null,
+                    "recordingUrl": null,
+                    "metadata": {},
+                    "extensions": []
+                }
+            }
+        }
+    ]
+}

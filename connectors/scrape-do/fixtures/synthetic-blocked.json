@@ -1,0 +1,26 @@
+{
+    "name": "synthetic-blocked",
+    "description": "SYNTHETIC uncharged 502, the documented blocked-by-WAF error body.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.scrape.do/?url=https%3A%2F%2Fexample.com%2F&token=test-key"
+            },
+            "res": {
+                "status": 502,
+                "body": {
+                    "URL": "https://example.com/",
+                    "StatusCode": 403,
+                    "ErrorCode": 90,
+                    "ErrorType": "BLOCKED_BY_WAF(DATADOME)",
+                    "Message": [
+                        "Blocked by DATADOME. Failures on this domain are usually transient - retry the request.",
+                        "Request failed and not charged. Please try again."
+                    ],
+                    "Contact": "If this error keeps repeating, contact support@scrape.do"
+                }
+            }
+        }
+    ]
+}

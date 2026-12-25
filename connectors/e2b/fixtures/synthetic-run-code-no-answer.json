@@ -1,0 +1,43 @@
+{
+    "name": "synthetic-run-code-no-answer",
+    "description": "SYNTHETIC throwaway run whose execute call gets no answer: none is recorded, so the test's transport fails there, and the sandbox must still be deleted.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "https://api.e2b.app/v2/sandboxes"
+            },
+            "res": {
+                "status": 201,
+                "headers": {
+                    "date": "Fri, 25 Dec 2026 12:00:00 GMT"
+                },
+                "body": {
+                    "templateID": "nlhz8vlwyupq845jsdg9",
+                    "sandboxID": "sbx1",
+                    "clientID": "6532622b",
+                    "alias": "code-interpreter-v1",
+                    "envdVersion": "0.12.0",
+                    "envdAccessToken": "envd-token",
+                    "trafficAccessToken": "traffic-token",
+                    "domain": null,
+                    "cpuCount": 2,
+                    "memoryMB": 1024
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "DELETE",
+                "url": "https://api.e2b.app/sandboxes/sbx1"
+            },
+            "res": {
+                "status": 204,
+                "headers": {
+                    "date": "Fri, 25 Dec 2026 12:00:30 GMT"
+                },
+                "body": null
+            }
+        }
+    ]
+}

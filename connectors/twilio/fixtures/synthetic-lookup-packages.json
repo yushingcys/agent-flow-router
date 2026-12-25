@@ -1,0 +1,44 @@
+{
+    "name": "synthetic-lookup-packages",
+    "description": "SYNTHETIC lookup of two packages, merged from the OpenAPI fetchLineTypeIntelligence and fetchCallerName examples.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://lookups.twilio.com/v2/PhoneNumbers/%2B14159929960?Fields=line_type_intelligence%2Ccaller_name"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "calling_country_code": "1",
+                    "country_code": "US",
+                    "phone_number": "+14159929960",
+                    "national_format": "(415) 992-9960",
+                    "valid": true,
+                    "validation_errors": null,
+                    "caller_name": {
+                        "caller_name": null,
+                        "caller_type": null,
+                        "error_code": null
+                    },
+                    "sim_swap": null,
+                    "call_forwarding": null,
+                    "line_status": null,
+                    "line_type_intelligence": {
+                        "error_code": null,
+                        "mobile_country_code": "240",
+                        "mobile_network_code": "38",
+                        "carrier_name": "Twilio - SMS/MMS-SVR",
+                        "type": "nonFixedVoip"
+                    },
+                    "identity_match": null,
+                    "reassigned_number": null,
+                    "sms_pumping_risk": null,
+                    "phone_number_quality_score": null,
+                    "pre_fill": null,
+                    "url": "https://lookups.twilio.com/v2/PhoneNumbers/+14159929960"
+                }
+            }
+        }
+    ]
+}
