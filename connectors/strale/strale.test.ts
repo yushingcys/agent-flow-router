@@ -12,14 +12,14 @@ const fixtures = fromFileUrl(new URL("./fixtures/", import.meta.url));
 const fixture = (name: string) => loadFixture(`${fixtures}${name}.json`);
 type Body = Record<string, unknown> & { result: Record<string, unknown> };
 
-Deno.test("strale: 188 catalog paths, capabilities via /v1/do with their slug fixed, solutions via execute", async () => {
+Deno.test("strale: 397 catalog paths, capabilities via /v1/do with their slug fixed, solutions via execute", async () => {
     const bundle = await testBundle();
     const docs = Object.values(bundle.endpoints).filter((d) =>
         d.provider === "strale"
     );
-    assertEquals(docs.length, 188);
+    assertEquals(docs.length, 397);
     const solutions = docs.filter((d) => d.id.includes("/solutions/"));
-    assertEquals(solutions.length, 4);
+    assertEquals(solutions.length, 84);
     for (const doc of docs) {
         const slug = doc.id.split("/").pop()!;
         const src = bundle.fnTable[doc.input.toRequest!.$fn.key].src;

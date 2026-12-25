@@ -11,6 +11,9 @@ export default defineEndpoint({
         description:
             "Get the current exchange rate between two currencies from the European Central Bank, with the inverse rate and the date. Source: European Central Bank daily reference rates.",
         categories: ["financial-data"],
+        notes: [
+            "Runs the same Strale capability as `x402/v2/exchange-rate`; both x402 protocol versions are listed.",
+        ],
     },
     endpoint: "/x402/exchange-rate",
     request: { method: "POST", path: "/v1/do" },
