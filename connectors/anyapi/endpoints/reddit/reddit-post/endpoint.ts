@@ -12,6 +12,7 @@ export default defineEndpoint({
             "Fetch a single Reddit post by URL, including its full body text, score, comment count, upvote ratio, and subreddit, as normalized JSON.",
         docsUrl: "https://getanyapi.com/api/reddit/post",
         categories: ["reddit"],
+        notes: ["Send at least one of: url, id."],
     },
     endpoint: "/reddit.post",
     request: { method: "POST", path: "/v1/run/reddit.post" },
@@ -19,7 +20,7 @@ export default defineEndpoint({
     usage: {
         model: {
             kind: UsageModelKind.PER_CALL,
-            consumes: { credit: "default", amount: 0.0005 },
+            consumes: { credit: "default", amount: 0.00034 },
             label: "request",
         },
     },

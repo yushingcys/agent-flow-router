@@ -7,19 +7,20 @@ export default defineEndpoint({
     meta: {
         displayName: "AnyAPI Instagram Search",
         summary:
-            "Search Instagram for users, hashtags, or places by keyword and get matching results with names, counts, and links.",
+            "Search Instagram for user profiles by keyword and get matching accounts with handles, names, and links.",
         description:
-            "Search Instagram for users, hashtags, or places by keyword and get matching results with names, counts, and links.",
+            "Search Instagram for user profiles by keyword and get matching accounts with handles, names, and links.",
         docsUrl: "https://getanyapi.com/api/instagram/search",
         categories: ["instagram"],
     },
     endpoint: "/instagram.search",
     request: { method: "POST", path: "/v1/run/instagram.search" },
     input: { schema: { body: zBody, queryParams: zQuery } },
+    timeouts: { requestMs: 300_000, runMs: 300_000 },
     usage: {
         model: {
             kind: UsageModelKind.PER_CALL,
-            consumes: { credit: "default", amount: 0.0036 },
+            consumes: { credit: "default", amount: 0.0011 },
             label: "request",
         },
     },

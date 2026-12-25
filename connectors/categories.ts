@@ -744,4 +744,39 @@ export const LEAF_CATEGORIES = defineLeafCategories([
         description:
             "Calibrated structured judgments: classify, score, and verify.",
     },
+    {
+        id: "bluesky",
+        displayName: "Bluesky",
+        description:
+            "Bluesky data: posts, profiles, followers, and search results.",
+    },
+    {
+        id: "spotify",
+        displayName: "Spotify",
+        description:
+            "Spotify data: artists, albums, tracks, podcasts, and play counts.",
+    },
+    {
+        id: "twitch",
+        displayName: "Twitch",
+        description: "Twitch data: channels and their videos.",
+    },
+    {
+        id: "target",
+        displayName: "Target",
+        description:
+            "Target data: products, prices, reviews, and search results.",
+    },
+    {
+        id: "shopify",
+        displayName: "Shopify",
+        description:
+            "Shopify store data: store profiles, products, prices, and search.",
+    },
+    {
+        id: "slickdeals",
+        displayName: "Slickdeals",
+        description:
+            "Slickdeals data: deals, prices, coupon codes, and comments.",
+    },
 ]);

@@ -7,9 +7,9 @@ export default defineEndpoint({
     meta: {
         displayName: "AnyAPI TikTok Profile",
         summary:
-            "Fetch a TikTok creator's public profile (followers, likes, bio, verification) by handle.",
+            "Get a TikTok profile and user info by username: followers, following, likes, video count, bio, and verified status for any public account.",
         description:
-            "Fetch a TikTok creator's public profile (followers, likes, bio, verification) by handle.",
+            "Get a TikTok profile and user info by username: followers, following, likes, video count, bio, and verified status for any public account.",
         docsUrl: "https://getanyapi.com/api/tiktok/profile",
         categories: ["tiktok"],
     },
@@ -19,7 +19,7 @@ export default defineEndpoint({
     usage: {
         model: {
             kind: UsageModelKind.PER_CALL,
-            consumes: { credit: "default", amount: 0.0004 },
+            consumes: { credit: "default", amount: 0.00012 },
             label: "request",
         },
     },

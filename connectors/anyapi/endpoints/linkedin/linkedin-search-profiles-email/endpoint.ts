@@ -22,25 +22,25 @@ export default defineEndpoint({
             components: {
                 call: {
                     kind: UsageModelKind.PER_CALL,
-                    consumes: { credit: "default", amount: 0.088 },
+                    consumes: { credit: "default", amount: 0.06 },
                     label: "base fee",
                 },
                 results: {
                     kind: UsageModelKind.PER_UNIT,
                     unit: Unit.RESULT,
-                    consumes: { credit: "default", amount: 0.0099 },
+                    consumes: { credit: "default", amount: 0.0096 },
                     label: "results",
                 },
             },
         },
         estimate: ({ data }) => ({
-            counts: { results: Math.min(data.input.body.limit ?? 26, 26) },
+            counts: { results: Math.min(data.input.body.limit ?? 25, 25) },
         }),
         evidence: ({ data, utils }) => ({
             counts: {
                 results: Math.min(
                     utils.json.optionalNum(data.output, "$.items") ?? 0,
-                    26,
+                    25,
                 ),
             },
         }),

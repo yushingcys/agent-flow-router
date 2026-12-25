@@ -7,9 +7,9 @@ export default defineEndpoint({
     meta: {
         displayName: "AnyAPI Twitter Tweet Transcript",
         summary:
-            "Extract the spoken transcript from a Twitter/X video tweet by URL.",
+            "Extract the spoken transcript from a Twitter/X video tweet by URL, for videos of up to two minutes.",
         description:
-            "Extract the spoken transcript from a Twitter/X video tweet by URL.",
+            "Extract the spoken transcript from a Twitter/X video tweet by URL, for videos of up to two minutes. A longer video can come back not found with reason too_long.",
         docsUrl: "https://getanyapi.com/api/x-twitter/tweet-transcript",
         categories: ["twitter"],
     },

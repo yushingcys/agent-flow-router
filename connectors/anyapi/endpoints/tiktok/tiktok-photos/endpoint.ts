@@ -7,9 +7,9 @@ export default defineEndpoint({
     meta: {
         displayName: "AnyAPI TikTok Photos",
         summary:
-            "Get every image in a TikTok photo-mode (slideshow) post by URL, in order, with pixel dimensions and both the clean and watermarked variant of each.",
+            "Get every image in a TikTok photo-mode (slideshow) post by URL, in order, with pixel dimensions.",
         description:
-            "Get every image in a TikTok photo-mode (slideshow) post by URL, in order, with pixel dimensions and both the clean and watermarked variant of each. Videos carry no images - use tiktok.video_download for those.",
+            "Get every image in a TikTok photo-mode (slideshow) post by URL, in order, with pixel dimensions. Every image comes without TikTok's watermark, and the watermarked version of each is included too when the serving source has it. Videos carry no images - use tiktok.video_download for those.",
         docsUrl: "https://getanyapi.com/api/tiktok/photos",
         categories: ["tiktok"],
     },
@@ -19,7 +19,7 @@ export default defineEndpoint({
     usage: {
         model: {
             kind: UsageModelKind.PER_CALL,
-            consumes: { credit: "default", amount: 0.0012 },
+            consumes: { credit: "default", amount: 0.00012 },
             label: "request",
         },
     },

@@ -7,9 +7,9 @@ export default defineEndpoint({
     meta: {
         displayName: "AnyAPI TikTok Profile Region",
         summary:
-            "Resolve the home region (country) of a TikTok creator by handle.",
+            "Get the country TikTok lists for a creator's account, by handle.",
         description:
-            "Resolve the home region (country) of a TikTok creator by handle.",
+            "Get the country TikTok lists for a creator's account, by handle.",
         docsUrl: "https://getanyapi.com/api/tiktok/profile-region",
         categories: ["tiktok"],
     },

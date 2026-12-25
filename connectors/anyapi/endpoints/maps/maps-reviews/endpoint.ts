@@ -7,9 +7,9 @@ export default defineEndpoint({
     meta: {
         displayName: "AnyAPI Google Maps Reviews",
         summary:
-            "Fetch up to 100 Google Maps reviews for a place by place ID, sorted the way you need, in one normalized response.",
+            "Get Google reviews for a business or place: up to 100 Google Maps reviews with rating, text, author, and date, by place ID.",
         description:
-            "Fetch up to 100 Google Maps reviews for a place by place ID, sorted the way you need, in one normalized response.",
+            "Get Google reviews for a business or place: up to 100 Google Maps reviews with rating, text, author, and date, by place ID.",
         docsUrl: "https://getanyapi.com/api/maps/reviews",
         categories: ["maps"],
     },
@@ -19,7 +19,7 @@ export default defineEndpoint({
     usage: {
         model: {
             kind: UsageModelKind.PER_CALL,
-            consumes: { credit: "default", amount: 0.003 },
+            consumes: { credit: "default", amount: 0.00021 },
             label: "request",
         },
     },
