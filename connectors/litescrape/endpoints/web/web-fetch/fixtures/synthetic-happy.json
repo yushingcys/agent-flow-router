@@ -1,0 +1,32 @@
+{
+    "name": "synthetic-happy",
+    "description": "SYNTHETIC - not recorded (no Litescrape key held, 2026-12-25): the shape follows the OpenAPI response of https://litescrape.com/docs/web-fetch; values are placeholders. Replace via `deno task record`. A 200 carrying a result group (content, markdown): 1 Litescrape credit, RESULT 1.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "https://api.litescrape.com/api/web/fetch",
+                "body": {
+                    "url": "https://example.com",
+                    "respond_with": "markdown"
+                }
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "search_metadata": {
+                        "status": "Success"
+                    },
+                    "search_parameters": {
+                        "url": "https://example.com",
+                        "respond_with": "markdown"
+                    },
+                    "content": "example content",
+                    "markdown": "example markdown",
+                    "billed": true,
+                    "submit_feedback_for_this_response_here": "https://api.litescrape.com/api/feedback/example-not-a-valid-token"
+                }
+            }
+        }
+    ]
+}

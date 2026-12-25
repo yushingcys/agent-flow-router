@@ -1,0 +1,42 @@
+{
+    "name": "synthetic-happy",
+    "description": "SYNTHETIC - not recorded (no Litescrape key held, 2026-12-25): the shape follows the OpenAPI response of https://litescrape.com/docs/instagram-comments; values are placeholders. Replace via `deno task record`. A 200 carrying a result group (comments): 1 Litescrape credit, RESULT 1.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.litescrape.com/api/instagram/comments?url=https%3A%2F%2Fwww.instagram.com%2Freel%2FDWzrfE2kaY8%2F"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "search_metadata": {
+                        "status": "Success"
+                    },
+                    "search_parameters": {
+                        "url": "https://www.instagram.com/reel/DWzrfE2kaY8/"
+                    },
+                    "comments": [
+                        {
+                            "id": "example id",
+                            "text": "example text",
+                            "posted_at": 1,
+                            "likes": 1,
+                            "reply_count": null,
+                            "parent_id": null,
+                            "has_translation": null,
+                            "author": {
+                                "id": null,
+                                "handle": null,
+                                "verified": false,
+                                "avatar_url": null
+                            }
+                        }
+                    ],
+                    "billed": true,
+                    "submit_feedback_for_this_response_here": "https://api.litescrape.com/api/feedback/example-not-a-valid-token"
+                }
+            }
+        }
+    ]
+}

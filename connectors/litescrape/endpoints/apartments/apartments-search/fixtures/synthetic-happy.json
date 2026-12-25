@@ -1,0 +1,41 @@
+{
+    "name": "synthetic-happy",
+    "description": "SYNTHETIC - not recorded (no Litescrape key held, 2026-12-25): the shape follows the OpenAPI response of https://litescrape.com/docs/apartments-search; values are placeholders. Replace via `deno task record`. A 200 carrying a result group (properties): 1 Litescrape credit, RESULT 1.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.litescrape.com/api/apartments/search?url=https%3A%2F%2Fwww.apartments.com%2Faustin-tx%2F"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "search_metadata": {
+                        "status": "Success"
+                    },
+                    "search_parameters": {
+                        "url": "https://www.apartments.com/austin-tx/"
+                    },
+                    "properties": [
+                        {
+                            "name": "example name",
+                            "url": "https://example.com/url",
+                            "address": "example address",
+                            "city": "example city",
+                            "state": "example state",
+                            "zipcode": "example zipcode",
+                            "property_type": "example property type",
+                            "description": "example description",
+                            "min_price": 1,
+                            "max_price": 1,
+                            "currency": "example currency",
+                            "availability": "https://example.com/availability"
+                        }
+                    ],
+                    "billed": true,
+                    "submit_feedback_for_this_response_here": "https://api.litescrape.com/api/feedback/example-not-a-valid-token"
+                }
+            }
+        }
+    ]
+}

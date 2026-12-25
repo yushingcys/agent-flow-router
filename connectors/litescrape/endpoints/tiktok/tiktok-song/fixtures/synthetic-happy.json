@@ -1,0 +1,33 @@
+{
+    "name": "synthetic-happy",
+    "description": "SYNTHETIC - not recorded (no Litescrape key held, 2026-12-25): the shape follows the OpenAPI response of https://litescrape.com/docs/tiktok-song; values are placeholders. Replace via `deno task record`. A 200 carrying a result group (music): 1 Litescrape credit, RESULT 1.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.litescrape.com/api/tiktok/song?clip_id=7106686378527787818"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "search_metadata": {
+                        "status": "Success"
+                    },
+                    "search_parameters": {
+                        "clip_id": "7106686378527787818"
+                    },
+                    "music": {
+                        "coverUrl": "https://example.com/coverUrl",
+                        "artist": "example artist",
+                        "videoCount": 1,
+                        "id": "example id",
+                        "statusCode": 1,
+                        "code": 1
+                    },
+                    "billed": true,
+                    "submit_feedback_for_this_response_here": "https://api.litescrape.com/api/feedback/example-not-a-valid-token"
+                }
+            }
+        }
+    ]
+}

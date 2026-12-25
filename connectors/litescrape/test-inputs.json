@@ -241,5 +241,673 @@
         "queryParams": {
             "url": "https://www.wholefoodsmarket.com/product/example-coffee-b079ltr61q"
         }
+    },
+    "airbnb/search": {
+        "queryParams": {
+            "q": "Austin, TX",
+            "adults": 2,
+            "amenities": "wifi",
+            "page": 1
+        }
+    },
+    "amazon/autocomplete": {
+        "queryParams": {
+            "k": "coffee"
+        }
+    },
+    "amazon/bestsellers": {
+        "queryParams": {
+            "department": "books",
+            "limit": 2
+        }
+    },
+    "amazon/categories": {
+        "queryParams": {
+            "department": "books",
+            "amazon_domain": "amazon.com"
+        }
+    },
+    "amazon/deal-products": {
+        "queryParams": {
+            "deal_id": "9d07ae4c",
+            "limit": 2
+        }
+    },
+    "amazon/deals": {
+        "queryParams": {
+            "limit": 2
+        }
+    },
+    "amazon/identifiers": {
+        "queryParams": {
+            "asin": "0140328726"
+        }
+    },
+    "amazon/offers": {
+        "queryParams": {
+            "asin": "B00FLYWNYQ"
+        }
+    },
+    "amazon/page": {
+        "queryParams": {
+            "url": "https://www.amazon.com/gp/bestsellers/books",
+            "limit": 2
+        }
+    },
+    "amazon/post-products": {
+        "queryParams": {
+            "creator": "example",
+            "post_id": "22ASFCJG240BK",
+            "limit": 2
+        }
+    },
+    "amazon/product": {
+        "queryParams": {
+            "asin": "B072MQ5BRX"
+        }
+    },
+    "amazon/promotion": {
+        "queryParams": {
+            "promo_code": "A3BJLF9CIZ1L1E",
+            "language": "es_US",
+            "limit": 2
+        }
+    },
+    "amazon/search": {
+        "queryParams": {
+            "k": "coffee"
+        }
+    },
+    "amazon/seller": {
+        "queryParams": {
+            "seller_id": "A294P4X9EWVXLJ"
+        }
+    },
+    "amazon/seller-products": {
+        "queryParams": {
+            "seller_id": "A294P4X9EWVXLJ",
+            "limit": 2
+        }
+    },
+    "amazon/seller-reviews": {
+        "queryParams": {
+            "seller_id": "A294P4X9EWVXLJ",
+            "amazon_domain": "amazon.com",
+            "limit": 2
+        }
+    },
+    "amazon/shop": {
+        "queryParams": {
+            "url": "https://www.amazon.com/shop/example"
+        }
+    },
+    "apartments/search": {
+        "queryParams": {
+            "url": "https://www.apartments.com/austin-tx/"
+        }
+    },
+    "bing/autocomplete": {
+        "queryParams": {
+            "q": "tesla"
+        }
+    },
+    "bing/product": {
+        "queryParams": {
+            "product_token": "example-product-token"
+        }
+    },
+    "bing/shopping": {
+        "queryParams": {
+            "q": "coffee maker",
+            "mkt": "en-US"
+        }
+    },
+    "etsy/search": {
+        "queryParams": {
+            "query": "ceramic mug",
+            "sort": "price_high",
+            "min_price": 8,
+            "max_price": 120,
+            "page": 2
+        }
+    },
+    "facebook/ad": {
+        "queryParams": {
+            "ad_id": "3422506447952881"
+        }
+    },
+    "facebook/ads-search": {
+        "queryParams": {
+            "query": "Nike",
+            "country": "US"
+        }
+    },
+    "facebook/city-events": {
+        "queryParams": {
+            "url": "https://www.facebook.com/events/explore/saint-petersburg-florida/111326725552547/"
+        }
+    },
+    "facebook/comment-replies": {
+        "queryParams": {
+            "feedback_id": "ZmVlZGJhY2s6MQ==",
+            "expansion_token": "fbr1.example"
+        }
+    },
+    "facebook/company-ads": {
+        "queryParams": {
+            "page_id": "15087023444",
+            "country": "US"
+        }
+    },
+    "facebook/event": {
+        "queryParams": {
+            "event_id": "1527199785709133"
+        }
+    },
+    "facebook/followers": {
+        "queryParams": {
+            "url": "https://www.facebook.com/NASA",
+            "follow_type": "following",
+            "limit": 20
+        }
+    },
+    "facebook/group-posts": {
+        "queryParams": {
+            "sort": "CHRONOLOGICAL",
+            "url": "https://www.facebook.com/groups/instantpotcommunity/"
+        }
+    },
+    "facebook/hashtag-posts": {
+        "queryParams": {
+            "tag": "nasa",
+            "limit": 20
+        }
+    },
+    "facebook/marketplace-browse": {
+        "queryParams": {
+            "latitude": 47.61,
+            "longitude": -122.33,
+            "query": "bicycle",
+            "availability": "sold",
+            "delivery_method": "local_pickup",
+            "sort_by": "creation_time_descend",
+            "limit": 4
+        }
+    },
+    "facebook/marketplace-item": {
+        "queryParams": {
+            "listing_id": "1774138887019963"
+        }
+    },
+    "facebook/marketplace-locations": {
+        "queryParams": {
+            "query": "Springfield"
+        }
+    },
+    "facebook/page-posts": {
+        "queryParams": {
+            "handle": "NASA"
+        }
+    },
+    "facebook/page-reviews": {
+        "queryParams": {
+            "url": "https://www.facebook.com/portosbakery",
+            "limit": 6
+        }
+    },
+    "facebook/post": {
+        "queryParams": {
+            "url": "https://www.facebook.com/NASA/posts/1587860636042640/"
+        }
+    },
+    "facebook/post-comments": {
+        "queryParams": {
+            "url": "https://www.facebook.com/NASA/posts/1587860636042640/"
+        }
+    },
+    "facebook/post-transcript": {
+        "queryParams": {
+            "url": "https://www.facebook.com/reel/1650217886488660/"
+        }
+    },
+    "facebook/profile": {
+        "queryParams": {
+            "handle": "NASA"
+        }
+    },
+    "facebook/profile-events": {
+        "queryParams": {
+            "handle": "NASA"
+        }
+    },
+    "facebook/profile-photos": {
+        "queryParams": {
+            "handle": "Spurs"
+        }
+    },
+    "facebook/profile-posts": {
+        "queryParams": {
+            "handle": "NASA"
+        }
+    },
+    "facebook/profile-reels": {
+        "queryParams": {
+            "handle": "NASA"
+        }
+    },
+    "facebook/reel": {
+        "queryParams": {
+            "url": "https://www.facebook.com/reel/1380134307388381/"
+        }
+    },
+    "facebook/search-events": {
+        "queryParams": {
+            "query": "music"
+        }
+    },
+    "facebook/search-pages": {
+        "queryParams": {
+            "query": "NASA",
+            "limit": 15,
+            "country": "US",
+            "ad_type": "ALL"
+        }
+    },
+    "facebook/search-profiles": {
+        "queryParams": {
+            "query": "Nasa",
+            "limit": 12
+        }
+    },
+    "facebook/search-videos": {
+        "queryParams": {
+            "query": "ai agents"
+        }
+    },
+    "google/gemini": {
+        "queryParams": {
+            "prompt": "Which space agencies operate the James Webb Space Telescope? Use official sources and give one short sentence.",
+            "include_citations": true
+        }
+    },
+    "google/news": {
+        "queryParams": {
+            "q": "technology",
+            "limit": 2
+        }
+    },
+    "google/shopping-merchant-urls": {
+        "body": {
+            "gl": "us",
+            "hl": "en",
+            "products": [
+                {
+                    "gpcid": "2786756917538688235",
+                    "headline_offer_docid": "5148952067814683768",
+                    "merchant": "Target"
+                }
+            ]
+        }
+    },
+    "homedepot/product": {
+        "queryParams": {
+            "url": "https://www.homedepot.com/p/DEWALT-20V-MAX-Cordless-Drill-DCD771C2/204279858"
+        }
+    },
+    "homes/search": {
+        "queryParams": {
+            "url": "https://www.homes.com/austin-tx/"
+        }
+    },
+    "instagram/audio-reels": {
+        "queryParams": {
+            "audio_id": "1711608879787237"
+        }
+    },
+    "instagram/basic-profile": {
+        "queryParams": {
+            "userId": "25025320"
+        }
+    },
+    "instagram/comments": {
+        "queryParams": {
+            "url": "https://www.instagram.com/reel/DWzrfE2kaY8/"
+        }
+    },
+    "instagram/embed": {
+        "queryParams": {
+            "handle": "instagram"
+        }
+    },
+    "instagram/hashtag-posts": {
+        "queryParams": {
+            "hashtag": "coffee",
+            "sort": "top"
+        }
+    },
+    "instagram/highlight": {
+        "queryParams": {
+            "id": "17946020266568847"
+        }
+    },
+    "instagram/highlights": {
+        "queryParams": {
+            "handle": "instagram"
+        }
+    },
+    "instagram/location": {
+        "queryParams": {
+            "location_id": "212988663"
+        }
+    },
+    "instagram/location-posts": {
+        "queryParams": {
+            "location_id": "212988663",
+            "limit": 1,
+            "match_location": "area"
+        }
+    },
+    "instagram/post": {
+        "queryParams": {
+            "url": "https://www.instagram.com/p/C8rKmYvsrck/"
+        }
+    },
+    "instagram/posts": {
+        "queryParams": {
+            "handle": "instagram"
+        }
+    },
+    "instagram/profile": {
+        "queryParams": {
+            "handle": "instagram"
+        }
+    },
+    "instagram/profile-post-count": {
+        "queryParams": {
+            "handle": "instagram"
+        }
+    },
+    "instagram/reels": {
+        "queryParams": {
+            "handle": "instagram"
+        }
+    },
+    "instagram/search-audio": {
+        "queryParams": {
+            "query": "jazz-piano"
+        }
+    },
+    "instagram/search-hashtags": {
+        "queryParams": {
+            "query": "art"
+        }
+    },
+    "instagram/search-locations": {
+        "queryParams": {
+            "area": "GB",
+            "q": "Fitzrovia"
+        }
+    },
+    "instagram/search-popular": {
+        "queryParams": {
+            "query": "basketball"
+        }
+    },
+    "instagram/search-profiles": {
+        "queryParams": {
+            "query": "coffee"
+        }
+    },
+    "instagram/search-reels": {
+        "queryParams": {
+            "query": "art",
+            "min_plays": 0
+        }
+    },
+    "instagram/similar-profiles": {
+        "queryParams": {
+            "handle": "spurs"
+        }
+    },
+    "instagram/suggested-profiles": {
+        "queryParams": {
+            "handle": "nasa"
+        }
+    },
+    "instagram/tagged-posts": {
+        "queryParams": {
+            "handle": "instagram",
+            "topic": "jazz piano"
+        }
+    },
+    "instagram/trending-reels": {
+        "queryParams": {}
+    },
+    "linkedin/company": {
+        "queryParams": {
+            "company": "microsoft"
+        }
+    },
+    "linkedin/job": {
+        "queryParams": {
+            "job_id": "4465379983"
+        }
+    },
+    "reddit/search": {
+        "queryParams": {
+            "q": "python",
+            "limit": 1
+        }
+    },
+    "soundcloud/track": {
+        "queryParams": {
+            "artist": "monstercat",
+            "track": "pegboard-nerds-disconnected"
+        }
+    },
+    "spotify/item": {
+        "queryParams": {
+            "kind": "track",
+            "id": "11dFghVXANMlKmJXsNCbNl"
+        }
+    },
+    "sprouts/product": {
+        "queryParams": {
+            "url": "https://shop.sprouts.com/store/sprouts/products/79995164-medium-roast-coffee-44oz",
+            "store_id": "17650"
+        }
+    },
+    "steam/app": {
+        "queryParams": {
+            "app_id": 620
+        }
+    },
+    "target/product": {
+        "queryParams": {
+            "url": "https://www.target.com/p/starbucks-fall-blend-medium-roast-ground-coffee-10oz/-/A-16185604",
+            "store_id": "1448"
+        }
+    },
+    "tiktok/collection-videos": {
+        "queryParams": {
+            "url": "https://www.tiktok.com/@example/collection/Want-to-go-7665668414573546258",
+            "count": 3
+        }
+    },
+    "tiktok/comment-replies": {
+        "queryParams": {
+            "video_id": "7681307586901134622",
+            "comment_id": "7681330380372558606",
+            "count": 3
+        }
+    },
+    "tiktok/comments": {
+        "queryParams": {
+            "video_id": "7681307586901134622",
+            "count": 3
+        }
+    },
+    "tiktok/followers": {
+        "queryParams": {
+            "handle": "tiktok",
+            "count": 3
+        }
+    },
+    "tiktok/following": {
+        "queryParams": {
+            "handle": "tiktok",
+            "count": 3
+        }
+    },
+    "tiktok/live": {
+        "queryParams": {
+            "room_id": "7693676830666705678"
+        }
+    },
+    "tiktok/playlist-videos": {
+        "queryParams": {
+            "url": "https://www.tiktok.com/@tiktok/playlist/Songs%20Of%20The%20Summer%202026-7681171537575824159"
+        }
+    },
+    "tiktok/profile": {
+        "queryParams": {
+            "handle": "tiktok"
+        }
+    },
+    "tiktok/profile-playlists": {
+        "queryParams": {
+            "handle": "tiktok"
+        }
+    },
+    "tiktok/profile-region": {
+        "queryParams": {
+            "handle": "tiktok"
+        }
+    },
+    "tiktok/profile-reposts": {
+        "queryParams": {
+            "handle": "nasa"
+        }
+    },
+    "tiktok/profile-videos": {
+        "queryParams": {
+            "handle": "tiktok",
+            "count": 3
+        }
+    },
+    "tiktok/search-hashtag": {
+        "queryParams": {
+            "hashtag": "python",
+            "count": 3
+        }
+    },
+    "tiktok/search-locations": {
+        "queryParams": {
+            "q": "disneyland"
+        }
+    },
+    "tiktok/search-music": {
+        "queryParams": {
+            "q": "jazz piano"
+        }
+    },
+    "tiktok/search-suggestions": {
+        "queryParams": {
+            "query": "coffee"
+        }
+    },
+    "tiktok/search-users": {
+        "queryParams": {
+            "query": "jazz piano"
+        }
+    },
+    "tiktok/similar-profiles": {
+        "queryParams": {
+            "handle": "tiktok"
+        }
+    },
+    "tiktok/song": {
+        "queryParams": {
+            "clip_id": "7106686378527787818"
+        }
+    },
+    "tiktok/song-videos": {
+        "queryParams": {
+            "clip_id": "7106686378527787818",
+            "count": 3
+        }
+    },
+    "tiktok/transcript": {
+        "queryParams": {
+            "url": "https://www.tiktok.com/@tiktok/video/7106686413101468970"
+        }
+    },
+    "tiktok/trending-feed": {
+        "queryParams": {
+            "count": 3
+        }
+    },
+    "tiktok/trending-hashtags": {
+        "queryParams": {
+            "region": "US",
+            "period": "7",
+            "industry": "education",
+            "limit": 1
+        }
+    },
+    "tiktok/user-live": {
+        "queryParams": {
+            "handle": "tiktok"
+        }
+    },
+    "tiktok/user-showcase": {
+        "queryParams": {
+            "handle": "tiktok"
+        }
+    },
+    "tiktok/video": {
+        "queryParams": {
+            "url": "https://www.tiktok.com/@tiktok/video/7106686413101468970"
+        }
+    },
+    "web/fetch": {
+        "body": {
+            "url": "https://example.com",
+            "respond_with": "markdown"
+        }
+    },
+    "workday/jobs": {
+        "queryParams": {
+            "host": "nvidia.wd5.myworkdayjobs.com",
+            "tenant": "nvidia",
+            "board": "NVIDIAExternalCareerSite"
+        }
+    },
+    "x/community-posts": {
+        "queryParams": {
+            "url": "https://x.com/i/communities/1493446837214187523"
+        }
+    },
+    "yandex/images": {
+        "queryParams": {
+            "text": "coffee"
+        }
+    },
+    "zillow/search": {
+        "body": {
+            "q": "Austin, TX",
+            "property_types": [
+                "house",
+                "condo"
+            ],
+            "min_price": 240000,
+            "max_price": 650000,
+            "max_beds": 4,
+            "days_on_zillow": "1_week",
+            "include_pending": true,
+            "include_backup_offers": true,
+            "sort": "newest",
+            "limit": 10
+        }
     }
 }

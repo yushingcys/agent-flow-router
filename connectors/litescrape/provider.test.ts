@@ -11,7 +11,7 @@ import {
 import { directTransport, Engine } from "@agent-flow/connector-engine";
 
 /**
- * THE litescrape suite (design D6, the surf D2 layout): 41 docs of ONE
+ * THE litescrape suite (design D6, the surf D2 layout): 158 docs of ONE
  * billing shape — a PER_UNIT·RESULT line of one Litescrape credit, settled
  * 0|1 by each endpoint's own result-group check — so the tests live once
  * here and iterate the catalog, while every endpoint keeps its OWN
@@ -39,7 +39,7 @@ const inputFor = (id: string): RunInput => {
     return input;
 };
 
-/** The fifteen ids that take the hosted catalog's spelling (the doc's
+/** The sixteen ids that take the hosted catalog's spelling (the doc's
  *  `endpoint`) over the vendor's wire path, which the fixtures and the
  *  compiled request URL keep. Literals on purpose: a moved wire path must
  *  fail here. */
@@ -59,7 +59,15 @@ const WIRE_PATH: Record<string, string> = {
     "litescrape#google/maps-popular-times": "google/maps/popular-times",
     "litescrape#google/maps-posts": "google/maps/posts",
     "litescrape#google/shopping-product": "google/shopping/product",
+    "litescrape#google/shopping-merchant-urls": "google/shopping/merchant-urls",
 };
+
+/** The three whose inputs nest: the vendor's JSON POST form. */
+const POSTS = [
+    "litescrape#google/shopping-merchant-urls",
+    "litescrape#web/fetch",
+    "litescrape#zillow/search",
+];
 
 const wirePath = (id: string) => WIRE_PATH[id] ?? id.split("#")[1];
 
@@ -84,7 +92,11 @@ const litescrapeIds = async (): Promise<string[]> => {
 
 /** Validate-only run: the estimate derives the input without IO, so a
  *  rejecting transport proves whether an input passes the compiled gate. */
-const validates = async (id: string, queryParams: Record<string, Json>) => {
+const validates = async (
+    id: string,
+    input: Record<string, Json>,
+    part: "queryParams" | "body" = "queryParams",
+) => {
     const engine = new Engine({
         transport: directTransport({
             params: () => Promise.resolve({ apiKey: "test-key" }),
@@ -92,11 +104,14 @@ const validates = async (id: string, queryParams: Record<string, Json>) => {
         }),
     });
     const loaded = await engine.load(await testSealedUnit(id));
-    return await loaded.estimate({ queryParams });
+    return await loaded.estimate({ [part]: input });
 };
 
-const rejects = (id: string, queryParams: Record<string, Json>) =>
-    assertRejects(() => validates(id, queryParams), Error, "INVALID_INPUT");
+const rejects = (
+    id: string,
+    input: Record<string, Json>,
+    part?: "queryParams" | "body",
+) => assertRejects(() => validates(id, input, part), Error, "INVALID_INPUT");
 
 /**
  * Litescrape's draw per endpoint — one credit per successful call on EVERY
@@ -150,6 +165,123 @@ const RATE: Record<string, number> = {
     "litescrape#wholefoods/search": 1,
     "litescrape#yelp/reviews": 1,
     "litescrape#yelp/search": 1,
+    "litescrape#airbnb/search": 1,
+    "litescrape#amazon/autocomplete": 1,
+    "litescrape#amazon/bestsellers": 1,
+    "litescrape#amazon/categories": 1,
+    "litescrape#amazon/deal-products": 1,
+    "litescrape#amazon/deals": 1,
+    "litescrape#amazon/identifiers": 1,
+    "litescrape#amazon/offers": 1,
+    "litescrape#amazon/page": 1,
+    "litescrape#amazon/post-products": 1,
+    "litescrape#amazon/product": 1,
+    "litescrape#amazon/promotion": 1,
+    "litescrape#amazon/search": 1,
+    "litescrape#amazon/seller": 1,
+    "litescrape#amazon/seller-products": 1,
+    "litescrape#amazon/seller-reviews": 1,
+    "litescrape#amazon/shop": 1,
+    "litescrape#apartments/search": 1,
+    "litescrape#bing/autocomplete": 1,
+    "litescrape#bing/product": 1,
+    "litescrape#bing/shopping": 1,
+    "litescrape#etsy/search": 1,
+    "litescrape#facebook/ad": 1,
+    "litescrape#facebook/ads-search": 1,
+    "litescrape#facebook/city-events": 1,
+    "litescrape#facebook/comment-replies": 1,
+    "litescrape#facebook/company-ads": 1,
+    "litescrape#facebook/event": 1,
+    "litescrape#facebook/followers": 1,
+    "litescrape#facebook/group-posts": 1,
+    "litescrape#facebook/hashtag-posts": 1,
+    "litescrape#facebook/marketplace-browse": 1,
+    "litescrape#facebook/marketplace-item": 1,
+    "litescrape#facebook/marketplace-locations": 1,
+    "litescrape#facebook/page-posts": 1,
+    "litescrape#facebook/page-reviews": 1,
+    "litescrape#facebook/post": 1,
+    "litescrape#facebook/post-comments": 1,
+    "litescrape#facebook/post-transcript": 1,
+    "litescrape#facebook/profile": 1,
+    "litescrape#facebook/profile-events": 1,
+    "litescrape#facebook/profile-photos": 1,
+    "litescrape#facebook/profile-posts": 1,
+    "litescrape#facebook/profile-reels": 1,
+    "litescrape#facebook/reel": 1,
+    "litescrape#facebook/search-events": 1,
+    "litescrape#facebook/search-pages": 1,
+    "litescrape#facebook/search-profiles": 1,
+    "litescrape#facebook/search-videos": 1,
+    "litescrape#google/gemini": 1,
+    "litescrape#google/news": 1,
+    "litescrape#google/shopping-merchant-urls": 1,
+    "litescrape#homedepot/product": 1,
+    "litescrape#homes/search": 1,
+    "litescrape#instagram/audio-reels": 1,
+    "litescrape#instagram/basic-profile": 1,
+    "litescrape#instagram/comments": 1,
+    "litescrape#instagram/embed": 1,
+    "litescrape#instagram/hashtag-posts": 1,
+    "litescrape#instagram/highlight": 1,
+    "litescrape#instagram/highlights": 1,
+    "litescrape#instagram/location": 1,
+    "litescrape#instagram/location-posts": 1,
+    "litescrape#instagram/post": 1,
+    "litescrape#instagram/posts": 1,
+    "litescrape#instagram/profile": 1,
+    "litescrape#instagram/profile-post-count": 1,
+    "litescrape#instagram/reels": 1,
+    "litescrape#instagram/search-audio": 1,
+    "litescrape#instagram/search-hashtags": 1,
+    "litescrape#instagram/search-locations": 1,
+    "litescrape#instagram/search-popular": 1,
+    "litescrape#instagram/search-profiles": 1,
+    "litescrape#instagram/search-reels": 1,
+    "litescrape#instagram/similar-profiles": 1,
+    "litescrape#instagram/suggested-profiles": 1,
+    "litescrape#instagram/tagged-posts": 1,
+    "litescrape#instagram/trending-reels": 1,
+    "litescrape#linkedin/company": 1,
+    "litescrape#linkedin/job": 1,
+    "litescrape#reddit/search": 1,
+    "litescrape#soundcloud/track": 1,
+    "litescrape#spotify/item": 1,
+    "litescrape#sprouts/product": 1,
+    "litescrape#steam/app": 1,
+    "litescrape#target/product": 1,
+    "litescrape#tiktok/collection-videos": 1,
+    "litescrape#tiktok/comment-replies": 1,
+    "litescrape#tiktok/comments": 1,
+    "litescrape#tiktok/followers": 1,
+    "litescrape#tiktok/following": 1,
+    "litescrape#tiktok/live": 1,
+    "litescrape#tiktok/playlist-videos": 1,
+    "litescrape#tiktok/profile": 1,
+    "litescrape#tiktok/profile-playlists": 1,
+    "litescrape#tiktok/profile-region": 1,
+    "litescrape#tiktok/profile-reposts": 1,
+    "litescrape#tiktok/profile-videos": 1,
+    "litescrape#tiktok/search-hashtag": 1,
+    "litescrape#tiktok/search-locations": 1,
+    "litescrape#tiktok/search-music": 1,
+    "litescrape#tiktok/search-suggestions": 1,
+    "litescrape#tiktok/search-users": 1,
+    "litescrape#tiktok/similar-profiles": 1,
+    "litescrape#tiktok/song": 1,
+    "litescrape#tiktok/song-videos": 1,
+    "litescrape#tiktok/transcript": 1,
+    "litescrape#tiktok/trending-feed": 1,
+    "litescrape#tiktok/trending-hashtags": 1,
+    "litescrape#tiktok/user-live": 1,
+    "litescrape#tiktok/user-showcase": 1,
+    "litescrape#tiktok/video": 1,
+    "litescrape#web/fetch": 1,
+    "litescrape#workday/jobs": 1,
+    "litescrape#x/community-posts": 1,
+    "litescrape#yandex/images": 1,
+    "litescrape#zillow/search": 1,
 };
 
 /** The first endpoint of each family carries the unauthorized fixture (the
@@ -185,7 +317,7 @@ const EMPTY_CASES = [
 
 Deno.test("litescrape docs: every endpoint is in the rate table", async () => {
     const ids = await litescrapeIds();
-    assertEquals(ids.length, 41);
+    assertEquals(ids.length, 158);
     // a new endpoint must state its draw
     assertEquals(Object.keys(RATE).sort(), ids);
 });
@@ -258,7 +390,11 @@ Deno.test("litescrape docs: one auth, one CSV join, one error digest, one estima
             `https://api.litescrape.com/api/${wirePath(id)}`,
             id,
         );
-        assertEquals(doc.request.method, "GET", id);
+        assertEquals(
+            doc.request.method,
+            POSTS.includes(id) ? "POST" : "GET",
+            id,
+        );
         assertEquals(
             doc.meta.docsUrl?.startsWith("https://litescrape.com/docs/"),
             true,
@@ -277,7 +413,7 @@ Deno.test("litescrape docs: one auth, one CSV join, one error digest, one estima
         bundle.endpoints["litescrape#google-play/movies"].usage.evidence.$fn
             .key,
     );
-    assertEquals(evidenceKeys.size, 24);
+    assertEquals(evidenceKeys.size, 93);
 });
 
 Deno.test("litescrape meta: the verbatim-links caveat rides every doc; the vendor's combination rules ride notes", async () => {
@@ -410,7 +546,7 @@ Deno.test("litescrape schemas: strict mirrors, unions without defaults, the live
 });
 
 // ---------------------------------------------------------------------------
-// the 41 relays
+// the 158 relays
 // ---------------------------------------------------------------------------
 
 Deno.test("litescrape: every endpoint's happy run draws one credit and relays the body verbatim, links included", async () => {
@@ -480,6 +616,38 @@ Deno.test("litescrape: an empty success records 0 — the owner kept v1's postur
     }
 });
 
+Deno.test("litescrape: the vendor's `billed: false` and an empty group both record 0", async () => {
+    for (const id of ["litescrape#amazon/search", "litescrape#web/fetch"]) {
+        const fixture = await fixtureFor(id, "synthetic-happy");
+        const body = fixture.calls[0].res.body as Record<string, Json>;
+        const groups = Object.fromEntries(
+            Object.entries(body).map(([key, value]) => [
+                key,
+                Array.isArray(value) ? [] : key === "content" ? "" : value,
+            ]),
+        );
+        for (
+            const variant of [
+                { ...body, billed: false },
+                { ...groups, markdown: "" },
+            ]
+        ) {
+            fixture.calls[0].res.body = variant;
+            const result = await runEndpoint({
+                unit: await testSealedUnit(id),
+                input: inputFor(id),
+                mode: "replay",
+                fixture,
+            });
+            assertEquals(result.httpStatus, 200, id);
+            assertEquals(result.usage, {
+                credits: {},
+                evidence: { RESULT: 0 },
+            }, id);
+        }
+    }
+});
+
 Deno.test("litescrape: a 401 is data — zero usage, the stable error body digested", async () => {
     for (const id of FAMILY_REPRESENTATIVES) {
         const result = await runEndpoint({
@@ -539,10 +707,11 @@ Deno.test("litescrape: the overview's free 404 and a 400 invalid_request are dat
 
 Deno.test("litescrape: every input schema is strict — an unknown key never reaches the wire", async () => {
     for (const id of await litescrapeIds()) {
-        const input = inputFor(id).queryParams as Record<string, Json>;
-        await rejects(id, { ...input, not_a_litescrape_param: "1" });
+        const part = POSTS.includes(id) ? "body" : "queryParams";
+        const input = inputFor(id)[part] as Record<string, Json>;
+        await rejects(id, { ...input, not_a_litescrape_param: "1" }, part);
         // and the test input itself passes the gate
-        await validates(id, input);
+        await validates(id, input, part);
     }
 });
 
@@ -598,6 +767,32 @@ Deno.test("litescrape gates: the identifier alternatives and their near twins", 
         lat: 1,
         lon: 2,
     });
+});
+
+Deno.test("litescrape gates: the OpenAPI mirrors keep the vendor's formats and nested inputs", async () => {
+    await rejects("litescrape#amazon/product", { asin: "b072mq5brx" });
+    await rejects("litescrape#amazon/product", {});
+    await rejects("litescrape#steam/app", { app_id: "portal" });
+    await rejects("litescrape#x/community-posts", {
+        url: "https://example.com/communities/1",
+    });
+    await rejects("litescrape#zillow/search", {
+        q: "Austin, TX",
+        property_types: ["castle"],
+    }, "body");
+    await rejects("litescrape#google/shopping-merchant-urls", {
+        products: [{ merchant: "Target" }],
+    }, "body");
+    await validates("litescrape#web/fetch", {
+        url: "https://example.com",
+        target_selector: ["article", "main"],
+        viewport: { width: 1440, height: 900 },
+        with_links_summary: "all",
+    }, "body");
+    await rejects("litescrape#web/fetch", {
+        url: "https://example.com",
+        viewport: { width: 1440 },
+    }, "body");
 });
 
 Deno.test("litescrape gates: the single-field patterns and bounds", async () => {

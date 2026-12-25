@@ -1,0 +1,38 @@
+{
+    "name": "synthetic-happy",
+    "description": "SYNTHETIC - not recorded (no Litescrape key held, 2026-12-25): the shape follows the OpenAPI response of https://litescrape.com/docs/instagram-tagged-posts; values are placeholders. Replace via `deno task record`. A 200 carrying a result group (posts): 1 Litescrape credit, RESULT 1.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.litescrape.com/api/instagram/tagged-posts?handle=instagram&topic=jazz+piano"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "search_metadata": {
+                        "status": "Success"
+                    },
+                    "search_parameters": {
+                        "handle": "instagram",
+                        "topic": "jazz piano"
+                    },
+                    "posts": [
+                        {
+                            "shortcode": "example shortcode",
+                            "url": "https://example.com/url",
+                            "author": "example author",
+                            "caption": "example caption",
+                            "published_at": 1,
+                            "tagged_username": "example tagged username",
+                            "tagged_user_id": "example tagged user id",
+                            "tagged_full_name": "example tagged full name"
+                        }
+                    ],
+                    "billed": true,
+                    "submit_feedback_for_this_response_here": "https://api.litescrape.com/api/feedback/example-not-a-valid-token"
+                }
+            }
+        }
+    ]
+}

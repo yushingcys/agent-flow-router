@@ -1,0 +1,46 @@
+{
+    "name": "synthetic-happy",
+    "description": "SYNTHETIC - not recorded (no Litescrape key held, 2026-12-25): the shape follows the OpenAPI response of https://litescrape.com/docs/facebook-group-posts; values are placeholders. Replace via `deno task record`. A 200 carrying a result group (posts): 1 Litescrape credit, RESULT 1.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.litescrape.com/api/facebook/group-posts?sort=CHRONOLOGICAL&url=https%3A%2F%2Fwww.facebook.com%2Fgroups%2Finstantpotcommunity%2F"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "search_metadata": {
+                        "status": "Success"
+                    },
+                    "search_parameters": {
+                        "sort": "CHRONOLOGICAL",
+                        "url": "https://www.facebook.com/groups/instantpotcommunity/"
+                    },
+                    "posts": [
+                        {
+                            "post_id": "example post id",
+                            "url": "https://example.com/url",
+                            "published_at": 1,
+                            "author_id": null,
+                            "author": null,
+                            "text": null,
+                            "shared_post_text": null,
+                            "image_url": null,
+                            "comment_count": 1,
+                            "reaction_count": 1,
+                            "reactions": [
+                                {
+                                    "name": "example name",
+                                    "count": 1
+                                }
+                            ]
+                        }
+                    ],
+                    "billed": true,
+                    "submit_feedback_for_this_response_here": "https://api.litescrape.com/api/feedback/example-not-a-valid-token"
+                }
+            }
+        }
+    ]
+}

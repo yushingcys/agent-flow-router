@@ -1,0 +1,54 @@
+{
+    "name": "synthetic-happy",
+    "description": "SYNTHETIC - not recorded (no Litescrape key held, 2026-12-25): the shape follows the OpenAPI response of https://litescrape.com/docs/instagram-highlight; values are placeholders. Replace via `deno task record`. A 200 carrying a result group (highlight): 1 Litescrape credit, RESULT 1.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.litescrape.com/api/instagram/highlight?id=17946020266568847"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "search_metadata": {
+                        "status": "Success"
+                    },
+                    "search_parameters": {
+                        "id": "17946020266568847"
+                    },
+                    "highlight": {
+                        "id": "example id",
+                        "title": "example title",
+                        "handle": "example handle",
+                        "owner_id": "example owner id",
+                        "owner_verified": true,
+                        "owner_private": false,
+                        "owner_profile_pic_url": "https://example.com/owner_profile_pic_url",
+                        "can_reshare": true,
+                        "latest_story_at": 1,
+                        "cover_url": "https://example.com/cover_url",
+                        "full_cover_url": null,
+                        "stories": [
+                            {
+                                "id": "example id",
+                                "media_id": "example media id",
+                                "code": "example code",
+                                "owner_id": "example owner id",
+                                "type": 1,
+                                "published_at": 1,
+                                "expires_at": 1,
+                                "duration": 1.5,
+                                "caption": null,
+                                "alt": null,
+                                "width": 1,
+                                "height": 1
+                            }
+                        ]
+                    },
+                    "billed": true,
+                    "submit_feedback_for_this_response_here": "https://api.litescrape.com/api/feedback/example-not-a-valid-token"
+                }
+            }
+        }
+    ]
+}

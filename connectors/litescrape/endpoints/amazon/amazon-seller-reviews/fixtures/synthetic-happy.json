@@ -1,0 +1,35 @@
+{
+    "name": "synthetic-happy",
+    "description": "SYNTHETIC - not recorded (no Litescrape key held, 2026-12-25): the shape follows the OpenAPI response of https://litescrape.com/docs/amazon-seller-reviews; values are placeholders. Replace via `deno task record`. A 200 carrying a result group (reviews): 1 Litescrape credit, RESULT 1.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.litescrape.com/api/amazon/seller-reviews?seller_id=A294P4X9EWVXLJ&amazon_domain=amazon.com&limit=2"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "search_metadata": {
+                        "status": "Success"
+                    },
+                    "search_parameters": {
+                        "seller_id": "A294P4X9EWVXLJ",
+                        "amazon_domain": "amazon.com",
+                        "limit": 2
+                    },
+                    "reviews": [
+                        {
+                            "text": "example text",
+                            "rating": 1,
+                            "date": "example date",
+                            "suppressed": false
+                        }
+                    ],
+                    "billed": true,
+                    "submit_feedback_for_this_response_here": "https://api.litescrape.com/api/feedback/example-not-a-valid-token"
+                }
+            }
+        }
+    ]
+}

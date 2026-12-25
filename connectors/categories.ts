@@ -744,4 +744,24 @@ export const LEAF_CATEGORIES = defineLeafCategories([
         description:
             "Calibrated structured judgments: classify, score, and verify.",
     },
+    {
+        id: "spotify",
+        displayName: "Spotify",
+        description: "Spotify data: tracks, albums, artists, and playlists.",
+    },
+    {
+        id: "target",
+        displayName: "Target",
+        description: "Target data: products, prices, and availability.",
+    },
+    {
+        id: "soundcloud",
+        displayName: "SoundCloud",
+        description: "SoundCloud data: tracks, artists, and play counts.",
+    },
+    {
+        id: "sprouts",
+        displayName: "Sprouts",
+        description: "Sprouts data: products, prices, and availability.",
+    },
 ]);

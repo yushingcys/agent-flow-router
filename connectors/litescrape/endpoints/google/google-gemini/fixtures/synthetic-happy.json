@@ -1,0 +1,27 @@
+{
+    "name": "synthetic-happy",
+    "description": "SYNTHETIC - not recorded (no Litescrape key held, 2026-12-25): the shape follows the OpenAPI response of https://litescrape.com/docs/google-gemini; values are placeholders. Replace via `deno task record`. A 200 carrying a result group (text): 1 Litescrape credit, RESULT 1.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.litescrape.com/api/google/gemini?prompt=Which+space+agencies+operate+the+James+Webb+Space+Telescope%3F+Use+official+sources+and+give+one+short+sentence.&include_citations=true"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "search_metadata": {
+                        "status": "Success"
+                    },
+                    "search_parameters": {
+                        "prompt": "Which space agencies operate the James Webb Space Telescope? Use official sources and give one short sentence.",
+                        "include_citations": true
+                    },
+                    "text": "example text",
+                    "billed": true,
+                    "submit_feedback_for_this_response_here": "https://api.litescrape.com/api/feedback/example-not-a-valid-token"
+                }
+            }
+        }
+    ]
+}

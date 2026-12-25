@@ -1,0 +1,35 @@
+{
+    "name": "synthetic-happy",
+    "description": "SYNTHETIC - not recorded (no Litescrape key held, 2026-12-25): the shape follows the OpenAPI response of https://litescrape.com/docs/google-news; values are placeholders. Replace via `deno task record`. A 200 carrying a result group (articles): 1 Litescrape credit, RESULT 1.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.litescrape.com/api/google/news?q=technology&limit=2"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "search_metadata": {
+                        "status": "Success"
+                    },
+                    "search_parameters": {
+                        "q": "technology",
+                        "limit": 2
+                    },
+                    "articles": [
+                        {
+                            "title": "example title",
+                            "link": "https://example.com/link",
+                            "published_at": "example published at",
+                            "source": "example source",
+                            "source_url": "https://example.com/source_url"
+                        }
+                    ],
+                    "billed": true,
+                    "submit_feedback_for_this_response_here": "https://api.litescrape.com/api/feedback/example-not-a-valid-token"
+                }
+            }
+        }
+    ]
+}

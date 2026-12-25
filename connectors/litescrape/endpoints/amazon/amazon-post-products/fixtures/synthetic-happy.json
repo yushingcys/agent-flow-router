@@ -1,0 +1,42 @@
+{
+    "name": "synthetic-happy",
+    "description": "SYNTHETIC - not recorded (no Litescrape key held, 2026-12-25): the shape follows the OpenAPI response of https://litescrape.com/docs/amazon-post-products; values are placeholders. Replace via `deno task record`. A 200 carrying a result group (products): 1 Litescrape credit, RESULT 1.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.litescrape.com/api/amazon/post-products?creator=example&post_id=22ASFCJG240BK&limit=2"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "search_metadata": {
+                        "status": "Success"
+                    },
+                    "search_parameters": {
+                        "creator": "example",
+                        "post_id": "22ASFCJG240BK",
+                        "limit": 2
+                    },
+                    "products": [
+                        {
+                            "asin": "example asin",
+                            "url": "https://example.com/url",
+                            "title": "example title",
+                            "image_url": "https://example.com/image_url",
+                            "price": "example price",
+                            "rank": null,
+                            "rating": null,
+                            "list_price": null,
+                            "badge": null,
+                            "coupon": null,
+                            "purchase_count_display": null
+                        }
+                    ],
+                    "billed": true,
+                    "submit_feedback_for_this_response_here": "https://api.litescrape.com/api/feedback/example-not-a-valid-token"
+                }
+            }
+        }
+    ]
+}

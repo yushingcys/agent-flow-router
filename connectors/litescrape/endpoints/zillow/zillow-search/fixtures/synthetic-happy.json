@@ -1,0 +1,68 @@
+{
+    "name": "synthetic-happy",
+    "description": "SYNTHETIC - not recorded (no Litescrape key held, 2026-12-25): the shape follows the OpenAPI response of https://litescrape.com/docs/zillow-search; values are placeholders. Replace via `deno task record`. A 200 carrying a result group (properties): 1 Litescrape credit, RESULT 1.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "https://api.litescrape.com/api/zillow/search",
+                "body": {
+                    "q": "Austin, TX",
+                    "property_types": [
+                        "house",
+                        "condo"
+                    ],
+                    "min_price": 240000,
+                    "max_price": 650000,
+                    "max_beds": 4,
+                    "days_on_zillow": "1_week",
+                    "include_pending": true,
+                    "include_backup_offers": true,
+                    "sort": "newest",
+                    "limit": 10
+                }
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "search_metadata": {
+                        "status": "Success"
+                    },
+                    "search_parameters": {
+                        "q": "Austin, TX",
+                        "property_types": [
+                            "house",
+                            "condo"
+                        ],
+                        "min_price": 240000,
+                        "max_price": 650000,
+                        "max_beds": 4,
+                        "days_on_zillow": "1_week",
+                        "include_pending": true,
+                        "include_backup_offers": true,
+                        "sort": "newest",
+                        "limit": 10
+                    },
+                    "properties": [
+                        {
+                            "zpid": "example zpid",
+                            "url": "https://example.com/url",
+                            "city": "example city",
+                            "state": "example state",
+                            "zipcode": "example zipcode",
+                            "price": 1,
+                            "price_text": "example price text",
+                            "beds": 1,
+                            "baths": 1,
+                            "sqft": 1,
+                            "status": "example status",
+                            "property_type": "example property type"
+                        }
+                    ],
+                    "billed": true,
+                    "submit_feedback_for_this_response_here": "https://api.litescrape.com/api/feedback/example-not-a-valid-token"
+                }
+            }
+        }
+    ]
+}

@@ -1,0 +1,39 @@
+{
+    "name": "synthetic-happy",
+    "description": "SYNTHETIC - not recorded (no Litescrape key held, 2026-12-25): the shape follows the OpenAPI response of https://litescrape.com/docs/facebook-event; values are placeholders. Replace via `deno task record`. A 200 carrying a result group (event): 1 Litescrape credit, RESULT 1.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.litescrape.com/api/facebook/event?event_id=1527199785709133"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "search_metadata": {
+                        "status": "Success"
+                    },
+                    "search_parameters": {
+                        "event_id": "1527199785709133"
+                    },
+                    "event": {
+                        "id": "example id",
+                        "name": "example name",
+                        "description": "example description",
+                        "starts_at": 1,
+                        "ends_at": 1,
+                        "displayed_time": "example displayed time",
+                        "place": "example place",
+                        "place_id": "example place id",
+                        "place_type": "example place type",
+                        "online": false,
+                        "canceled": false,
+                        "cover_url": "https://example.com/cover_url"
+                    },
+                    "billed": true,
+                    "submit_feedback_for_this_response_here": "https://api.litescrape.com/api/feedback/example-not-a-valid-token"
+                }
+            }
+        }
+    ]
+}
