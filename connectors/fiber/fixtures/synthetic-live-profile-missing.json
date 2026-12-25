@@ -1,0 +1,28 @@
+{
+    "name": "synthetic-live-profile-missing",
+    "description": "SYNTHETIC - from the documented response shape (api.fiber.ai/openapi.json 1.52.0, 2026-12-25): a live read of a profile that does not exist: free.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "output": {
+                        "found": false,
+                        "message": "Profile not found"
+                    },
+                    "chargeInfo": {
+                        "method": "free",
+                        "message": "No charge",
+                        "lowCreditAlert": null
+                    },
+                    "warnings": null,
+                    "advice": null
+                }
+            }
+        }
+    ]
+}
