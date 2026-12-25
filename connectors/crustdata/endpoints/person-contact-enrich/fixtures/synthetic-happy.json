@@ -1,0 +1,41 @@
+{
+    "name": "synthetic-happy",
+    "description": "SYNTHETIC — not recorded. Crustdata POST /person/contact/enrich response with verified business email (1.5 credits via x-credits-used).",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 200,
+                "headers": {
+                    "x-credits-used": "1.5"
+                },
+                "body": [
+                    {
+                        "matched_on": "https://www.linkedin.com/in/alex-example",
+                        "match_type": "professional_network_profile_url",
+                        "match_status": "matched",
+                        "matches": [
+                            {
+                                "confidence_score": 1.0,
+                                "person_data": {
+                                    "crustdata_person_id": 2001,
+                                    "first_name": "Alex",
+                                    "last_name": "Example",
+                                    "business_emails": [
+                                        {
+                                            "email": "user@example.com",
+                                            "status": "deliverable"
+                                        }
+                                    ]
+                                }
+                            }
+                        ]
+                    }
+                ]
+            }
+        }
+    ]
+}

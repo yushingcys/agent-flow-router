@@ -12,7 +12,7 @@ import {
 const fixtures = fromFileUrl(new URL("./fixtures/", import.meta.url));
 const fixture = (name: string) => loadFixture(`${fixtures}${name}.json`);
 
-Deno.test("tavily: four endpoints, one auth fn, one credit pool, search alone consolidates", async () => {
+Deno.test("tavily: five endpoints, one auth fn, one credit pool, search and research share consolidate", async () => {
     const bundle = await testBundle();
     const ids = Object.keys(bundle.endpoints).filter((id) =>
         id.startsWith("tavily#")
@@ -21,6 +21,7 @@ Deno.test("tavily: four endpoints, one auth fn, one credit pool, search alone co
         "tavily#crawl",
         "tavily#extract",
         "tavily#map",
+        "tavily#research",
         "tavily#search",
     ]);
     const auth = bundle.endpoints["tavily#search"].auth.inject.$fn.key;
@@ -35,10 +36,19 @@ Deno.test("tavily: four endpoints, one auth fn, one credit pool, search alone co
         assertEquals(Object.keys(doc.usage.credits), ["default"], id);
         assertEquals(
             doc.usage.consolidate !== undefined,
-            id === "tavily#search",
+            id === "tavily#search" || id === "tavily#research",
+            id,
+        );
+        assertEquals(
+            doc.lifecycle !== undefined,
+            id === "tavily#research",
             id,
         );
     }
+    assertEquals(
+        bundle.endpoints["tavily#research"].usage.consolidate?.$fn.key,
+        bundle.endpoints["tavily#search"].usage.consolidate?.$fn.key,
+    );
 });
 
 Deno.test("tavily#search happy (synthetic): vendor claim agrees with the fold, usage plucked", async () => {

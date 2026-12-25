@@ -1,0 +1,76 @@
+{
+    "name": "synthetic-happy",
+    "description": "SYNTHETIC — not recorded. Parse File to Markdown happy response via /v1/web/scrape with markdown requested and credits_consumed 1.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "https://api.context.dev/v1/web/scrape"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "url": "https://example.com/report.pdf",
+                    "html": {
+                        "requested": false,
+                        "success": null,
+                        "data": null
+                    },
+                    "markdown": {
+                        "requested": true,
+                        "success": true,
+                        "data": "# Annual Report\n\n| Metric | Value |\n| --- | --- |\n| Revenue | $42M |"
+                    },
+                    "screenshot": {
+                        "requested": false,
+                        "success": null,
+                        "data": null
+                    },
+                    "images": {
+                        "requested": false,
+                        "success": null,
+                        "data": null
+                    },
+                    "bytes": {
+                        "requested": false,
+                        "success": null,
+                        "data": null
+                    },
+                    "parsed": {
+                        "type": "custom",
+                        "requested": false,
+                        "success": null,
+                        "data": null
+                    },
+                    "highlights": {
+                        "requested": false,
+                        "success": null,
+                        "data": null
+                    },
+                    "json": {
+                        "requested": false,
+                        "success": null,
+                        "data": null
+                    },
+                    "product": {
+                        "requested": false,
+                        "success": null,
+                        "data": null
+                    },
+                    "profile": null,
+                    "metadata": {
+                        "sourceUrl": "https://example.com/report.pdf",
+                        "finalUrl": "https://example.com/report.pdf",
+                        "title": "Annual Report"
+                    },
+                    "cache_metadata": { "status": "miss", "age_ms": 0 },
+                    "key_metadata": {
+                        "credits_consumed": 1,
+                        "credits_remaining": 9999
+                    },
+                    "request_id": "REQ_PARSE_1"
+                }
+            }
+        }
+    ]
+}
