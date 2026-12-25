@@ -1,5 +1,6 @@
 import { defineEndpoint, Unit, UsageModelKind } from "@shared/core";
 import { z } from "zod";
+import { settleOnCost } from "../../schema/cost.ts";
 import { zAgentBody } from "./schema/inputs.ts";
 
 /**
@@ -205,22 +206,6 @@ export default defineEndpoint({
                 },
             };
         },
-        /** The vendor's own meter: `usage.cost` leaves the payload, its
-         *  `total_cost` (USD) is the claim. Omitted when absent. */
-        consolidate: ({ data, utils }) => {
-            const { value, rest } = utils.json.pluck(
-                data.output,
-                "$.usage.cost",
-            );
-            const total = value === undefined
-                ? undefined
-                : utils.json.optionalGet(value, "$.total_cost");
-            return {
-                credits: {
-                    ...(typeof total === "number" ? { default: total } : {}),
-                },
-                output: rest,
-            };
-        },
+        consolidate: settleOnCost,
     },
 });

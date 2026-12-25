@@ -1,0 +1,42 @@
+{
+    "name": "synthetic-image-refused",
+    "description": "SYNTHETIC synchronous image interaction that completed with words instead of an image.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "https://generativelanguage.googleapis.com/v1beta/interactions"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "id": "v1_img_no",
+                    "status": "completed",
+                    "object": "interaction",
+                    "steps": [
+                        {
+                            "type": "model_output",
+                            "content": [
+                                {
+                                    "type": "text",
+                                    "text": "I can't create that image."
+                                }
+                            ]
+                        }
+                    ],
+                    "usage": {
+                        "total_input_tokens": 20,
+                        "total_output_tokens": 9,
+                        "output_tokens_by_modality": [
+                            {
+                                "modality": "text",
+                                "tokens": 9
+                            }
+                        ],
+                        "total_tokens": 29
+                    }
+                }
+            }
+        }
+    ]
+}
