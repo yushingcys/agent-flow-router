@@ -1,0 +1,48 @@
+{
+    "name": "synthetic-failed",
+    "description": "SYNTHETIC (no higgsfield key was available to record): the generation fails after it was accepted. Higgsfield refunds it. Shapes from docs.higgsfield.ai (requests, billing and each model page), 2026-12-25; ids and urls are placeholders.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{estimate.url}}"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "usd": "2.3112"
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "status": "queued",
+                    "request_id": "d7e6c0f3-6699-4f6c-bb45-2ad7fd9158ff",
+                    "status_url": "https://api.higgsfield.ai/requests/d7e6c0f3-6699-4f6c-bb45-2ad7fd9158ff/status",
+                    "cancel_url": "https://api.higgsfield.ai/requests/d7e6c0f3-6699-4f6c-bb45-2ad7fd9158ff/cancel",
+                    "expires_after": 604800
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.origin}}/requests/d7e6c0f3-6699-4f6c-bb45-2ad7fd9158ff/status"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "status": "failed",
+                    "request_id": "d7e6c0f3-6699-4f6c-bb45-2ad7fd9158ff",
+                    "error": "Generation failed"
+                }
+            }
+        }
+    ]
+}

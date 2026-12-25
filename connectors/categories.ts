@@ -744,4 +744,9 @@ export const LEAF_CATEGORIES = defineLeafCategories([
         description:
             "Calibrated structured judgments: classify, score, and verify.",
     },
+    {
+        id: "presentations",
+        displayName: "Presentations & Documents",
+        description: "Generate slide decks, documents, and web pages.",
+    },
 ]);
