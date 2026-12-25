@@ -11,11 +11,16 @@ import {
 const FIXTURES = fromFileUrl(new URL("./fixtures/", import.meta.url));
 const A = "USC_T42_C21_S1983";
 const CA = "STATE_CA_Cciv_D3_P4_T5_C2_S1950.7";
+const CASE = "USCASE_1C4EE9310C9D69E89F2E";
+const OPINION = "USOP_E4BDE4235B8044C01030";
+const DOCKET = "USDKT_B265930582E0349C601B";
+const JUDGE = "USJDG_A0030F562815D4D21F18";
 
 /**
  * Vaquill's PUBLISHED draw per endpoint, from
- * https://api.vaquill.ai/api/v1/api-credits/pricing (read 2026-09-17), as
- * each endpoint's recorded fixture settles it.
+ * https://api.vaquill.ai/api/v1/api-credits/pricing (statutes read
+ * 2026-09-17, case law 2026-12-25), as each endpoint's fixture settles it.
+ * The case-law fixtures are synthetic, validated against the vendor OpenAPI.
  *
  * Every row here agrees with the vendor's own `creditsConsumed` claim, so no
  * `mismatch` key appears and deep-equality against the strict `zUsage`
@@ -116,10 +121,151 @@ const RATE: Record<
         input: { pathParams: { act_id: CA }, queryParams: { limit: 3 } },
         usage: { credits: { default: 6 }, evidence: { RESULT: 1 } },
     },
+    "vaquill#us/cases/search": {
+        fixture: "synthetic-cases-search-ok",
+        input: {
+            body: {
+                query: '"qualified immunity" excessive force',
+                courtIds: ["US_FED_SCOTUS"],
+                limit: 1,
+            },
+        },
+        usage: { credits: { default: 2 }, evidence: { RESULT: 1 } },
+    },
+    "vaquill#us/cases/list": {
+        fixture: "synthetic-cases-list-ok",
+        input: {
+            queryParams: { courtId: ["US_FED_SCOTUS", "US_FED_CA9"], limit: 1 },
+        },
+        usage: { credits: { default: 1 }, evidence: { RESULT: 1 } },
+    },
+    "vaquill#us/cases/batch": {
+        fixture: "synthetic-cases-batch-ok",
+        input: { body: { caseIds: [CASE, "USCASE_0123456789ABCDEF0123"] } },
+        usage: { credits: { default: 1 }, evidence: { RESULT: 1 } },
+    },
+    "vaquill#us/cases/resolve": {
+        fixture: "synthetic-cases-resolve-ok",
+        input: { body: { citations: ["410 U.S. 113"] } },
+        usage: { credits: { default: 1 }, evidence: { RESULT: 1 } },
+    },
+    "vaquill#us/cases/changes": {
+        fixture: "synthetic-cases-changes-ok",
+        input: { queryParams: { since: "2026-11-01T00:00:00Z", limit: 1 } },
+        usage: { credits: { default: 1 }, evidence: { RESULT: 1 } },
+    },
+    "vaquill#us/cases/{case_id}": {
+        fixture: "synthetic-case-ok",
+        input: { pathParams: { case_id: CASE } },
+        usage: { credits: { default: 1 }, evidence: { RESULT: 1 } },
+    },
+    "vaquill#us/cases/{case_id}/citations": {
+        fixture: "synthetic-case-citations-ok",
+        input: {
+            pathParams: { case_id: CASE },
+            queryParams: { direction: "cited_by", limit: 1 },
+        },
+        usage: { credits: { default: 1 }, evidence: { RESULT: 1 } },
+    },
+    "vaquill#us/cases/{case_id}/parentheticals": {
+        fixture: "synthetic-case-parentheticals-ok",
+        input: { pathParams: { case_id: CASE }, queryParams: { limit: 1 } },
+        usage: { credits: { default: 1 }, evidence: { RESULT: 1 } },
+    },
+    "vaquill#us/cases/{case_id}/statutes": {
+        fixture: "synthetic-case-statutes-ok",
+        input: {
+            pathParams: { case_id: CASE },
+            queryParams: { resolvedOnly: true, limit: 1 },
+        },
+        usage: { credits: { default: 1 }, evidence: { RESULT: 1 } },
+    },
+    "vaquill#us/opinions/{opinion_id}": {
+        fixture: "synthetic-opinion-ok",
+        input: {
+            pathParams: { opinion_id: OPINION },
+            queryParams: { format: "text" },
+        },
+        usage: { credits: { default: 2 }, evidence: { RESULT: 1 } },
+    },
+    "vaquill#us/opinions/batch": {
+        fixture: "synthetic-opinions-batch-ok",
+        input: {
+            body: {
+                opinionIds: [OPINION, "USOP_0123456789ABCDEF0123"],
+                format: "text",
+            },
+        },
+        usage: { credits: { default: 2 }, evidence: { RESULT: 1 } },
+    },
+    "vaquill#us/opinions/{opinion_id}/citations": {
+        fixture: "synthetic-opinion-citations-ok",
+        input: {
+            pathParams: { opinion_id: OPINION },
+            queryParams: { direction: "cites", limit: 1 },
+        },
+        usage: { credits: { default: 1 }, evidence: { RESULT: 1 } },
+    },
+    "vaquill#us/dockets/list": {
+        fixture: "synthetic-dockets-list-ok",
+        input: {
+            queryParams: {
+                courtId: "US_FED_SCOTUS",
+                terminated: false,
+                limit: 1,
+            },
+        },
+        usage: { credits: { default: 2 }, evidence: { RESULT: 1 } },
+    },
+    "vaquill#us/dockets/{docket_id}": {
+        fixture: "synthetic-docket-ok",
+        input: { pathParams: { docket_id: DOCKET } },
+        usage: { credits: { default: 1 }, evidence: { RESULT: 1 } },
+    },
+    "vaquill#us/judges": {
+        fixture: "synthetic-judges-list-ok",
+        input: { queryParams: { name: "Sample", limit: 1 } },
+        usage: { credits: { default: 1 }, evidence: { RESULT: 1 } },
+    },
+    "vaquill#us/judges/{judge_id}": {
+        fixture: "synthetic-judge-ok",
+        input: { pathParams: { judge_id: JUDGE } },
+        usage: { credits: { default: 1 }, evidence: { RESULT: 1 } },
+    },
+    "vaquill#us/judges/{judge_id}/disclosures": {
+        fixture: "synthetic-judge-disclosures-ok",
+        input: { pathParams: { judge_id: JUDGE }, queryParams: { limit: 1 } },
+        usage: { credits: { default: 1 }, evidence: { RESULT: 1 } },
+    },
+    "vaquill#us/courts": {
+        fixture: "synthetic-courts-list-ok",
+        input: {
+            queryParams: { level: "supreme", system: "federal", limit: 1 },
+        },
+        usage: { credits: {}, evidence: {} },
+    },
+    "vaquill#us/courts/{court_id}": {
+        fixture: "synthetic-court-ok",
+        input: {
+            pathParams: { court_id: "US_FED_SCOTUS" },
+            queryParams: { include: "coverage" },
+        },
+        usage: { credits: {}, evidence: {} },
+    },
+    "vaquill#us/oral-arguments/list": {
+        fixture: "synthetic-oral-arguments-list-ok",
+        input: { queryParams: { docketId: DOCKET, limit: 1 } },
+        usage: { credits: { default: 1 }, evidence: { RESULT: 1 } },
+    },
+    "vaquill#us/oral-arguments/{argument_id}": {
+        fixture: "synthetic-oral-argument-ok",
+        input: { pathParams: { argument_id: "USARG_103B70374185E9FF1E1C" } },
+        usage: { credits: { default: 1 }, evidence: { RESULT: 1 } },
+    },
 };
 
 /**
- * The five endpoints Vaquill REFUNDS when the answer comes back empty,
+ * The five statute endpoints Vaquill REFUNDS when the answer comes back empty,
  * each with the fixture that recorded the refund. This is the reason those
  * five are metered rather than flat: a flat model folds to its list price,
  * a zero claim prunes to an empty claim, an empty claim falls back to the
@@ -200,7 +346,7 @@ const vaquillIds = async (): Promise<string[]> => {
 
 Deno.test("vaquill: the literal rate table covers exactly the compiled endpoints", async () => {
     const ids = await vaquillIds();
-    assertEquals(ids.length, 13);
+    assertEquals(ids.length, 34);
     assertEquals(ids, Object.keys(RATE).sort());
 });
 
@@ -313,26 +459,39 @@ Deno.test("vaquill: an unmetered response falls back to the derived fold", async
     });
 });
 
-/** The four endpoints that override the provider's `consolidate`, because
- *  the vendor charges an answer the caller does not pay for (see ABSORBED). */
+/** The endpoints that override the provider's `consolidate`, because the
+ *  vendor charges an answer the caller does not pay for: four on the
+ *  statutes (see ABSORBED), every paged list and the citation resolver on
+ *  case law (see case-law.test.ts). */
 const OWN_CONSOLIDATE = [
+    "vaquill#us/cases/changes",
+    "vaquill#us/cases/list",
+    "vaquill#us/cases/resolve",
+    "vaquill#us/cases/search",
+    "vaquill#us/cases/{case_id}/citations",
+    "vaquill#us/cases/{case_id}/parentheticals",
+    "vaquill#us/cases/{case_id}/statutes",
+    "vaquill#us/dockets/list",
+    "vaquill#us/judges",
+    "vaquill#us/judges/{judge_id}/disclosures",
+    "vaquill#us/opinions/{opinion_id}/citations",
+    "vaquill#us/oral-arguments/list",
     "vaquill#us/statutes/resolve",
     "vaquill#us/statutes/search",
     "vaquill#us/statutes/section/{act_id}/body",
     "vaquill#us/statutes/section/{act_id}/changes",
 ];
 
-Deno.test("vaquill: usage fn provenance: one auth, one provider consolidate plus four overrides, ten own evidence fns", async () => {
+Deno.test("vaquill: usage fn provenance: one auth, the provider consolidate or a declared override, evidence on every metered doc", async () => {
     const bundle = await testBundle();
     const ids = await vaquillIds();
     const provider = bundle.endpoints["vaquill#us/statutes/coverage"];
     for (const id of ids) {
         const doc = bundle.endpoints[id];
         assertEquals(doc.auth.inject.$fn.key, provider.auth.inject.$fn.key, id);
-        // the `creditsConsumed` receipt is a PROVIDER-wide fact: nine
-        // endpoints share the provider's consolidate key; the four that
-        // absorb a vendor charge each carry their own, and it is not the
-        // provider's
+        // the `creditsConsumed` receipt is a PROVIDER-wide fact: endpoints
+        // share the provider's consolidate key, and the ones that absorb a
+        // vendor charge carry another, which is not the provider's
         assertEquals(
             doc.usage.consolidate?.$fn.key ===
                 provider.usage.consolidate?.$fn.key,
@@ -345,22 +504,18 @@ Deno.test("vaquill: usage fn provenance: one auth, one provider consolidate plus
     }
     // the metered docs own their evidence; the flat and free ones are
     // compiler-synthesized
+    const flat = [
+        "vaquill#us/courts",
+        "vaquill#us/courts/{court_id}",
+        "vaquill#us/statutes/coverage",
+        "vaquill#us/statutes/section/{act_id}",
+        "vaquill#us/statutes/section/{act_id}/related",
+    ];
     const own = ids.filter((id) =>
         bundle.fnTable[bundle.endpoints[id].usage.evidence.$fn.key]
             .provenance !== "core#usage.synthesizedEmpty"
     );
-    assertEquals(own.sort(), [
-        "vaquill#us/statutes/count",
-        "vaquill#us/statutes/divisions",
-        "vaquill#us/statutes/resolve",
-        "vaquill#us/statutes/search",
-        "vaquill#us/statutes/section/{act_id}/body",
-        "vaquill#us/statutes/section/{act_id}/changes",
-        "vaquill#us/statutes/section/{act_id}/cited-by",
-        "vaquill#us/statutes/section/{act_id}/cross-state",
-        "vaquill#us/statutes/section/{act_id}/definitions",
-        "vaquill#us/statutes/sections",
-    ]);
+    assertEquals(own.sort(), ids.filter((id) => !flat.includes(id)));
 });
 
 Deno.test("vaquill: every endpoint stays on the documented base url", async () => {
@@ -368,8 +523,8 @@ Deno.test("vaquill: every endpoint stays on the documented base url", async () =
     for (const id of await vaquillIds()) {
         const url = bundle.endpoints[id].request.url;
         assert(
-            url.startsWith("https://api.vaquill.ai/api/v1/us/statutes/"),
-            `${id} left the documented US statutes surface: ${url}`,
+            url.startsWith("https://api.vaquill.ai/api/v1/us/"),
+            `${id} left the documented US surface: ${url}`,
         );
     }
 });

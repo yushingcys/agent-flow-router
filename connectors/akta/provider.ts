@@ -27,8 +27,10 @@ export default defineProvider({
             "industry monitoring, plus full article lookup by id; 75+ " +
             "field company enrichment (firmographics, assessment, funding, " +
             "business model, and more) as JSON, Markdown, or a flat-priced " +
-            "concise profile, and single-call peers, SWOT, partnerships, " +
-            "and logos; filter-built company lists; alternative signals " +
+            "concise profile, single sections on their own (firmographics, " +
+            "location, technology, management, products, funding, M&A), and " +
+            "single-call peers, SWOT, partnerships, and logos; " +
+            "filter-built company lists; alternative signals " +
             "(headcount trends, website traffic, job posts, social posts); " +
             "industry-code resolution; and employee & product reviews " +
             "across 20M+ companies globally.",

@@ -1,0 +1,40 @@
+{
+    "name": "synthetic-oral-argument-ok",
+    "description": "SYNTHETIC - not recorded. Shape from the vendor OpenAPI (api.vaquill.ai/external/openapi.json, 2026-12-25), trimmed; people, parties and texts are placeholders. GET /us/oral-arguments/{argument_id}.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.vaquill.ai/api/v1/us/oral-arguments/USARG_103B70374185E9FF1E1C"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "oralArgument": {
+                        "oralArgumentId": "USARG_103B70374185E9FF1E1C",
+                        "docketId": "USDKT_B265930582E0349C601B",
+                        "court": {
+                            "courtId": "US_FED_SCOTUS",
+                            "name": "Supreme Court of the United States",
+                            "shortName": "SCOTUS",
+                            "level": "supreme",
+                            "stateCode": null
+                        },
+                        "docketNumber": "70-18",
+                        "caseName": "Sample v. Example",
+                        "dateArgued": "1971-12-13",
+                        "durationSeconds": 3600,
+                        "judgesText": null,
+                        "audioAvailable": false,
+                        "audioFileId": null,
+                        "recordingKind": null,
+                        "mediaType": null,
+                        "sourceUrl": null
+                    },
+                    "creditsConsumed": 1,
+                    "processingTimeMs": 12.5
+                }
+            }
+        }
+    ]
+}
