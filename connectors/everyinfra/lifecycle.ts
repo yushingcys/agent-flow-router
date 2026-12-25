@@ -1,4 +1,8 @@
-import type { EndpointDef } from "@shared/core";
+import type {
+    TypedLifecycleOutcome,
+    TypedLifecycleStartCtx,
+    TypedLifecycleTickCtx,
+} from "@shared/core";
 
 /**
  * The run protocol of the capabilities EveryInfra only serves as jobs: the
@@ -7,8 +11,10 @@ import type { EndpointDef } from "@shared/core";
  * the same `results` and `billing` as a synchronous response, so the
  * provider's settle hooks read both.
  */
-export const jobLifecycle: NonNullable<EndpointDef["lifecycle"]> = {
-    start: async ({ data, utils }) => {
+export const jobLifecycle = {
+    start: async (
+        { data, utils }: TypedLifecycleStartCtx<unknown>,
+    ): Promise<TypedLifecycleOutcome<undefined>> => {
         // Without a key, a resubmit past the vendor's five-minute window
         // starts and charges a second job.
         const response = await utils.request({
@@ -30,7 +36,9 @@ export const jobLifecycle: NonNullable<EndpointDef["lifecycle"]> = {
         }
         return { kind: "RUNNING", state: { externalRunId: jobId } };
     },
-    poll: async ({ data, utils }) => {
+    poll: async (
+        { data, utils }: TypedLifecycleTickCtx<unknown, unknown>,
+    ): Promise<TypedLifecycleOutcome<undefined>> => {
         const jobId = data.lifecycle.state.externalRunId;
         if (jobId === undefined) {
             throw Object.assign(
