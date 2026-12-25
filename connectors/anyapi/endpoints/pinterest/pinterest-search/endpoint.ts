@@ -1,5 +1,5 @@
 // GENERATED from https://api.getanyapi.com/openapi.json and https://api.getanyapi.com/catalog (pricing).
-import { defineEndpoint, UsageModelKind } from "@shared/core";
+import { defineEndpoint, Unit, UsageModelKind } from "@shared/core";
 import { zQuery } from "../../../schema/query.ts";
 import { zBody } from "./schema/inputs.ts";
 
@@ -7,9 +7,9 @@ export default defineEndpoint({
     meta: {
         displayName: "AnyAPI Pinterest Search",
         summary:
-            "Search Pinterest by keyword and get pin, video, board, or profile results with titles, images, and links.",
+            "Search Pinterest by keyword and get pin results with titles, images, and links.",
         description:
-            "Search Pinterest by keyword and get pin, video, board, or profile results with titles, images, and links.",
+            "Search Pinterest by keyword and get pin results with titles, images, and links.",
         docsUrl: "https://getanyapi.com/api/pinterest/search",
         categories: ["pinterest"],
     },
@@ -18,9 +18,20 @@ export default defineEndpoint({
     input: { schema: { body: zBody, queryParams: zQuery } },
     usage: {
         model: {
-            kind: UsageModelKind.PER_CALL,
-            consumes: { credit: "default", amount: 0.0008 },
-            label: "request",
+            kind: UsageModelKind.PER_UNIT,
+            unit: Unit.PAGE,
+            consumes: { credit: "default", amount: 0.00058 },
+            label: "pages",
         },
+        estimate: ({ data }) => ({
+            counts: { PAGE: data.input.body.pages ?? 1 },
+        }),
+        evidence: ({ data, utils }) => ({
+            counts: {
+                PAGE: utils.json.optionalNum(data.output, "$.costUsd") === 0
+                    ? 0
+                    : (data.input.body.pages ?? 1),
+            },
+        }),
     },
 });

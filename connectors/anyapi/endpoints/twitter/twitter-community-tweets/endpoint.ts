@@ -6,9 +6,10 @@ import { zBody } from "./schema/inputs.ts";
 export default defineEndpoint({
     meta: {
         displayName: "AnyAPI Twitter Community Tweets",
-        summary: "List recent tweets posted in a Twitter/X community by URL.",
+        summary:
+            "List tweets posted in a Twitter/X community by URL: top tweets by default, or the newest with sort=latest.",
         description:
-            "List recent tweets posted in a Twitter/X community by URL.",
+            "List tweets posted in a Twitter/X community by URL: top tweets by default, or the newest with sort=latest.",
         docsUrl: "https://getanyapi.com/api/x-twitter/community-tweets",
         categories: ["twitter"],
     },
@@ -18,7 +19,7 @@ export default defineEndpoint({
     usage: {
         model: {
             kind: UsageModelKind.PER_CALL,
-            consumes: { credit: "default", amount: 0.00045 },
+            consumes: { credit: "default", amount: 0.00049 },
             label: "request",
         },
     },

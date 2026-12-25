@@ -1,5 +1,5 @@
 // GENERATED from https://api.getanyapi.com/openapi.json and https://api.getanyapi.com/catalog (pricing).
-import { defineEndpoint, UsageModelKind } from "@shared/core";
+import { defineEndpoint, Unit, UsageModelKind } from "@shared/core";
 import { zQuery } from "../../../schema/query.ts";
 import { zBody } from "./schema/inputs.ts";
 
@@ -7,9 +7,9 @@ export default defineEndpoint({
     meta: {
         displayName: "AnyAPI Instagram User Posts",
         summary:
-            "List an Instagram account's recent posts (likes, comments, captions) by handle with cursor pagination.",
+            "Get an Instagram user's posts by username: recent posts and reels with captions, like counts, and comment counts.",
         description:
-            "List an Instagram account's recent posts (likes, comments, captions) by handle with cursor pagination.",
+            "Get an Instagram user's posts by username: recent posts and reels with captions, like counts, and comment counts.",
         docsUrl: "https://getanyapi.com/api/instagram/user-posts",
         categories: ["instagram"],
     },
@@ -18,9 +18,20 @@ export default defineEndpoint({
     input: { schema: { body: zBody, queryParams: zQuery } },
     usage: {
         model: {
-            kind: UsageModelKind.PER_CALL,
-            consumes: { credit: "default", amount: 0.0008 },
-            label: "request",
+            kind: UsageModelKind.PER_UNIT,
+            unit: Unit.PAGE,
+            consumes: { credit: "default", amount: 0.00026 },
+            label: "pages",
         },
+        estimate: ({ data }) => ({
+            counts: { PAGE: data.input.body.pages ?? 1 },
+        }),
+        evidence: ({ data, utils }) => ({
+            counts: {
+                PAGE: utils.json.optionalNum(data.output, "$.costUsd") === 0
+                    ? 0
+                    : (data.input.body.pages ?? 1),
+            },
+        }),
     },
 });

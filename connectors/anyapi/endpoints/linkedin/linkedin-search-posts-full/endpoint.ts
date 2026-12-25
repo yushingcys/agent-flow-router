@@ -9,7 +9,7 @@ export default defineEndpoint({
         summary:
             "Search public LinkedIn posts with rich author, engagement, attachment, and poll details.",
         description:
-            "Search public LinkedIn posts with rich author, engagement, attachment, and poll details.",
+            "Search public LinkedIn posts with rich author, engagement, attachment, and poll details. Use this when you need to filter by author, company, industry, mention or content type, sort the results, or need full author and attachment details; it is priced per post returned. For a plain keyword search at a flat price per page, use linkedin.search_posts.",
         docsUrl: "https://getanyapi.com/api/linkedin/search-posts-full",
         categories: ["linkedin"],
     },
@@ -19,7 +19,7 @@ export default defineEndpoint({
     usage: {
         model: {
             kind: UsageModelKind.PER_CALL,
-            consumes: { credit: "default", amount: 0.004 },
+            consumes: { credit: "default", amount: 0.005 },
             label: "request",
         },
     },

@@ -9,7 +9,7 @@ export default defineEndpoint({
         summary:
             "Search Hacker News by keyword - matching stories with title, link, author, points, and comment count as clean JSON.",
         description:
-            "Search Hacker News by keyword - matching stories with title, link, author, points, and comment count as clean JSON.",
+            'Search Hacker News by keyword - matching stories with title, link, author, points, and comment count as clean JSON. Set tags to "comment" to search comments instead, and add text to requireFields to be sure each result carries the comment\'s text and the title of the story it was posted on. For every comment on one story, use hackernews.story_comments.',
         docsUrl: "https://getanyapi.com/api/hackernews/search",
         categories: ["hackernews"],
     },

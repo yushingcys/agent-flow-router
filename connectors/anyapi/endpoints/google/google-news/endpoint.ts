@@ -7,9 +7,9 @@ export default defineEndpoint({
     meta: {
         displayName: "AnyAPI Google News",
         summary:
-            "Search Google News by keyword and get fresh articles (headlines, sources, links, and publish times) as clean JSON.",
+            "Search Google News by keyword and get recent news articles: headline, source, link, and publish time.",
         description:
-            "Search Google News by keyword and get fresh articles (headlines, sources, links, and publish times) as clean JSON.",
+            "Search Google News by keyword and get recent news articles: headline, source, link, and publish time.",
         docsUrl: "https://getanyapi.com/api/google/news",
         categories: ["news-search"],
     },
@@ -19,7 +19,7 @@ export default defineEndpoint({
     usage: {
         model: {
             kind: UsageModelKind.PER_CALL,
-            consumes: { credit: "default", amount: 0.00099 },
+            consumes: { credit: "default", amount: 0.00046 },
             label: "request",
         },
     },

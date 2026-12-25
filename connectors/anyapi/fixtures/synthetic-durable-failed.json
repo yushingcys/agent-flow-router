@@ -1,0 +1,40 @@
+{
+    "name": "synthetic-durable-failed",
+    "description": "SYNTHETIC durable run whose Request ends `failed` with only an error code (RequestSnapshot in api.getanyapi.com/openapi.json). Values invented. Bound to any durable SKU called with no query parameters.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 202,
+                "body": {
+                    "requestId": "0d9f3c1e-5a52-4a36-9f1b-3f5f0f2c7a11",
+                    "sku": "synthetic",
+                    "createdAt": "2026-12-25T00:00:00Z",
+                    "status": "queued",
+                    "retryAfterSeconds": 2
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.getanyapi.com/v1/requests/0d9f3c1e-5a52-4a36-9f1b-3f5f0f2c7a11"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "requestId": "0d9f3c1e-5a52-4a36-9f1b-3f5f0f2c7a11",
+                    "sku": "synthetic",
+                    "createdAt": "2026-12-25T00:00:00Z",
+                    "status": "failed",
+                    "error": {
+                        "code": "provider_error"
+                    }
+                }
+            }
+        }
+    ]
+}

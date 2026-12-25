@@ -7,9 +7,9 @@ export default defineEndpoint({
     meta: {
         displayName: "AnyAPI Facebook Ad Transcript",
         summary:
-            "Get the spoken-word transcript of a Meta Ad Library video ad by ad ID or URL.",
+            "Get the spoken-word transcript of a Meta Ad Library video ad by ad ID or URL, for videos of up to two minutes.",
         description:
-            "Get the spoken-word transcript of a Meta Ad Library video ad by ad ID or URL.",
+            "Get the spoken-word transcript of a Meta Ad Library video ad by ad ID or URL, for videos of up to two minutes. A longer video can come back not found with reason too_long.",
         docsUrl: "https://getanyapi.com/api/facebook/ad-transcript",
         categories: ["facebook"],
     },

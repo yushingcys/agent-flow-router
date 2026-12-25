@@ -7,9 +7,9 @@ export default defineEndpoint({
     meta: {
         displayName: "AnyAPI Google Search",
         summary:
-            "Run a Google web search and get the organic results (title, link, snippet, position) as clean JSON.",
+            "Search Google and get the organic search results (SERP): title, link, snippet, and position for each result, about 10 per page.",
         description:
-            "Run a Google web search and get the organic results (title, link, snippet, position) as clean JSON. Returns about 10 results per call - Google stopped honoring bulk result counts in September 2025, so a limit above 10 is accepted but returns no more than a page. Send page 2, 3, ... to walk further, or use google.search_100 for up to 100 ranked results in one call, which is normally cheaper past roughly 20 results.",
+            "Search Google and get the organic search results (SERP): title, link, snippet, and position for each result, about 10 per page.",
         docsUrl: "https://getanyapi.com/api/google/search",
         categories: ["web-search"],
     },
@@ -19,7 +19,7 @@ export default defineEndpoint({
     usage: {
         model: {
             kind: UsageModelKind.PER_CALL,
-            consumes: { credit: "default", amount: 0.0005 },
+            consumes: { credit: "default", amount: 0.00038 },
             label: "request",
         },
     },

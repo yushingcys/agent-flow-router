@@ -22,22 +22,22 @@ export default defineEndpoint({
             components: {
                 call: {
                     kind: UsageModelKind.PER_CALL,
-                    consumes: { credit: "default", amount: 0.0005 },
+                    consumes: { credit: "default", amount: 0.00034 },
                     label: "base fee",
                 },
                 hosting: {
                     kind: UsageModelKind.PER_UNIT,
                     unit: Unit.RESULT,
-                    consumes: { credit: "default", amount: 0.0045 },
+                    consumes: { credit: "default", amount: 0.00461 },
                     label: "hosted MP4 link",
                 },
             },
         },
         estimate: ({ data }) => ({
-            counts: { ...(data.input.body.hostVideo ? { hosting: 1 } : {}) },
+            counts: { hosting: data.input.body.hostVideo ? 1 : 0 },
         }),
         evidence: ({ data }) => ({
-            counts: { ...(data.input.body.hostVideo ? { hosting: 1 } : {}) },
+            counts: { hosting: data.input.body.hostVideo ? 1 : 0 },
         }),
     },
 });

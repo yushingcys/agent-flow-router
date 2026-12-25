@@ -12,7 +12,7 @@ export default defineEndpoint({
             "Look up a single Meta Ad Library ad by ID or URL and get the advertiser, creative text, call-to-action, platforms, and run dates as clean JSON.",
         docsUrl: "https://getanyapi.com/api/facebook/ad-details",
         categories: ["facebook"],
-        notes: ["Send at least one of: id, url."],
+        notes: ["Send exactly one of: id, url."],
     },
     endpoint: "/facebook.ad_details",
     request: { method: "POST", path: "/v1/run/facebook.ad_details" },
@@ -20,7 +20,7 @@ export default defineEndpoint({
     usage: {
         model: {
             kind: UsageModelKind.PER_CALL,
-            consumes: { credit: "default", amount: 0.0012 },
+            consumes: { credit: "default", amount: 0.00112 },
             label: "request",
         },
     },

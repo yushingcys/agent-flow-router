@@ -7,9 +7,9 @@ export default defineEndpoint({
     meta: {
         displayName: "AnyAPI Facebook Post Transcript",
         summary:
-            "Get the spoken-word transcript of any public Facebook video post by URL as normalized JSON.",
+            "Get the transcript of any public Facebook video post by URL as normalized JSON: what is said in videos of up to two minutes, and for longer videos the captions Facebook shows.",
         description:
-            "Get the spoken-word transcript of any public Facebook video post by URL as normalized JSON.",
+            "Get the transcript of any public Facebook video post by URL as normalized JSON: what is said in videos of up to two minutes, and for longer videos the captions Facebook shows. A longer video without captions can come back not found with reason too_long.",
         docsUrl: "https://getanyapi.com/api/facebook/post-transcript",
         categories: ["facebook"],
     },

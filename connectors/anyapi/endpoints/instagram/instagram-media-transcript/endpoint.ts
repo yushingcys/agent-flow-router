@@ -7,9 +7,9 @@ export default defineEndpoint({
     meta: {
         displayName: "AnyAPI Instagram Media Transcript",
         summary:
-            "Get the spoken-audio transcript text for an Instagram post or reel by URL.",
+            "Get the spoken-audio transcript text for an Instagram post or reel by URL, for videos of up to two minutes.",
         description:
-            "Get the spoken-audio transcript text for an Instagram post or reel by URL.",
+            "Get the spoken-audio transcript text for an Instagram post or reel by URL, for videos of up to two minutes. For longer videos, use instagram.reel_transcript.",
         docsUrl: "https://getanyapi.com/api/instagram/media-transcript",
         categories: ["instagram"],
     },

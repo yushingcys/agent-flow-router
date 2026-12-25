@@ -23,13 +23,13 @@ export default defineEndpoint({
             components: {
                 call: {
                     kind: UsageModelKind.PER_CALL,
-                    consumes: { credit: "default", amount: 0.0022 },
+                    consumes: { credit: "default", amount: 0.0024 },
                     label: "base fee",
                 },
                 results: {
                     kind: UsageModelKind.PER_UNIT,
                     unit: Unit.RESULT,
-                    consumes: { credit: "default", amount: 0.00044 },
+                    consumes: { credit: "default", amount: 0.00048 },
                     label: "results",
                 },
             },

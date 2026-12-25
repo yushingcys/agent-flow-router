@@ -7,19 +7,20 @@ export default defineEndpoint({
     meta: {
         displayName: "AnyAPI LinkedIn Company",
         summary:
-            "Fetch a full LinkedIn company page by URL: name, description, industry, employee count and range, follower count, founded year, headquarters and office locations, funding data, tagline, logo, websi...",
+            "Look up a company on LinkedIn by company page URL: industry, employee count, headquarters, founded year, website, and description.",
         description:
-            "Fetch a full LinkedIn company page by URL: name, description, industry, employee count and range, follower count, founded year, headquarters and office locations, funding data, tagline, logo, website, and specialities.",
+            "Look up a company on LinkedIn by company page URL: industry, employee count, headquarters, founded year, website, and description.",
         docsUrl: "https://getanyapi.com/api/linkedin/company",
         categories: ["linkedin"],
     },
     endpoint: "/linkedin.company",
     request: { method: "POST", path: "/v1/run/linkedin.company" },
     input: { schema: { body: zBody, queryParams: zQuery } },
+    timeouts: { requestMs: 300_000, runMs: 300_000 },
     usage: {
         model: {
             kind: UsageModelKind.PER_CALL,
-            consumes: { credit: "default", amount: 0.0011 },
+            consumes: { credit: "default", amount: 0.00027 },
             label: "request",
         },
     },

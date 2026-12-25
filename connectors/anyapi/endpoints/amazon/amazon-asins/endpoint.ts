@@ -20,7 +20,7 @@ export default defineEndpoint({
         model: {
             kind: UsageModelKind.PER_UNIT,
             unit: Unit.RESULT,
-            consumes: { credit: "default", amount: 0.00385 },
+            consumes: { credit: "default", amount: 0.002 },
             label: "ASINs",
         },
         estimate: ({ data }) => ({

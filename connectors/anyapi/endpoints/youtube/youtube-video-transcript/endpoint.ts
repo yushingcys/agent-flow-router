@@ -7,9 +7,9 @@ export default defineEndpoint({
     meta: {
         displayName: "AnyAPI YouTube Video Transcript",
         summary:
-            "Fetch the transcript/captions of a YouTube video or Short by URL or ID.",
+            "Get a YouTube transcript: the captions or subtitles of a YouTube video or Short, by URL or video ID.",
         description:
-            "Fetch the transcript/captions of a YouTube video or Short by URL or ID.",
+            "Get a YouTube transcript: the captions or subtitles of a YouTube video or Short, by URL or video ID.",
         docsUrl: "https://getanyapi.com/api/youtube/video-transcript",
         categories: ["youtube"],
         notes: ["Send at least one of: url, id."],
@@ -20,7 +20,7 @@ export default defineEndpoint({
     usage: {
         model: {
             kind: UsageModelKind.PER_CALL,
-            consumes: { credit: "default", amount: 0.0009 },
+            consumes: { credit: "default", amount: 0.00032 },
             label: "request",
         },
     },
