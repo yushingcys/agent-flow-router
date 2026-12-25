@@ -1,0 +1,50 @@
+{
+    "name": "synthetic-provision",
+    "description": "SYNTHETIC first setup: the credential's organization is read, then the project is created in it (documented 201 Project).",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.photon.codes/v1/organizations/current"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "organizationId": "pho_org_1",
+                    "name": "Agent Flow",
+                    "avatarUrl": null,
+                    "createdAt": "2026-12-01T00:00:00Z",
+                    "updatedAt": "2026-12-01T00:00:00Z",
+                    "version": "1"
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "POST",
+                "url": "https://api.photon.codes/v1/organizations/pho_org_1/projects",
+                "body": {
+                    "name": "Agent workspace"
+                }
+            },
+            "res": {
+                "status": 201,
+                "body": {
+                    "projectId": "pho_prj_00000000000000000000000001",
+                    "organizationId": "pho_org_1",
+                    "name": "Agent workspace",
+                    "slug": "agent-workspace",
+                    "managedBy": null,
+                    "billingInitialization": "completed",
+                    "agentProfile": {
+                        "avatarUrl": "https://photon.codes/a.png",
+                        "firstName": "Agent",
+                        "lastName": null
+                    },
+                    "createdAt": "2026-12-25T10:00:00Z",
+                    "updatedAt": "2026-12-25T10:00:00Z"
+                }
+            }
+        }
+    ]
+}
