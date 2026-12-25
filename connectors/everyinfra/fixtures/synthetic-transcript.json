@@ -1,0 +1,61 @@
+{
+    "name": "synthetic-transcript",
+    "description": "SYNTHETIC EveryInfra 200 of a transcript with the chapters preset done: the transcript price plus the $0.004 add-on. Shapes from the vendor's OpenAPI SocialResponse, values invented. ",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "id": "req_synthetic0001",
+                    "platform": "youtube",
+                    "action": "transcript",
+                    "results": {
+                        "id": "TQUqnOtUC_M",
+                        "url": "https://www.youtube.com/watch?v=TQUqnOtUC_M",
+                        "title": "Synthetic message",
+                        "text": "We never cease to explore.",
+                        "segments": [
+                            {
+                                "start": 5.6,
+                                "duration": 3.8,
+                                "text": "We never cease to explore."
+                            }
+                        ],
+                        "language": "en",
+                        "postprocess": {
+                            "kind": "chapters",
+                            "status": "done",
+                            "result": {
+                                "chapters": [
+                                    {
+                                        "start": 5.6,
+                                        "title": "Opening",
+                                        "summary": "A greeting"
+                                    }
+                                ]
+                            }
+                        },
+                        "platform": "youtube"
+                    },
+                    "billing": {
+                        "charged": true,
+                        "credits": 328,
+                        "cny": 0.030471,
+                        "list_price_credits": 328,
+                        "charged_usd": 0.004556,
+                        "balance_after_usd": 9.5,
+                        "tier_credits": 40
+                    },
+                    "quota": {
+                        "remaining_cny": 63.5,
+                        "remaining_credits": 684000
+                    }
+                }
+            }
+        }
+    ]
+}

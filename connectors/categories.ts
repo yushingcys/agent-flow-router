@@ -724,6 +724,24 @@ export const LEAF_CATEGORIES = defineLeafCategories([
         description: "Truth Social data: posts and profiles.",
     },
     {
+        id: "social-media",
+        displayName: "Social Media",
+        description:
+            "Social networks, forums, and communities without a category of their own.",
+    },
+    {
+        id: "marketplaces",
+        displayName: "Marketplaces",
+        description:
+            "Online marketplaces and stores without a category of their own.",
+    },
+    {
+        id: "entertainment",
+        displayName: "Entertainment",
+        description:
+            "Video, live streaming, music, film, and fiction platforms.",
+    },
+    {
         id: "patents",
         displayName: "Patents",
         description: "Patent search: filings, grants, and their metadata.",

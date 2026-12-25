@@ -1,0 +1,69 @@
+{
+    "name": "synthetic-job-failed",
+    "description": "SYNTHETIC EveryInfra async action whose job fails and is refunded: the poll answers 200 with `status: failed` and an `error` object. Shapes from GET /api/v1/jobs/{job_id}, values invented.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 202,
+                "body": {
+                    "id": "req_synthetic0001",
+                    "platform": "ai_answers",
+                    "action": "answer",
+                    "status": "running",
+                    "job_id": "job_synthetic1",
+                    "poll_url": "/api/v1/jobs/job_synthetic1",
+                    "billing": {
+                        "charged": true,
+                        "credits": 90,
+                        "cny": 0.008361,
+                        "list_price_credits": 90,
+                        "charged_usd": 0.00125,
+                        "balance_after_usd": 9.5,
+                        "units": 1
+                    },
+                    "quota": {
+                        "remaining_cny": 63.5,
+                        "remaining_credits": 684000
+                    }
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.origin}}/api/v1/jobs/job_synthetic1"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "id": "req_synthetic0001",
+                    "job_id": "job_synthetic1",
+                    "status": "failed",
+                    "error": {
+                        "code": "job_failed",
+                        "message": "The data could not be fetched right now",
+                        "reason": "capacity_exhausted",
+                        "charged": false,
+                        "retry_after": 60
+                    },
+                    "billing": {
+                        "charged": false,
+                        "credits": 0,
+                        "cny": 0,
+                        "reason": "request_failed_refunded"
+                    },
+                    "billing_state": "charged",
+                    "refund": {
+                        "status": "succeeded",
+                        "credits": 90
+                    },
+                    "refund_state": "refunded"
+                }
+            }
+        }
+    ]
+}
