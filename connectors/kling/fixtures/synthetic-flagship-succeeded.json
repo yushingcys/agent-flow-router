@@ -1,0 +1,88 @@
+{
+    "name": "synthetic-flagship-succeeded",
+    "description": "SYNTHETIC: a Kling 4.x video task as the 2026-12-25 query-task docs describe it. usage.output_duration (the billed seconds, 6) differs from the file's own duration (5.041) so a test can tell which one settles; usage.input_duration (11.5) only counts when the request sent a video. The empty receipt lets the derived fold settle.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "code": 0,
+                    "message": "SUCCEED",
+                    "request_id": "req-926151964131065926-1",
+                    "data": {
+                        "id": "926151964131065926",
+                        "status": "submitted",
+                        "create_time": 1789540454000,
+                        "update_time": 1789540454000
+                    }
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.origin}}/tasks?task_ids=926151964131065926"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "code": 0,
+                    "message": "SUCCEED",
+                    "request_id": "req-926151964131065926-2",
+                    "data": [
+                        {
+                            "id": "926151964131065926",
+                            "status": "processing",
+                            "message": "",
+                            "create_time": 1789540454000,
+                            "update_time": 1789540470000,
+                            "outputs": [],
+                            "billing": []
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.origin}}/tasks?task_ids=926151964131065926"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "code": 0,
+                    "message": "SUCCEED",
+                    "request_id": "req-926151964131065926-3",
+                    "data": [
+                        {
+                            "id": "926151964131065926",
+                            "status": "succeeded",
+                            "message": "",
+                            "create_time": 1789540454000,
+                            "update_time": 1789540575000,
+                            "outputs": [
+                                {
+                                    "type": "video",
+                                    "id": "v-926151964131065926",
+                                    "url": "https://cdn.klingai.com/redacted/926151964131065926.mp4",
+                                    "watermark_url": "",
+                                    "duration": "5.041"
+                                }
+                            ],
+                            "billing": [],
+                            "usage": {
+                                "input_duration": "11.50",
+                                "output_duration": "6"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ]
+}

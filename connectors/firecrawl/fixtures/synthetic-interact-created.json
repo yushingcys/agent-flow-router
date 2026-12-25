@@ -1,0 +1,23 @@
+{
+    "name": "synthetic-interact-created",
+    "description": "SYNTHETIC: POST /v2/interact, the response documented at docs.firecrawl.dev/features/browser (read 2026-12-25).",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "success": true,
+                    "id": "550e8400-e29b-41d4-a716-446655440000",
+                    "cdpUrl": "wss://hangar.firecrawl.dev/cdp?token=redacted",
+                    "liveViewUrl": "https://hangar.firecrawl.dev/live#redacted",
+                    "interactiveLiveViewUrl": "https://hangar.firecrawl.dev/live#redacted",
+                    "expiresAt": "2026-12-25T10:10:00Z"
+                }
+            }
+        }
+    ]
+}
