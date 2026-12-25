@@ -313,6 +313,11 @@ export const LEAF_CATEGORIES = defineLeafCategories([
         description: "Hotel data: room rates, availability, and guest reviews.",
     },
     {
+        id: "car-rentals",
+        displayName: "Car Rentals",
+        description: "Rental car data: vehicles, prices, and availability.",
+    },
+    {
         id: "jobs",
         displayName: "Jobs",
         description: "Job listings and hiring data.",
@@ -392,6 +397,12 @@ export const LEAF_CATEGORIES = defineLeafCategories([
         displayName: "Audio Tools",
         description:
             "Generate and process audio, including sound effects, noise removal, and more.",
+    },
+    {
+        id: "podcasts",
+        displayName: "Podcasts",
+        description:
+            "Podcast data: shows, episodes, transcripts, charts, guests, and sponsors.",
     },
     {
         // The first RESOURCE-backed leaves (add-resource-lifecycle-saperly):

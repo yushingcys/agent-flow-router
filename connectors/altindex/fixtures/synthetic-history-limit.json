@@ -1,0 +1,22 @@
+{
+    "name": "synthetic-history-limit",
+    "description": "SYNTHETIC - not recorded (no key held, 2026-12-25). The documented 403 for a range older than the plan allows.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://v2.api.altindex.com/api/score/composite?ticker=AAPL&from=2019-01-01"
+            },
+            "res": {
+                "status": 403,
+                "body": {
+                    "error": {
+                        "code": "HISTORY_LIMIT_EXCEEDED",
+                        "message": "The requested range is older than your plan allows.",
+                        "request_id": "req_abc123"
+                    }
+                }
+            }
+        }
+    ]
+}
