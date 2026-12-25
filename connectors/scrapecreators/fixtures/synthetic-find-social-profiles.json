@@ -1,0 +1,51 @@
+{
+    "name": "synthetic-find-social-profiles",
+    "description": "SYNTHETIC happy chain for scrapecreators#v1/find-social-profiles (10 credits): the documented example, scrubbed and trimmed.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.url}}?platform=instagram&handle=example"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "success": true,
+                    "credits_remaining": 24000,
+                    "credits_charged": 10,
+                    "source": {
+                        "platform": "example platform",
+                        "handle": "example handle",
+                        "url": "https://example.com/url"
+                    },
+                    "profiles": [
+                        {
+                            "platform": "example platform",
+                            "handle": "example handle",
+                            "url": "https://example.com/url",
+                            "confidence": 100,
+                            "evidence": [
+                                "example evidence"
+                            ]
+                        }
+                    ],
+                    "link_in_bio_urls": [
+                        "https://example.com/link_in_bio_urls"
+                    ],
+                    "expanded_website_urls": [
+                        "https://example.com/expanded_website_urls"
+                    ],
+                    "source_linked_profile_urls": [
+                        "https://example.com/source_linked_profile_urls"
+                    ],
+                    "failed_source_linked_profile_urls": [],
+                    "same_handle_candidate_urls": [
+                        "https://example.com/same_handle_candidate_urls"
+                    ],
+                    "partial": false,
+                    "failed_link_in_bio_urls": []
+                }
+            }
+        }
+    ]
+}

@@ -744,4 +744,58 @@ export const LEAF_CATEGORIES = defineLeafCategories([
         description:
             "Calibrated structured judgments: classify, score, and verify.",
     },
+    {
+        id: "bluesky",
+        displayName: "Bluesky",
+        description: "Bluesky data: posts and profiles.",
+    },
+    {
+        id: "twitch",
+        displayName: "Twitch",
+        description: "Twitch data: channels, videos, clips, and schedules.",
+    },
+    {
+        id: "kick",
+        displayName: "Kick",
+        description: "Kick data: channels, livestreams, replays, and clips.",
+    },
+    {
+        id: "rumble",
+        displayName: "Rumble",
+        description:
+            "Rumble data: videos, channels, comments, and transcripts.",
+    },
+    {
+        id: "kwai",
+        displayName: "Kwai",
+        description: "Kwai data: posts and profiles.",
+    },
+    {
+        id: "flickr",
+        displayName: "Flickr",
+        description: "Flickr data: photos, profiles, and search results.",
+    },
+    {
+        id: "cosmos",
+        displayName: "Cosmos",
+        description:
+            "Cosmos data: posts, collections, profiles, and search results.",
+    },
+    {
+        id: "spotify",
+        displayName: "Spotify",
+        description:
+            "Spotify data: artists, albums, tracks, playlists, and podcasts.",
+    },
+    {
+        id: "apple-music",
+        displayName: "Apple Music",
+        description:
+            "Apple Music data: artists, albums, tracks, and search results.",
+    },
+    {
+        id: "soundcloud",
+        displayName: "SoundCloud",
+        description: "SoundCloud data: artists and their tracks.",
+    },
 ]);
