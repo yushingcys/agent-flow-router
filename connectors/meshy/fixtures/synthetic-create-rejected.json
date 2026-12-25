@@ -1,0 +1,21 @@
+{
+    "name": "synthetic-create-rejected",
+    "description": "SYNTHETIC (no Meshy key was available to record): the create is refused because the account is out of credits: no task exists, so nothing is billed. Shapes from the v2 OpenAPI and the Creative Lab pages, 2026-12-25; ids, times and urls are placeholders.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 402,
+                "body": {
+                    "type": "insufficient_credits",
+                    "code": "insufficient_credits",
+                    "message": "Your account doesn't have enough credits for the task.",
+                    "doc_url": "https://docs.meshy.ai/en/api/v2/errors#insufficient-credits"
+                }
+            }
+        }
+    ]
+}
