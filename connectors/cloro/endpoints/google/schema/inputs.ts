@@ -38,7 +38,21 @@ export const zGoogleBody = z.strictObject({
         ),
     pages: z.number().int().min(1).max(10).optional().describe(
         "Result pages to scrape (1-10). Default 1. Each page after the " +
-            "first adds 2 credits. Cannot be combined with url.",
+            "first adds 2 credits. More than 3 needs udm 54, 57 or 61, or " +
+            "infiniteScroll. Cannot be combined with url.",
+    ),
+    infiniteScroll: z.boolean().optional().describe(
+        "Phones only: load pages 2 to pages below page 1 and return them as " +
+            "one page.",
+    ),
+    udm: z.union([
+        z.literal(14),
+        z.literal(54),
+        z.literal(57),
+        z.literal(61),
+    ]).optional().describe(
+        "Google's udm parameter. 14 searches the Web tab (links only); 54, " +
+            "57 and 61 search the default page and allow up to 10 pages.",
     ),
     include: z.strictObject({
         html: z.boolean().optional().describe(

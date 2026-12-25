@@ -27,10 +27,5 @@ export const zAimodeBody = z.strictObject({
         markdown: z.boolean().optional().describe(
             "Include the answer as markdown.",
         ),
-        expandProducts: z.boolean().optional().describe(
-            "Fetch merchant offers for the product clusters in the answer " +
-                "and return them as result.productResults (at most 6). " +
-                "Adds 1 credit per product cluster returned.",
-        ),
     }).optional(),
 });
