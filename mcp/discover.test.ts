@@ -32,6 +32,11 @@ const EVAL: [string, string[]][] = [
         "surf#exchange/price",
         "surf#market/price",
     ]],
+    ["bitcoin price", [
+        "surf#market/price",
+        "crawl4ai#coingecko/markets",
+        "anyapi#coinmarketcap.listings",
+    ]],
     ["google search results", [
         "serpapi#google/search",
         "dataforseo#serp/google-organic",
@@ -90,6 +95,19 @@ Deno.test("discover returns the expected endpoint in the top 3", () => {
         for (const id of want) assert(bundle.endpoints[id], id);
     }
     assertEquals(misses, []);
+});
+
+Deno.test("discover holds up for a host without the largest provider", () => {
+    // everyinfra answers almost anything, so it can hide a ranking that got
+    // worse for a host that has no key for it.
+    const rest = docs.filter((doc) => doc.provider !== "everyinfra");
+    const misses = EVAL.filter(([query, want]) =>
+        !rankEndpoints(rest, query).slice(0, 3).some((doc) =>
+            want.includes(doc.id)
+        )
+    ).map(([query]) => query);
+    // tikhub calls a user's posts "homepage video"; keywords cannot tell.
+    assertEquals(misses, ["tiktok videos of a user"]);
 });
 
 Deno.test("discover surfaces a provider named in the query", () => {
