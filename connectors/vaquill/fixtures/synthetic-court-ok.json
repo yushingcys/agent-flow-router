@@ -1,0 +1,43 @@
+{
+    "name": "synthetic-court-ok",
+    "description": "SYNTHETIC - not recorded. Shape from the vendor OpenAPI (api.vaquill.ai/external/openapi.json, 2026-12-25), trimmed; people, parties and texts are placeholders. GET /us/courts/{court_id}.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.vaquill.ai/api/v1/us/courts/US_FED_SCOTUS?include=coverage"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "court": {
+                        "courtId": "US_FED_SCOTUS",
+                        "name": "Supreme Court of the United States",
+                        "shortName": "SCOTUS",
+                        "citationString": "U.S.",
+                        "system": "federal",
+                        "level": "supreme",
+                        "stateCode": null,
+                        "parentCourtId": null,
+                        "url": "https://www.supremecourt.gov",
+                        "startDate": null,
+                        "endDate": null,
+                        "isActive": true,
+                        "coverage": {
+                            "decisions": 100,
+                            "held": 100,
+                            "searchable": 99,
+                            "firstYear": 1791,
+                            "lastYear": 2026,
+                            "newestDecisionDate": "2026-12-10",
+                            "newestAddedAt": null,
+                            "sourceNote": null
+                        }
+                    },
+                    "creditsConsumed": 0,
+                    "processingTimeMs": 12.5
+                }
+            }
+        }
+    ]
+}

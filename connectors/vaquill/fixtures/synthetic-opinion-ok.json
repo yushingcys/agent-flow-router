@@ -1,0 +1,34 @@
+{
+    "name": "synthetic-opinion-ok",
+    "description": "SYNTHETIC - not recorded. Shape from the vendor OpenAPI (api.vaquill.ai/external/openapi.json, 2026-12-25), trimmed; people, parties and texts are placeholders. GET /us/opinions/{opinion_id}.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.vaquill.ai/api/v1/us/opinions/USOP_E4BDE4235B8044C01030?format=text"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "opinionId": "USOP_E4BDE4235B8044C01030",
+                    "caseId": "USCASE_1C4EE9310C9D69E89F2E",
+                    "caseName": "Sample v. Example",
+                    "courtId": "US_FED_SCOTUS",
+                    "courtName": "Supreme Court of the United States",
+                    "decisionDate": "1973-01-22",
+                    "ordinal": 1,
+                    "kind": "lead",
+                    "isPerCuriam": false,
+                    "authorName": "Sample Justice",
+                    "textFromOcr": false,
+                    "qualityFlags": [],
+                    "format": "text",
+                    "body": "Placeholder opinion text.",
+                    "bodyUnavailable": false,
+                    "creditsConsumed": 2,
+                    "processingTimeMs": 12.5
+                }
+            }
+        }
+    ]
+}
