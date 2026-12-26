@@ -1,0 +1,37 @@
+{
+    "name": "synthetic-happy",
+    "description": "SYNTHETIC — not recorded. Crustdata POST /web/enrich/live with one succeeded and one failed URL (1 credit).",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 200,
+                "headers": {
+                    "x-credits-used": "1"
+                },
+                "body": [
+                    {
+                        "success": true,
+                        "url": "https://example.com",
+                        "status": 200,
+                        "timestamp": 1798214400,
+                        "title": "Example Domain",
+                        "content": "<html><head><title>Example Domain</title></head><body><h1>Example Domain</h1></body></html>"
+                    },
+                    {
+                        "success": false,
+                        "url": "https://example.com/missing",
+                        "timestamp": null,
+                        "title": null,
+                        "content": null,
+                        "error": "FETCH_FAILED",
+                        "error_message": "Target returned 404"
+                    }
+                ]
+            }
+        }
+    ]
+}

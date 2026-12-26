@@ -29,16 +29,26 @@ async function estimateFor(
     return loaded.estimate(input);
 }
 
-Deno.test("crustdata: bundle contains v2 company and person enrich/search endpoints", async () => {
+Deno.test("crustdata: bundle contains all 14 v2 company, person, job, social post, autocomplete, and live web endpoints", async () => {
     const bundle = await testBundle();
     const ids = Object.keys(bundle.endpoints)
         .filter((id) => id.startsWith("crustdata#"))
         .sort();
     assertEquals(ids, [
         "crustdata#company/enrich",
+        "crustdata#company/identify",
         "crustdata#company/search",
+        "crustdata#company/search/autocomplete",
+        "crustdata#job/search",
+        "crustdata#job/search/autocomplete",
+        "crustdata#person/contact/enrich",
         "crustdata#person/enrich",
+        "crustdata#person/identify",
         "crustdata#person/search",
+        "crustdata#person/search/autocomplete",
+        "crustdata#social_post/search",
+        "crustdata#web/enrich/live",
+        "crustdata#web/search/live",
     ]);
 });
 

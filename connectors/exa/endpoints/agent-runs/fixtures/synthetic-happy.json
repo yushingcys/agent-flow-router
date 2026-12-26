@@ -1,0 +1,83 @@
+{
+    "name": "synthetic-happy",
+    "description": "SYNTHETIC — not recorded. Exa POST /agent/runs submit -> poll running -> poll completed with structured output and costDollars.total $0.025.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "https://api.exa.ai/agent/runs"
+            },
+            "res": {
+                "status": 201,
+                "body": {
+                    "id": "run_abc123xyz",
+                    "object": "agent_run",
+                    "status": "queued",
+                    "createdAt": "2026-06-07T05:31:56Z"
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.exa.ai/agent/runs/run_abc123xyz"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "id": "run_abc123xyz",
+                    "object": "agent_run",
+                    "status": "running",
+                    "createdAt": "2026-06-07T05:31:56Z"
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.exa.ai/agent/runs/run_abc123xyz"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "id": "run_abc123xyz",
+                    "object": "agent_run",
+                    "status": "completed",
+                    "stopReason": "schema_satisfied",
+                    "createdAt": "2026-06-07T05:31:56Z",
+                    "completedAt": "2026-06-07T05:32:18Z",
+                    "output": {
+                        "structured": {
+                            "companies": [
+                                { "name": "Example AI", "founder": "Jane Doe" }
+                            ]
+                        },
+                        "grounding": [
+                            {
+                                "field": "companies[0].name",
+                                "citations": [
+                                    {
+                                        "url": "https://example.com/launch",
+                                        "title": "Example AI Launch"
+                                    }
+                                ],
+                                "confidence": "high"
+                            }
+                        ]
+                    },
+                    "usage": {
+                        "agentComputeUnits": 1,
+                        "searches": 3,
+                        "emails": 0,
+                        "phoneNumbers": 0
+                    },
+                    "costDollars": {
+                        "total": 0.025,
+                        "agentCompute": 0.016,
+                        "search": 0.009
+                    }
+                }
+            }
+        }
+    ]
+}

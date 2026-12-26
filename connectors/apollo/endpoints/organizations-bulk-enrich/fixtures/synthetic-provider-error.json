@@ -1,0 +1,19 @@
+{
+    "name": "synthetic-provider-error",
+    "description": "SYNTHETIC — not recorded. 403 API_INACCESSIBLE error when an unscoped Apollo API key calls bulk_enrich.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "https://api.apollo.io/api/v1/organizations/bulk_enrich"
+            },
+            "res": {
+                "status": 403,
+                "body": {
+                    "error": "organizations/bulk_enrich is not accessible with this api_key",
+                    "error_code": "API_INACCESSIBLE"
+                }
+            }
+        }
+    ]
+}

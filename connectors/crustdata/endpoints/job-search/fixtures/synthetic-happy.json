@@ -1,0 +1,56 @@
+{
+    "name": "synthetic-happy",
+    "description": "SYNTHETIC — not recorded. Crustdata POST /job/search returning two job postings (0.06 credits).",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 200,
+                "headers": {
+                    "x-credits-used": "0.06"
+                },
+                "body": {
+                    "job_listings": [
+                        {
+                            "job_details": {
+                                "title": "Staff Distributed Systems Engineer",
+                                "workplace_type": "Remote",
+                                "url": "https://stripe.com/jobs/listing/staff-distributed-systems"
+                            },
+                            "company": {
+                                "basic_info": {
+                                    "name": "Stripe",
+                                    "company_id": 1001
+                                }
+                            },
+                            "metadata": {
+                                "date_added": "2026-11-01"
+                            }
+                        },
+                        {
+                            "job_details": {
+                                "title": "Senior Product Engineer",
+                                "workplace_type": "Hybrid",
+                                "url": "https://notion.so/careers/senior-product-engineer"
+                            },
+                            "company": {
+                                "basic_info": {
+                                    "name": "Notion",
+                                    "company_id": 1003
+                                }
+                            },
+                            "metadata": {
+                                "date_added": "2026-11-02"
+                            }
+                        }
+                    ],
+                    "total_count": 2,
+                    "next_cursor": null
+                }
+            }
+        }
+    ]
+}

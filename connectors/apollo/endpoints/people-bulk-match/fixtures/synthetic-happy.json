@@ -1,0 +1,59 @@
+{
+    "name": "synthetic-happy",
+    "description": "SYNTHETIC — not recorded. Bulk People Enrichment matching two requested profiles.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "https://api.apollo.io/api/v1/people/bulk_match"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "status": "success",
+                    "error_code": null,
+                    "error_message": null,
+                    "total_requested_enrichments": 2,
+                    "unique_enriched_records": 2,
+                    "missing_records": 0,
+                    "matches": [
+                        {
+                            "id": "PERSON1",
+                            "first_name": "Jordan",
+                            "last_name": "Blake",
+                            "name": "Jordan Blake",
+                            "linkedin_url": "https://www.linkedin.com/in/jordan-blake-4a7c21",
+                            "title": "Founder & CEO",
+                            "email_status": "verified",
+                            "email": "jordan.blake@example.com",
+                            "organization_id": "ORG1",
+                            "match_confidence": "high",
+                            "organization": {
+                                "id": "ORG1",
+                                "name": "Northstar Analytics",
+                                "primary_domain": "example.com"
+                            }
+                        },
+                        {
+                            "id": "PERSON2",
+                            "first_name": "Riley",
+                            "last_name": "Chen",
+                            "name": "Riley Chen",
+                            "linkedin_url": "https://www.linkedin.com/in/riley-chen-8b2d10",
+                            "title": "VP of Engineering",
+                            "email_status": "verified",
+                            "email": "riley.chen@example.com",
+                            "organization_id": "ORG1",
+                            "match_confidence": "high",
+                            "organization": {
+                                "id": "ORG1",
+                                "name": "Northstar Analytics",
+                                "primary_domain": "example.com"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ]
+}
