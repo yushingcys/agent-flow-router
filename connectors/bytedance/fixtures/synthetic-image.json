@@ -1,0 +1,32 @@
+{
+    "name": "synthetic-image",
+    "description": "SYNTHETIC POST /api/v3/images/generations chain from the documented response: one 2K image (2048x2048) from three input images.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "https://ark.ap-southeast.bytepluses.com/api/v3/images/generations"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "model": "seedream",
+                    "created": 1798000000,
+                    "data": [
+                        {
+                            "url": "https://ark-content.example.com/i.png",
+                            "size": "2048x2048",
+                            "output_format": "png"
+                        }
+                    ],
+                    "usage": {
+                        "generated_images": 1,
+                        "input_images": 3,
+                        "output_tokens": 16384,
+                        "total_tokens": 16384
+                    }
+                }
+            }
+        }
+    ]
+}

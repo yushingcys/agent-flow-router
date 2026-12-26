@@ -1,0 +1,173 @@
+{
+    "name": "synthetic-monitor-runs",
+    "description": "SYNTHETIC two-page run history, newest first: one still running, one finished at the window end (next period), two billed, one failed, one finished before the window start (already billed), so the third page is never read.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.origin}}/v1/monitors/mon_1/runs?limit=100"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "object": "list",
+                    "has_more": true,
+                    "data": [
+                        {
+                            "id": "run_6",
+                            "object": "monitor.run",
+                            "monitor_id": "mon_1",
+                            "trigger": "schedule",
+                            "status": "running",
+                            "counts": {
+                                "candidates": 0,
+                                "changes": 0,
+                                "errors": 0
+                            },
+                            "usage": {
+                                "fetched_urls": 0,
+                                "cost": {
+                                    "total_cost": 0,
+                                    "currency": "USD"
+                                }
+                            },
+                            "changes": [],
+                            "target_errors": [],
+                            "created_at": "2026-12-01T10:00:00Z"
+                        },
+                        {
+                            "id": "run_5",
+                            "object": "monitor.run",
+                            "monitor_id": "mon_1",
+                            "trigger": "schedule",
+                            "status": "succeeded",
+                            "counts": {
+                                "candidates": 0,
+                                "changes": 0,
+                                "errors": 0
+                            },
+                            "usage": {
+                                "fetched_urls": 0,
+                                "cost": {
+                                    "total_cost": 0.001,
+                                    "currency": "USD"
+                                }
+                            },
+                            "changes": [],
+                            "target_errors": [],
+                            "created_at": "2026-12-01T10:00:00Z",
+                            "finished_at": "2026-12-02T10:00:00Z"
+                        },
+                        {
+                            "id": "run_4",
+                            "object": "monitor.run",
+                            "monitor_id": "mon_1",
+                            "trigger": "schedule",
+                            "status": "succeeded",
+                            "counts": {
+                                "candidates": 0,
+                                "changes": 0,
+                                "errors": 0
+                            },
+                            "usage": {
+                                "fetched_urls": 0,
+                                "cost": {
+                                    "total_cost": 0.001,
+                                    "currency": "USD"
+                                }
+                            },
+                            "changes": [],
+                            "target_errors": [],
+                            "created_at": "2026-12-01T10:00:00Z",
+                            "finished_at": "2026-12-02T09:59:59Z"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.origin}}/v1/monitors/mon_1/runs?limit=100&after=run_4"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "object": "list",
+                    "has_more": true,
+                    "data": [
+                        {
+                            "id": "run_3",
+                            "object": "monitor.run",
+                            "monitor_id": "mon_1",
+                            "trigger": "schedule",
+                            "status": "failed",
+                            "counts": {
+                                "candidates": 0,
+                                "changes": 0,
+                                "errors": 0
+                            },
+                            "usage": {
+                                "fetched_urls": 0,
+                                "cost": {
+                                    "total_cost": 0,
+                                    "currency": "USD"
+                                }
+                            },
+                            "changes": [],
+                            "target_errors": [],
+                            "created_at": "2026-12-01T10:00:00Z",
+                            "finished_at": "2026-12-01T20:00:00Z"
+                        },
+                        {
+                            "id": "run_2",
+                            "object": "monitor.run",
+                            "monitor_id": "mon_1",
+                            "trigger": "schedule",
+                            "status": "succeeded",
+                            "counts": {
+                                "candidates": 0,
+                                "changes": 0,
+                                "errors": 0
+                            },
+                            "usage": {
+                                "fetched_urls": 0,
+                                "cost": {
+                                    "total_cost": 0.003,
+                                    "currency": "USD"
+                                }
+                            },
+                            "changes": [],
+                            "target_errors": [],
+                            "created_at": "2026-12-01T10:00:00Z",
+                            "finished_at": "2026-12-01T10:00:05Z"
+                        },
+                        {
+                            "id": "run_1",
+                            "object": "monitor.run",
+                            "monitor_id": "mon_1",
+                            "trigger": "schedule",
+                            "status": "succeeded",
+                            "counts": {
+                                "candidates": 0,
+                                "changes": 0,
+                                "errors": 0
+                            },
+                            "usage": {
+                                "fetched_urls": 0,
+                                "cost": {
+                                    "total_cost": 0.001,
+                                    "currency": "USD"
+                                }
+                            },
+                            "changes": [],
+                            "target_errors": [],
+                            "created_at": "2026-12-01T10:00:00Z",
+                            "finished_at": "2026-12-01T09:00:00Z"
+                        }
+                    ]
+                }
+            }
+        }
+    ]
+}
