@@ -6,6 +6,11 @@ import { defineProvider, presets } from "@shared/core";
  *   - HeyGen Video (`heygen-video-1`, POST /v3/models/videos): text, image or
  *     reference to video with generated sound. Asynchronous: submit, then
  *     poll GET /v3/models/videos/{video_id}.
+ *   - HeyGen Avatar 6 (`heygen-avatar-6`, `-turbo`, POST
+ *     /v3/models/avatars): a photo or reference video plus speech audio to a
+ *     talking video, polled like HeyGen Video.
+ *   - HeyGen Decision 1 (POST /v3/models/decisions): typed judgments about
+ *     text, images, video and audio. Synchronous.
  *   - HeyGen Voice (`/v3/models/audio/*`): public voices, instant clones,
  *     text-to-speech and speech-to-speech. Synchronous: one call returns a
  *     WAV link.
@@ -28,14 +33,18 @@ export default defineProvider({
     meta: {
         displayName: "HeyGen",
         summary:
-            "HeyGen Video and HeyGen Voice - video with sound, speech, voice clones.",
+            "HeyGen Video, Avatar 6, Voice and Decision - video with sound, talking avatars, speech, judgments.",
         description: "HeyGen's own generation models. HeyGen Video turns " +
             "a prompt, a first-frame image or reference images, videos and " +
             "audio into a 5-30 s clip with generated dialogue, effects and " +
-            "ambience at 480p to 2k, billed per second. HeyGen Voice speaks " +
+            "ambience at 480p to 2k, billed per second. Avatar 6 makes the " +
+            "person in a photo or reference video perform a speech " +
+            "recording. HeyGen Voice speaks " +
             "text or re-voices a recording with a public voice or an " +
             "instant clone of your own recording, billed per character or " +
-            "per second, with a free Turbo model for a limited time. " +
+            "per second, with a free Turbo model for a limited time. HeyGen " +
+            "Decision answers typed questions about text, images, video and " +
+            "audio with probabilities. " +
             "Outputs are download links.",
         homepageUrl: "https://www.heygen.com",
         docsUrl: "https://developers.heygen.com",

@@ -1,0 +1,153 @@
+{
+    "name": "synthetic-interact-ops",
+    "description": "SYNTHETIC: the interact-session resource's ops in order. verify and a meter read while it runs, release (list, then DELETE with the documented billing fields), a second release that finds it ended, and the meter after an idle timeout.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.origin}}/v2/interact?status=active"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "success": true,
+                    "sessions": [
+                        {
+                            "id": "550e8400-e29b-41d4-a716-446655440000",
+                            "status": "active",
+                            "cdpUrl": "wss://hangar.firecrawl.dev/cdp?token=redacted",
+                            "liveViewUrl": "https://hangar.firecrawl.dev/live#redacted",
+                            "interactiveLiveViewUrl": "https://hangar.firecrawl.dev/live#redacted",
+                            "streamWebView": true,
+                            "createdAt": "2026-12-25T10:00:00Z",
+                            "lastActivity": "2026-12-25T10:01:00Z"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.origin}}/v2/interact"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "success": true,
+                    "sessions": [
+                        {
+                            "id": "550e8400-e29b-41d4-a716-446655440000",
+                            "status": "active",
+                            "cdpUrl": "wss://hangar.firecrawl.dev/cdp?token=redacted",
+                            "liveViewUrl": "https://hangar.firecrawl.dev/live#redacted",
+                            "interactiveLiveViewUrl": "https://hangar.firecrawl.dev/live#redacted",
+                            "streamWebView": true,
+                            "createdAt": "2026-12-25T10:00:00Z",
+                            "lastActivity": "2026-12-25T10:01:00Z"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.origin}}/v2/interact?status=active"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "success": true,
+                    "sessions": [
+                        {
+                            "id": "550e8400-e29b-41d4-a716-446655440000",
+                            "status": "active",
+                            "cdpUrl": "wss://hangar.firecrawl.dev/cdp?token=redacted",
+                            "liveViewUrl": "https://hangar.firecrawl.dev/live#redacted",
+                            "interactiveLiveViewUrl": "https://hangar.firecrawl.dev/live#redacted",
+                            "streamWebView": true,
+                            "createdAt": "2026-12-25T10:00:00Z",
+                            "lastActivity": "2026-12-25T10:01:00Z"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "DELETE",
+                "url": "{{request.origin}}/v2/interact/550e8400-e29b-41d4-a716-446655440000"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "success": true,
+                    "sessionDurationMs": 180000,
+                    "creditsBilled": 6
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.origin}}/v2/interact?status=active"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "success": true,
+                    "sessions": []
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.origin}}/v2/interact"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "success": true,
+                    "sessions": [
+                        {
+                            "id": "550e8400-e29b-41d4-a716-446655440000",
+                            "status": "destroyed",
+                            "cdpUrl": "wss://hangar.firecrawl.dev/cdp?token=redacted",
+                            "liveViewUrl": "https://hangar.firecrawl.dev/live#redacted",
+                            "interactiveLiveViewUrl": "https://hangar.firecrawl.dev/live#redacted",
+                            "streamWebView": true,
+                            "createdAt": "2026-12-25T10:00:00Z",
+                            "lastActivity": "2026-12-25T10:01:00Z"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.origin}}/v2/interact"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "success": true,
+                    "sessions": [
+                        {
+                            "id": "550e8400-e29b-41d4-a716-446655440000",
+                            "status": "destroyed",
+                            "cdpUrl": "wss://hangar.firecrawl.dev/cdp?token=redacted",
+                            "liveViewUrl": "https://hangar.firecrawl.dev/live#redacted",
+                            "interactiveLiveViewUrl": "https://hangar.firecrawl.dev/live#redacted",
+                            "streamWebView": true,
+                            "createdAt": "2026-12-25T10:00:00Z",
+                            "lastActivity": "2026-12-25T10:01:00Z"
+                        }
+                    ]
+                }
+            }
+        }
+    ]
+}

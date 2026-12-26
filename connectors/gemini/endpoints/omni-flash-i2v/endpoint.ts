@@ -3,6 +3,7 @@ import { z } from "zod";
 import {
     estimateOmni,
     evidenceOmni,
+    omniNotes,
     pollOmni,
     startOmni,
     tokenModel,
@@ -25,6 +26,7 @@ export default defineEndpoint({
             "the text block. 3-10 s with native audio, 360p to 4k, 16:9 " +
             "or 9:16.",
         notes: [
+            ...omniNotes,
             "Pass one image (the first frame) or two (first and last " +
             "frame) plus one text block; images are png, jpeg, webp, " +
             "heic, heif or gif, each with exactly one of uri or data.",

@@ -324,11 +324,13 @@ export const zScrapeOptions = z.object({
         "Redact personally identifiable information from the returned " +
             "markdown (default false). Costs +4 credits per page.",
     ),
-    profile: z.object({
-        name: z.string().min(1).max(128),
-        saveChanges: z.boolean().optional(),
-    }).optional().describe(
-        "Persistent browser storage shared by scrapes using the same name.",
+    /** REFUSED, not mirrored: a profile name reaches saved cookies and
+     *  logins across the whole Firecrawl account, so a raw one would open
+     *  another workspace's. Profiles are owned resources, and
+     *  /interact/create is the one call that loads them. */
+    profile: z.never().optional().describe(
+        "Not accepted here. Create a profile with " +
+            "/browser-profiles/provision and load it with /interact/create.",
     ),
     threatProtection: zThreatProtectionOverride.optional(),
     auditMetadata: zAuditMetadata.optional(),

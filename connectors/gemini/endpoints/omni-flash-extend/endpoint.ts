@@ -3,6 +3,7 @@ import { z } from "zod";
 import {
     estimateOmni,
     evidenceOmni,
+    omniNotes,
     pollOmni,
     startOmni,
     tokenModel,
@@ -28,6 +29,7 @@ export default defineEndpoint({
             "new characters (<IMAGE_REF_N>). Returns the source plus " +
             "3-10 s.",
         notes: [
+            ...omniNotes,
             "Pass either one source video block (at most 10 s) or " +
             "`previous_interaction_id`, plus one text block and up to 3 " +
             "reference images. With `previous_interaction_id` the " +

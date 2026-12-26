@@ -8,14 +8,15 @@ import { defineProvider, presets } from "@shared/core";
  *
  * Each endpoint pins one model family under its catalog path
  * (`openai#v1/image/<model>[-edit]`): gpt-image-2 (April 2026, quality
- * low/medium/high) and the GPT Image 2.5 pair gpt-image-2.5-sunburst
- * (editing precision) and gpt-image-2.5-flare (speed), which add the
- * `xhigh` and `max` tiers. `model` is a body field limited to the
- * family's alias and its dated snapshot.
+ * low/medium/high) and the GPT Image 2.5 and 2.6 pairs, Sunburst (editing
+ * precision) and Flare (speed), which add the `xhigh` and `max` tiers; 2.6
+ * also takes `complexity` and a `markup` edit layer. `model` is a body
+ * field limited to the family's alias and its dated snapshot, where
+ * OpenAI lists one.
  *
- * BILLING in US dollars at OpenAI's per-token card, the same for all
- * three models (OpenAI model pages, read 2026-10-29): text input $5 / 1M tokens, image input $8 / 1M, image output
- * $30 / 1M. Every response reports `usage` with the input split into
+ * BILLING in US dollars at OpenAI's per-token card, the same for every
+ * model (OpenAI model pages, read 2026-10-29, 2.6 on 2026-12-25): text
+ * input $5 / 1M tokens, image input $8 / 1M, image output $30 / 1M. Every response reports `usage` with the input split into
  * text and image tokens, so the run settles on those counts. Cached
  * input discounts are not reported per response and are not modeled.
  */
@@ -28,8 +29,8 @@ export default defineProvider({
         description: "OpenAI's GPT Image models: generate images from a " +
             "text prompt or edit and compose up to 16 reference images " +
             "with an optional inpainting mask. gpt-image-2 and the GPT " +
-            "Image 2.5 pair (Sunburst for editing precision, Flare for " +
-            "speed) render legible text including non-Latin scripts, take " +
+            "Image 2.5 and 2.6 pairs (Sunburst for editing precision, " +
+            "Flare for speed) render legible text including non-Latin scripts, take " +
             "any WIDTHxHEIGHT size in multiples of 16 up to 3840x2160, and " +
             "support transparent backgrounds. Images come back " +
             "base64-encoded (`data[].b64_json`) with the token usage.",

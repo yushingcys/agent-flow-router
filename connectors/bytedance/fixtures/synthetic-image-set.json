@@ -1,0 +1,40 @@
+{
+    "name": "synthetic-image-set",
+    "description": "SYNTHETIC sequential generation chain from the documented response: two images came back and one was moderated away (its data[] entry carries error).",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "https://ark.ap-southeast.bytepluses.com/api/v3/images/generations"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "model": "seedream",
+                    "created": 1798000000,
+                    "data": [
+                        {
+                            "url": "https://ark-content.example.com/i.png",
+                            "size": "2048x2048"
+                        },
+                        {
+                            "error": {
+                                "code": "OutputImageSensitiveContentDetected",
+                                "message": "The output image may contain sensitive information."
+                            }
+                        },
+                        {
+                            "url": "https://ark-content.example.com/i.png",
+                            "size": "2048x2048"
+                        }
+                    ],
+                    "usage": {
+                        "generated_images": 2,
+                        "output_tokens": 32768,
+                        "total_tokens": 32768
+                    }
+                }
+            }
+        }
+    ]
+}

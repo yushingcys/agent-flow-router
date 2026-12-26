@@ -1,0 +1,54 @@
+{
+    "name": "synthetic-image-completed",
+    "description": "SYNTHETIC synchronous image interaction, shapes from ai.google.dev/api/interactions-api: a thought step, one inline base64 image, and usage of 600 input, 400 thought and 1,120 image tokens with 2 Google searches.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "https://generativelanguage.googleapis.com/v1beta/interactions"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "id": "v1_img_abc",
+                    "status": "completed",
+                    "object": "interaction",
+                    "steps": [
+                        {
+                            "type": "thought",
+                            "signature": "EpcwCpQw"
+                        },
+                        {
+                            "type": "model_output",
+                            "content": [
+                                {
+                                    "type": "image",
+                                    "mime_type": "image/png",
+                                    "data": "iVBORw0KGgo="
+                                }
+                            ]
+                        }
+                    ],
+                    "usage": {
+                        "total_input_tokens": 600,
+                        "total_thought_tokens": 400,
+                        "total_output_tokens": 1120,
+                        "output_tokens_by_modality": [
+                            {
+                                "modality": "image",
+                                "tokens": 1120
+                            }
+                        ],
+                        "grounding_tool_count": [
+                            {
+                                "type": "google_search",
+                                "count": 2
+                            }
+                        ],
+                        "total_tokens": 2120
+                    }
+                }
+            }
+        }
+    ]
+}
