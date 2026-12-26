@@ -66,6 +66,29 @@ const RATE: Record<
         input: { queryParams: { domain: "apollo.io" } },
         usage: { credits: { default: 1 }, evidence: { RESULT: 1 } },
     },
+    "apollo#organizations/bulk_enrich": {
+        input: { body: { domains: ["apollo.io", "example.com"] } },
+        usage: { credits: { default: 2 }, evidence: { RESULT: 2 } },
+    },
+    "apollo#people/bulk_match": {
+        input: {
+            body: {
+                details: [
+                    {
+                        first_name: "Jordan",
+                        last_name: "Blake",
+                        domain: "example.com",
+                    },
+                    {
+                        first_name: "Riley",
+                        last_name: "Chen",
+                        domain: "example.com",
+                    },
+                ],
+            },
+        },
+        usage: { credits: { default: 2 }, evidence: { RESULT: 2 } },
+    },
     "apollo#people/show": {
         input: { pathParams: { id: "PERSON1" } },
         usage: { credits: { default: 1 }, evidence: { RESULT: 1 } },
@@ -85,7 +108,7 @@ const apolloIds = async (): Promise<string[]> => {
 
 Deno.test("apollo: the literal rate table covers exactly the compiled endpoints", async () => {
     const ids = await apolloIds();
-    assertEquals(ids.length, 8);
+    assertEquals(ids.length, 10);
     assertEquals(ids, Object.keys(RATE).sort());
 });
 
@@ -134,14 +157,15 @@ Deno.test("apollo: usage fn provenance — one auth, per-endpoint evidence, inte
         bundle.fnTable[free.usage.evidence.$fn.key].provenance,
         "core#usage.synthesizedEmpty",
     );
-    // the seven metered docs state ONE of two estimate texts (one page /
-    // one record) — interned to two fnTable entries
+    // the nine metered docs state ONE of four estimate texts (one page /
+    // one record / domains.length / details.length) — interned to four
+    // fnTable entries
     const estimates = new Set(
         ids.filter((id) => id !== "apollo#mixed_people/api_search").map((
             id,
         ) => bundle.endpoints[id].usage.estimate.$fn.key),
     );
-    assertEquals(estimates.size, 2);
+    assertEquals(estimates.size, 4);
     // evidence is per endpoint: the two `organization` lookups share one
     // text, everything else counts its own collection (design D5)
     assertEquals(
@@ -153,5 +177,5 @@ Deno.test("apollo: usage fn provenance — one auth, per-endpoint evidence, inte
             id,
         ) => bundle.endpoints[id].usage.evidence.$fn.key),
     );
-    assertEquals(evidence.size, 6);
+    assertEquals(evidence.size, 8);
 });

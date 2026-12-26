@@ -97,6 +97,10 @@ const RATE: Record<
         },
         usage: { credits: { default: 1 }, evidence: { RESULT: 3 } },
     },
+    "contextdev#parse": {
+        input: { body: { url: "https://example.com/report.pdf" } },
+        usage: { credits: { default: 1 }, evidence: { CALL: 1 } },
+    },
     "contextdev#web/naics": {
         input: { queryParams: { input: "stripe.com", maxResults: 2 } },
         usage: { credits: { default: 10 }, evidence: { CALL: 1 } },
@@ -196,7 +200,7 @@ const contextdevIds = async (): Promise<string[]> => {
 
 Deno.test("contextdev: the literal rate table covers exactly the compiled endpoints", async () => {
     const ids = await contextdevIds();
-    assertEquals(ids.length, 25);
+    assertEquals(ids.length, 26);
     assertEquals(ids, Object.keys(RATE).sort());
 });
 
@@ -271,7 +275,11 @@ Deno.test("contextdev: usage fn provenance - one auth, one consolidate, one from
             first.output.fromError?.$fn.key,
             id,
         );
-        assertEquals(doc.input.toRequest, undefined, id);
+        assertEquals(
+            doc.input.toRequest !== undefined,
+            id === "contextdev#parse",
+            id,
+        );
     }
     // the metered docs own their evidence (no uniform envelope to count
     // from — design D5); everything flat or free is compiler-synthesized
@@ -290,13 +298,14 @@ Deno.test("contextdev: usage fn provenance - one auth, one consolidate, one from
         "contextdev#web/search",
         "contextdev#web/urls",
     ]);
-    // the output reshapings: brand search's logo strip and web search's
-    // NOT_REQUESTED stub strip
+    // the output reshapings: brand search's logo strip, parse's markdown
+    // lift + stub strip, and web search's NOT_REQUESTED stub strip
     const reshaped = ids.filter((id) =>
         bundle.endpoints[id].output.fromResponse !== undefined
     );
     assertEquals(reshaped, [
         "contextdev#brand/search",
+        "contextdev#parse",
         "contextdev#web/search",
     ]);
 });

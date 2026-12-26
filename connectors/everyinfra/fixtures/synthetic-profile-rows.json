@@ -1,0 +1,50 @@
+{
+    "name": "synthetic-profile-rows",
+    "description": "SYNTHETIC EveryInfra 200 of tiktok/search with content_type profile, where every row is one charge instead of every ten. Shapes from the vendor's OpenAPI SocialResponse, values invented. ",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "id": "req_synthetic0001",
+                    "platform": "tiktok",
+                    "action": "search",
+                    "count": 1,
+                    "results": [
+                        {
+                            "username": "synthetic_gardener",
+                            "display_name": "Synthetic Gardener",
+                            "follower_count": 1200,
+                            "platform": "tiktok"
+                        }
+                    ],
+                    "next_page_token": null,
+                    "pagination": {
+                        "page": 1,
+                        "has_more": false,
+                        "stop_reason": "end_of_list"
+                    },
+                    "billing": {
+                        "charged": true,
+                        "credits": 400,
+                        "cny": 0.03716,
+                        "list_price_credits": 400,
+                        "charged_usd": 0.005556,
+                        "balance_after_usd": 9.5,
+                        "tier_credits": 40,
+                        "units": 10,
+                        "rows_per_unit": 1
+                    },
+                    "quota": {
+                        "remaining_cny": 63.5,
+                        "remaining_credits": 684000
+                    }
+                }
+            }
+        }
+    ]
+}

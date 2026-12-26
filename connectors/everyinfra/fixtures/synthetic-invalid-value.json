@@ -1,0 +1,25 @@
+{
+    "name": "synthetic-invalid-value",
+    "description": "SYNTHETIC EveryInfra 422: the shared error envelope `{error: {code, message, request_id, ...}}` with its machine-readable fields. Values invented.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 422,
+                "body": {
+                    "error": {
+                        "code": "invalid_value",
+                        "message": "seller must be an eBay username or a store link",
+                        "request_id": "req_synthetic0001",
+                        "param": "seller",
+                        "fault": "request",
+                        "retryable": false
+                    }
+                }
+            }
+        }
+    ]
+}

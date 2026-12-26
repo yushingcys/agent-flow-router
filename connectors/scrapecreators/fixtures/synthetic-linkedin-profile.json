@@ -1,0 +1,55 @@
+{
+    "name": "synthetic-linkedin-profile",
+    "description": "SYNTHETIC happy chain for scrapecreators#v1/linkedin/profile (1 credit): the documented example, scrubbed and trimmed.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.url}}?url=https%3A%2F%2Fwww.linkedin.com%2Fin%2Fexample%2F"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "success": true,
+                    "credits_remaining": 24000,
+                    "credits_charged": 1,
+                    "name": "example name",
+                    "image": "https://example.com/image",
+                    "location": "example location",
+                    "followers": 100,
+                    "connections": "",
+                    "about": "example about",
+                    "recentPosts": [
+                        {
+                            "title": "example title",
+                            "activityType": "example activityType",
+                            "link": "https://example.com/link",
+                            "image": "https://example.com/image"
+                        }
+                    ],
+                    "experience": [
+                        {
+                            "@type": "example @type",
+                            "name": "example name",
+                            "url": "https://example.com/url",
+                            "location": "example location",
+                            "member": {
+                                "@type": "example @type",
+                                "description": "example description"
+                            }
+                        }
+                    ],
+                    "articles": [
+                        {
+                            "headline": "example headline",
+                            "author": "example author",
+                            "datePublished": "2026-01-02T03:04:05.000Z",
+                            "image": "https://example.com/image",
+                            "articleBody": "example articleBody"
+                        }
+                    ]
+                }
+            }
+        }
+    ]
+}

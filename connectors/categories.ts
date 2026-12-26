@@ -313,6 +313,11 @@ export const LEAF_CATEGORIES = defineLeafCategories([
         description: "Hotel data: room rates, availability, and guest reviews.",
     },
     {
+        id: "car-rentals",
+        displayName: "Car Rentals",
+        description: "Rental car data: vehicles, prices, and availability.",
+    },
+    {
         id: "jobs",
         displayName: "Jobs",
         description: "Job listings and hiring data.",
@@ -394,6 +399,12 @@ export const LEAF_CATEGORIES = defineLeafCategories([
             "Generate and process audio, including sound effects, noise removal, and more.",
     },
     {
+        id: "podcasts",
+        displayName: "Podcasts",
+        description:
+            "Podcast data: shows, episodes, transcripts, charts, guests, and sponsors.",
+    },
+    {
         // The first RESOURCE-backed leaves (add-resource-lifecycle-saperly):
         // real phone numbers owned by the workspace, with AI personas
         // answering and placing calls.
@@ -422,6 +433,13 @@ export const LEAF_CATEGORIES = defineLeafCategories([
         description:
             "Email inboxes owned by AI agents - send, receive, reply, " +
             "threads, drafts, and custom sending domains.",
+    },
+    {
+        id: "agentic-messaging",
+        displayName: "Agentic Messaging",
+        description:
+            "Chat with people as an AI agent on messaging apps such as " +
+            "iMessage and Telegram.",
     },
     {
         id: "token-prices",
@@ -724,6 +742,24 @@ export const LEAF_CATEGORIES = defineLeafCategories([
         description: "Truth Social data: posts and profiles.",
     },
     {
+        id: "social-media",
+        displayName: "Social Media",
+        description:
+            "Social networks, forums, and communities without a category of their own.",
+    },
+    {
+        id: "marketplaces",
+        displayName: "Marketplaces",
+        description:
+            "Online marketplaces and stores without a category of their own.",
+    },
+    {
+        id: "entertainment",
+        displayName: "Entertainment",
+        description:
+            "Video, live streaming, music, film, and fiction platforms.",
+    },
+    {
         id: "patents",
         displayName: "Patents",
         description: "Patent search: filings, grants, and their metadata.",
@@ -745,19 +781,68 @@ export const LEAF_CATEGORIES = defineLeafCategories([
             "Calibrated structured judgments: classify, score, and verify.",
     },
     {
+        id: "bluesky",
+        displayName: "Bluesky",
+        description: "Bluesky data: posts and profiles.",
+    },
+    {
+        id: "twitch",
+        displayName: "Twitch",
+        description: "Twitch data: channels, videos, clips, and schedules.",
+    },
+    {
+        id: "kick",
+        displayName: "Kick",
+        description: "Kick data: channels, livestreams, replays, and clips.",
+    },
+    {
+        id: "rumble",
+        displayName: "Rumble",
+        description:
+            "Rumble data: videos, channels, comments, and transcripts.",
+    },
+    {
+        id: "kwai",
+        displayName: "Kwai",
+        description: "Kwai data: posts and profiles.",
+    },
+    {
+        id: "flickr",
+        displayName: "Flickr",
+        description: "Flickr data: photos, profiles, and search results.",
+    },
+    {
+        id: "cosmos",
+        displayName: "Cosmos",
+        description:
+            "Cosmos data: posts, collections, profiles, and search results.",
+    },
+    {
         id: "spotify",
         displayName: "Spotify",
-        description: "Spotify data: tracks, albums, artists, and playlists.",
+        description:
+            "Spotify data: artists, albums, tracks, playlists, and podcasts.",
+    },
+    {
+        id: "apple-music",
+        displayName: "Apple Music",
+        description:
+            "Apple Music data: artists, albums, tracks, and search results.",
+    },
+    {
+        id: "soundcloud",
+        displayName: "SoundCloud",
+        description: "SoundCloud data: artists and their tracks.",
+    },
+    {
+        id: "presentations",
+        displayName: "Presentations & Documents",
+        description: "Generate slide decks, documents, and web pages.",
     },
     {
         id: "target",
         displayName: "Target",
         description: "Target data: products, prices, and availability.",
-    },
-    {
-        id: "soundcloud",
-        displayName: "SoundCloud",
-        description: "SoundCloud data: tracks, artists, and play counts.",
     },
     {
         id: "sprouts",

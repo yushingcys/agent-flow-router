@@ -1,0 +1,30 @@
+{
+    "name": "synthetic-kwai-profile",
+    "description": "SYNTHETIC happy chain for scrapecreators#v1/kwai/profile (1 credit): the documented example, scrubbed and trimmed.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.url}}?handle=example"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "success": true,
+                    "credits_remaining": 24000,
+                    "credits_charged": 1,
+                    "data": {
+                        "id": 100,
+                        "eid": "example eid",
+                        "handle": "example handle",
+                        "username": "example username",
+                        "bio": "example bio",
+                        "url": "https://example.com/url",
+                        "avatar_url": "https://example.com/avatar_url",
+                        "verified": true
+                    }
+                }
+            }
+        }
+    ]
+}

@@ -1,4 +1,5 @@
 import { defineEndpoint, Unit, UsageModelKind } from "@shared/core";
+import { relay } from "../../schema/relay.ts";
 import { zChatgptBody } from "./schema/inputs.ts";
 
 export default defineEndpoint({
@@ -18,9 +19,9 @@ export default defineEndpoint({
             "https://cloro.dev/docs/api-reference/endpoint/monitor-chatgpt",
         categories: ["ai-search", "geo"],
         notes: [
-            "Billing: 7 credits per request (5 base + 2 sync surcharge), " +
-            "plus 2 credits for the raw-data add-on (any of rawResponse, " +
-            "searchQueries, ads, shopping), plus 2 credits when state is set.",
+            "Billing: 5 credits per request, plus 0.5 credits for each " +
+            "product whose offers load when shopping is on, plus 2 credits " +
+            "when state is set. rawResponse, searchQueries and ads are free.",
         ],
     },
     request: { method: "POST", path: "/monitor/chatgpt" },
@@ -32,25 +33,7 @@ export default defineEndpoint({
     timeouts: { pollMs: 1_000 },
     lifecycle: {
         start: async () => ({ kind: "RUNNING" }),
-        poll: async ({ utils }) => {
-            const response = await utils.request();
-            const raw = response.headers["x-credits-charged"];
-            const parsed = raw !== undefined && /^\d+$/.test(raw.trim())
-                ? Number(raw)
-                : undefined;
-            const creditsCharged =
-                parsed !== undefined && Number.isSafeInteger(parsed)
-                    ? parsed
-                    : undefined;
-            return {
-                kind: "COMPLETED",
-                httpStatus: response.status,
-                output: response.body,
-                ...(creditsCharged !== undefined
-                    ? { state: { data: { creditsCharged } } }
-                    : {}),
-            };
-        },
+        poll: relay,
     },
     usage: {
         model: {
@@ -59,16 +42,15 @@ export default defineEndpoint({
                 call: {
                     kind: UsageModelKind.PER_CALL,
                     label: "base fee",
-                    description: "5 base credits + 2 sync surcharge",
-                    consumes: { credit: "default", amount: 7 },
+                    description: "5 base credits",
+                    consumes: { credit: "default", amount: 5 },
                 },
-                raw_data: {
+                shopping_product: {
                     kind: UsageModelKind.PER_UNIT,
                     unit: Unit.RESULT,
-                    label: "raw data",
-                    description: "one shared add-on for rawResponse, " +
-                        "searchQueries, ads and shopping",
-                    consumes: { credit: "default", amount: 2 },
+                    label: "shopping products",
+                    description: "products whose offers load (shopping)",
+                    consumes: { credit: "default", amount: 0.5 },
                 },
                 state_targeting: {
                     kind: UsageModelKind.PER_UNIT,
@@ -79,28 +61,35 @@ export default defineEndpoint({
                 },
             },
         },
+        /** ponytail: cloro publishes no maximum number of products per
+         *  answer, so shopping holds 10; its header settles the real count. */
         estimate: ({ data }) => {
             const body = data.input.body;
-            const include = body.include ?? {};
-            const rawData = include.rawResponse === true ||
-                include.searchQueries === true || include.ads === true ||
-                include.shopping === true;
             return {
                 counts: {
-                    ...(rawData ? { raw_data: 1 } : {}),
+                    ...(body.include?.shopping === true
+                        ? { shopping_product: 10 }
+                        : {}),
                     ...(body.state !== undefined ? { state_targeting: 1 } : {}),
                 },
             };
         },
-        evidence: ({ data }) => {
+        evidence: ({ data, utils }) => {
             const body = data.input.body;
-            const include = body.include ?? {};
-            const rawData = include.rawResponse === true ||
-                include.searchQueries === true || include.ads === true ||
-                include.shopping === true;
+            const cards = body.include?.shopping === true
+                ? utils.json.optionalGet(data.output, "$.result.shoppingCards")
+                : undefined;
+            let products = 0;
+            for (const card of Array.isArray(cards) ? cards : []) {
+                const list = utils.json.optionalGet(card, "$.products");
+                for (const product of Array.isArray(list) ? list : []) {
+                    const offers = utils.json.optionalLen(product, "$.offers");
+                    if (offers !== undefined && offers > 0) products++;
+                }
+            }
             return {
                 counts: {
-                    ...(rawData ? { raw_data: 1 } : {}),
+                    ...(products > 0 ? { shopping_product: products } : {}),
                     ...(body.state !== undefined ? { state_targeting: 1 } : {}),
                 },
             };

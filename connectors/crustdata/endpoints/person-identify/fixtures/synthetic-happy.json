@@ -1,0 +1,34 @@
+{
+    "name": "synthetic-happy",
+    "description": "SYNTHETIC — not recorded. Crustdata POST /person/identify resolving one email at 1 credit.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 200,
+                "headers": {
+                    "x-credits-used": "1"
+                },
+                "body": [
+                    {
+                        "matched_on": "user@example.com",
+                        "match_type": "email",
+                        "matches": [
+                            {
+                                "confidence_score": 1.0,
+                                "person_data": {
+                                    "crustdata_person_id": 2001,
+                                    "name": "Alex Example",
+                                    "professional_network_profile_url": "https://www.linkedin.com/in/alex-example"
+                                }
+                            }
+                        ]
+                    }
+                ]
+            }
+        }
+    ]
+}

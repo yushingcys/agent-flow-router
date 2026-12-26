@@ -1,0 +1,20 @@
+{
+    "name": "synthetic-create-rejected",
+    "description": "SYNTHETIC (no gamma key was available to record): the workspace is out of credits: no job starts. Shapes from the OpenAPI blocks on developers.gamma.app, 2026-12-25; ids and urls are placeholders.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 403,
+                "body": {
+                    "message": "Insufficient credits",
+                    "statusCode": 403,
+                    "code": "insufficient_credits"
+                }
+            }
+        }
+    ]
+}

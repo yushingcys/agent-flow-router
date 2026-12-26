@@ -1,0 +1,66 @@
+{
+    "name": "synthetic-opinion-citations-ok",
+    "description": "SYNTHETIC - not recorded. Shape from the vendor OpenAPI (api.vaquill.ai/external/openapi.json, 2026-12-25), trimmed; people, parties and texts are placeholders. GET /us/opinions/{opinion_id}/citations.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.vaquill.ai/api/v1/us/opinions/USOP_E4BDE4235B8044C01030/citations?direction=cites&limit=1"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "count": 1,
+                    "limit": 1,
+                    "offset": 0,
+                    "hasMore": true,
+                    "creditsConsumed": 1,
+                    "processingTimeMs": 12.5,
+                    "opinionId": "USOP_E4BDE4235B8044C01030",
+                    "direction": "cites",
+                    "results": [
+                        {
+                            "case": {
+                                "caseId": "USCASE_0123456789ABCDEF0123",
+                                "caseName": "Later v. Example",
+                                "caseNameShort": "Sample",
+                                "caseNameFull": null,
+                                "docketNumber": "70-18",
+                                "court": {
+                                    "courtId": "US_FED_SCOTUS",
+                                    "name": "Supreme Court of the United States",
+                                    "shortName": "SCOTUS",
+                                    "level": "supreme",
+                                    "stateCode": null
+                                },
+                                "decisionDate": "1973-01-22",
+                                "decisionDatePrecision": "day",
+                                "publicationStatus": "published",
+                                "citations": [
+                                    "550 U.S. 124"
+                                ],
+                                "sourceUrl": null,
+                                "citedByCount": 12,
+                                "outcome": null,
+                                "leadOpinionId": "USOP_E4BDE4235B8044C01030",
+                                "status": null
+                            },
+                            "mentionCount": 3,
+                            "treatment": "followed",
+                            "category": "neutral",
+                            "confidence": 0.9,
+                            "isPartial": false,
+                            "opinion": {
+                                "opinionId": "USOP_0123456789ABCDEF0123",
+                                "ordinal": 1,
+                                "kind": "lead",
+                                "isPerCuriam": false,
+                                "authorName": null
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ]
+}

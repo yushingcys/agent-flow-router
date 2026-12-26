@@ -1,0 +1,19 @@
+{
+    "name": "synthetic-no-credits",
+    "description": "SYNTHETIC 402 in the documented shape: it speaks about our balance.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "https://api.browser-use.com/api/v4/browsers"
+            },
+            "res": {
+                "status": 402,
+                "body": {
+                    "reason": "insufficient_credits",
+                    "detail": "Insufficient credits. Buy more at https://cloud.browser-use.com/billing"
+                }
+            }
+        }
+    ]
+}

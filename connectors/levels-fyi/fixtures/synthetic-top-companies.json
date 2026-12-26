@@ -1,0 +1,24 @@
+{
+    "name": "synthetic-top-companies",
+    "description": "SYNTHETIC - from the documented example values (api.levels.fyi/reference/openapi.json, 2026-12-25): a ranking, with repeated location slugs in the query.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.origin}}/v1/api/benchmark/software-engineer/top-companies?locationSlugs=united-states&locationSlugs=canada&salaryType=total_compensation&timeRange=0-12&limit=1"
+            },
+            "res": {
+                "status": 200,
+                "body": [
+                    {
+                        "companySlug": "google",
+                        "companyName": "Google",
+                        "percentileComp": 420000,
+                        "sampleSize": 88,
+                        "p50": 320000
+                    }
+                ]
+            }
+        }
+    ]
+}

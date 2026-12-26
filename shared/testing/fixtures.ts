@@ -46,6 +46,10 @@ export const RECORDED_RES_HEADERS = [
     "x-credits-charged",
     "x-credits-used",
     "x-billable-requests",
+    "scrape.do-request-cost",
+    // e2b's only clock for a throwaway sandbox. Hand-written fixtures only:
+    // the recorder skips it, or every recording would differ by its date.
+    "date",
 ] as const;
 
 export const zRecordedCall = z.object({
@@ -98,6 +102,7 @@ export function pickRecordedHeaders(
         // `res.headers["retry-after"]`
         if (value === null) continue;
         if (name === "content-type" && !isBinaryContentType(value)) continue;
+        if (name === "date") continue;
         out[name.toLowerCase()] = value;
     }
     return Object.keys(out).length > 0 ? out : undefined;

@@ -1,0 +1,73 @@
+{
+    "name": "synthetic-meter-next-day",
+    "description": "SYNTHETIC meter reads for a later window: a stretch that began before it counts only its share, and a sandbox whose events expired while paused costs nothing.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.origin}}/events/sandboxes/sbx1?orderAsc=true&limit=100&offset=0&types=sandbox.lifecycle.created&types=sandbox.lifecycle.resumed&types=sandbox.lifecycle.paused&types=sandbox.lifecycle.killed"
+            },
+            "res": {
+                "status": 200,
+                "body": [
+                    {
+                        "id": "00000000-0000-4000-8000-000000000000",
+                        "version": "v2",
+                        "type": "sandbox.lifecycle.created",
+                        "timestamp": "2026-12-25T10:00:00Z",
+                        "sandboxId": "sbx1",
+                        "sandboxExecutionId": "x",
+                        "sandboxTemplateId": "t",
+                        "sandboxBuildId": "b",
+                        "sandboxTeamId": "00000000-0000-4000-8000-000000000000"
+                    },
+                    {
+                        "id": "00000000-0000-4000-8000-000000000000",
+                        "version": "v2",
+                        "type": "sandbox.lifecycle.killed",
+                        "timestamp": "2026-12-26T10:00:10Z",
+                        "sandboxId": "sbx1",
+                        "sandboxExecutionId": "x",
+                        "sandboxTemplateId": "t",
+                        "sandboxBuildId": "b",
+                        "sandboxTeamId": "00000000-0000-4000-8000-000000000000",
+                        "eventData": {
+                            "execution": {
+                                "started_at": "2026-12-25T10:00:00Z",
+                                "vcpu_count": 2,
+                                "memory_mb": 1024,
+                                "execution_time": 86410000
+                            }
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.origin}}/events/sandboxes/sbx1?orderAsc=true&limit=100&offset=0&types=sandbox.lifecycle.created&types=sandbox.lifecycle.resumed&types=sandbox.lifecycle.paused&types=sandbox.lifecycle.killed"
+            },
+            "res": {
+                "status": 200,
+                "body": []
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.origin}}/sandboxes/sbx1"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "sandboxID": "sbx1",
+                    "state": "paused",
+                    "cpuCount": 2,
+                    "memoryMB": 1024,
+                    "startedAt": "2026-10-25T10:00:00Z"
+                }
+            }
+        }
+    ]
+}

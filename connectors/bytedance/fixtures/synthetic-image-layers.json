@@ -1,0 +1,60 @@
+{
+    "name": "synthetic-image-layers",
+    "description": "SYNTHETIC layer decomposition chain from the documented response: a 2K base image (z_index 0) and two layers, one at each size tier.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "https://ark.ap-southeast.bytepluses.com/api/v3/images/generations"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "model": "seedream",
+                    "created": 1798000000,
+                    "data": [
+                        {
+                            "url": "https://ark-content.example.com/i.png",
+                            "size": "2048x2048",
+                            "z_index": 0,
+                            "name": "base"
+                        },
+                        {
+                            "url": "https://ark-content.example.com/i.png",
+                            "size": "1024x1024",
+                            "z_index": 1,
+                            "name": "title",
+                            "description": "headline text",
+                            "bounding_box": {
+                                "absolute": [
+                                    0,
+                                    0,
+                                    512,
+                                    512
+                                ],
+                                "normalized": [
+                                    0,
+                                    0,
+                                    250,
+                                    250
+                                ]
+                            }
+                        },
+                        {
+                            "url": "https://ark-content.example.com/i.png",
+                            "size": "2368x1776",
+                            "z_index": 2,
+                            "name": "product"
+                        }
+                    ],
+                    "usage": {
+                        "generated_images": 3,
+                        "input_images": 1,
+                        "output_tokens": 36904,
+                        "total_tokens": 36904
+                    }
+                }
+            }
+        }
+    ]
+}

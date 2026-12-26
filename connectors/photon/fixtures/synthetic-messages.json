@@ -1,0 +1,44 @@
+{
+    "name": "synthetic-messages",
+    "description": "SYNTHETIC inbox read: the request goes to the caller's own project and nowhere else.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.photon.codes/v1/projects/pho_prj_00000000000000000000000001/messages?direction=received&pageSize=2"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "items": [
+                        {
+                            "id": "pho_msg_00000000000000000000000001",
+                            "projectId": "pho_prj_00000000000000000000000001",
+                            "platform": "imessage",
+                            "status": "received",
+                            "content": {
+                                "type": "text",
+                                "format": "plain",
+                                "text": "Hi"
+                            },
+                            "sentBy": {
+                                "id": "pho_usr_00000000000000000000000001",
+                                "handle": "+14155550123",
+                                "kind": "human"
+                            },
+                            "receivedBy": {
+                                "id": "pho_usr_00000000000000000000000002",
+                                "kind": "agent"
+                            },
+                            "space": {
+                                "id": "pho_spc_00000000000000000000000001",
+                                "kind": "direct"
+                            },
+                            "createdAt": "2026-12-25T10:00:00Z"
+                        }
+                    ]
+                }
+            }
+        }
+    ]
+}

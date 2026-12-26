@@ -1,0 +1,19 @@
+{
+    "name": "synthetic-transcript-srt",
+    "description": "SYNTHETIC - not recorded (no key held, 2026-12-25). GET /episodes/{episode}/transcript/download answers a text file, not JSON.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://podscan.fm/api/v1/episodes/ep_1/transcript/download?format=srt"
+            },
+            "res": {
+                "status": 200,
+                "headers": {
+                    "content-type": "text/plain; charset=UTF-8"
+                },
+                "body": "1\n00:00:00,000 --> 00:00:02,000\nWelcome back.\n"
+            }
+        }
+    ]
+}

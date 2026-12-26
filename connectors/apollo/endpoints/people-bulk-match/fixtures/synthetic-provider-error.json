@@ -1,0 +1,19 @@
+{
+    "name": "synthetic-provider-error",
+    "description": "SYNTHETIC — not recorded. 403 API_INACCESSIBLE error when an unscoped Apollo API key calls people/bulk_match.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "https://api.apollo.io/api/v1/people/bulk_match"
+            },
+            "res": {
+                "status": 403,
+                "body": {
+                    "error": "people/bulk_match is not accessible with this api_key",
+                    "error_code": "API_INACCESSIBLE"
+                }
+            }
+        }
+    ]
+}

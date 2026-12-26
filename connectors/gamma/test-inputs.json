@@ -1,0 +1,25 @@
+{
+    "v1.0/agent/generations": {
+        "prompt": "Turn this update into a board deck.\n\n# Q3\nRevenue up 12%",
+        "numCards": 10,
+        "exportAs": "pptx"
+    },
+    "v1.0/agent/generations/multi-page": {
+        "pages": [
+            {
+                "prompt": "Landing page for a bakery",
+                "format": "webpage"
+            },
+            {
+                "prompt": "Menu with prices"
+            }
+        ],
+        "publish": true
+    },
+    "v1.0/generations": {
+        "inputText": "# Q3\n* Revenue up 12%",
+        "textMode": "preserve",
+        "numCards": 4,
+        "exportAs": "pdf"
+    }
+}

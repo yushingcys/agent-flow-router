@@ -1,0 +1,18 @@
+{
+    "name": "synthetic-estimate-unavailable",
+    "description": "SYNTHETIC (no higgsfield key was available to record): the quote answers 503: without a price nothing is submitted. Shapes from docs.higgsfield.ai (requests, billing and each model page), 2026-12-25; ids and urls are placeholders.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{estimate.url}}"
+            },
+            "res": {
+                "status": 503,
+                "body": {
+                    "detail": "Service unavailable"
+                }
+            }
+        }
+    ]
+}

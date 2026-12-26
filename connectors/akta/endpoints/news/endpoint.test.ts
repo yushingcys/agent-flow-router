@@ -15,7 +15,7 @@ Deno.test("akta: usage fn provenance — OWN evidence vs provider vs synthesized
     const ids = Object.keys(bundle.endpoints).filter((id) =>
         id.startsWith("akta#")
     );
-    assertEquals(ids.length, 20);
+    assertEquals(ids.length, 27);
     const first = bundle.endpoints[ids[0]];
     // D27 subclassing: evidence resolves endpoint ?? provider, so the
     // docs that declare NO evidence of their own - the delivered-count
@@ -30,10 +30,17 @@ Deno.test("akta: usage fn provenance — OWN evidence vs provider vs synthesized
     );
     assertEquals(sharedEvidence.sort(), [
         "akta#v1/company/enrichment/concise",
+        "akta#v1/company/enrichment/firmographic/{company}",
+        "akta#v1/company/enrichment/funding_detail/{company}",
+        "akta#v1/company/enrichment/location/{company}",
         "akta#v1/company/enrichment/logo/{company}",
+        "akta#v1/company/enrichment/management_profile/{company}",
+        "akta#v1/company/enrichment/mna_and_investment/{company}",
         "akta#v1/company/enrichment/partnerships/{company}",
         "akta#v1/company/enrichment/peers/{company}",
+        "akta#v1/company/enrichment/product_offering/{company}",
         "akta#v1/company/enrichment/swot/{company}",
+        "akta#v1/company/enrichment/technology/{company}",
         "akta#v1/company/headcount-trends",
         "akta#v1/company/search",
         "akta#v1/company/website-traffic",
@@ -56,10 +63,17 @@ Deno.test("akta: usage fn provenance — OWN evidence vs provider vs synthesized
         ).sort(),
         [
             "akta#v1/company/enrichment/concise",
+            "akta#v1/company/enrichment/firmographic/{company}",
+            "akta#v1/company/enrichment/funding_detail/{company}",
+            "akta#v1/company/enrichment/location/{company}",
             "akta#v1/company/enrichment/logo/{company}",
+            "akta#v1/company/enrichment/management_profile/{company}",
+            "akta#v1/company/enrichment/mna_and_investment/{company}",
             "akta#v1/company/enrichment/partnerships/{company}",
             "akta#v1/company/enrichment/peers/{company}",
+            "akta#v1/company/enrichment/product_offering/{company}",
             "akta#v1/company/enrichment/swot/{company}",
+            "akta#v1/company/enrichment/technology/{company}",
             "akta#v1/company/headcount-trends",
             "akta#v1/company/search",
             "akta#v1/company/website-traffic",

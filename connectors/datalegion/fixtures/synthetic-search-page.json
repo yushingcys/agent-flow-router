@@ -1,0 +1,35 @@
+{
+    "name": "synthetic-search-page",
+    "description": "SYNTHETIC page for every datalegion search and discover doc, from the documented PersonSearchResponse shape `{matches, total, next_cursor}` (company pages carry `company` instead of `person`): two records returned = two credits, whatever `total` says.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "matches": [
+                        {
+                            "person": {
+                                "legion_id": "fdd85569-f0f0-53a9-bc60-089507193c28",
+                                "full_name": "jane doe",
+                                "job_title": "vp of sales"
+                            }
+                        },
+                        {
+                            "person": {
+                                "legion_id": "0b1f5c3e-6f0e-5c51-9a43-2d8f6d1f7f10",
+                                "full_name": "john roe",
+                                "job_title": "head of sales"
+                            }
+                        }
+                    ],
+                    "total": 8492,
+                    "next_cursor": "k3Vb9xQp2LmZr7Ta"
+                }
+            }
+        }
+    ]
+}

@@ -1,0 +1,69 @@
+{
+    "name": "synthetic-case-ok",
+    "description": "SYNTHETIC - not recorded. Shape from the vendor OpenAPI (api.vaquill.ai/external/openapi.json, 2026-12-25), trimmed; people, parties and texts are placeholders. GET /us/cases/{case_id}.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.vaquill.ai/api/v1/us/cases/USCASE_1C4EE9310C9D69E89F2E"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "case": {
+                        "caseId": "USCASE_1C4EE9310C9D69E89F2E",
+                        "caseName": "Sample v. Example",
+                        "caseNameShort": "Sample",
+                        "caseNameFull": null,
+                        "docketNumber": "70-18",
+                        "court": {
+                            "courtId": "US_FED_SCOTUS",
+                            "name": "Supreme Court of the United States",
+                            "shortName": "SCOTUS",
+                            "level": "supreme",
+                            "stateCode": null
+                        },
+                        "decisionDate": "1973-01-22",
+                        "decisionDatePrecision": "day",
+                        "publicationStatus": "published",
+                        "citations": [
+                            "410 U.S. 113"
+                        ],
+                        "sourceUrl": null,
+                        "citedByCount": 12,
+                        "outcome": null,
+                        "leadOpinionId": "USOP_E4BDE4235B8044C01030",
+                        "status": null,
+                        "judgesText": null,
+                        "disposition": "Affirmed",
+                        "citationDetails": [
+                            {
+                                "volume": "410",
+                                "reporter": "U.S.",
+                                "page": "113",
+                                "citation": "410 U.S. 113",
+                                "type": "federal"
+                            }
+                        ],
+                        "opinions": [
+                            {
+                                "opinionId": "USOP_E4BDE4235B8044C01030",
+                                "ordinal": 1,
+                                "kind": "lead",
+                                "isPerCuriam": false,
+                                "authorName": "Sample Justice",
+                                "textFromOcr": false
+                            }
+                        ],
+                        "panel": [],
+                        "qualityFlags": [],
+                        "docketId": "USDKT_B265930582E0349C601B"
+                    },
+                    "dataVersion": null,
+                    "creditsConsumed": 1,
+                    "processingTimeMs": 12.5
+                }
+            }
+        }
+    ]
+}

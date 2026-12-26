@@ -1,0 +1,67 @@
+{
+    "name": "synthetic-snapchat-profile",
+    "description": "SYNTHETIC happy chain for scrapecreators#v1/snapchat/profile (1 credit): the documented example, scrubbed and trimmed.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.url}}?handle=example"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "success": true,
+                    "credits_remaining": 24000,
+                    "credits_charged": 1,
+                    "userProfile": {
+                        "username": "example username",
+                        "title": "example title",
+                        "snapcodeImageUrl": null,
+                        "categoryStringId": null,
+                        "subcategoryStringId": null,
+                        "bio": "example bio",
+                        "websiteUrl": "",
+                        "profilePictureUrl": "https://example.com/profilePictureUrl"
+                    },
+                    "story": null,
+                    "curatedHighlights": [
+                        {
+                            "storyType": null,
+                            "snapList": [
+                                {
+                                    "snapIndex": 100,
+                                    "snapId": {
+                                        "value": "example value"
+                                    },
+                                    "snapMediaType": 100,
+                                    "snapUrls": {
+                                        "mediaUrl": "https://example.com/mediaUrl",
+                                        "mediaPreviewUrl": null,
+                                        "overlayUrl": null,
+                                        "attachmentUrl": null
+                                    },
+                                    "isSponsored": null,
+                                    "timestampInSec": null,
+                                    "snapTitle": null,
+                                    "snapSubtitles": null
+                                }
+                            ],
+                            "storyId": null,
+                            "storyTitle": {
+                                "value": "example value"
+                            },
+                            "thumbnailUrl": {
+                                "value": "https://example.com/value"
+                            },
+                            "storySubtitle": null,
+                            "storyShareId": null,
+                            "canonicalUrlSuffix": null
+                        }
+                    ],
+                    "spotlightHighlights": [],
+                    "spotlightStoryMetadata": []
+                }
+            }
+        }
+    ]
+}

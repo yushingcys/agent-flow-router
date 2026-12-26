@@ -1,0 +1,66 @@
+{
+    "name": "synthetic-pinterest-search",
+    "description": "SYNTHETIC happy chain for scrapecreators#v1/pinterest/search (1 credit): the documented example, scrubbed and trimmed.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.url}}?query=example"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "success": true,
+                    "credits_remaining": 24000,
+                    "credits_charged": 1,
+                    "pins": [
+                        {
+                            "id": "1234567890",
+                            "url": "https://example.com/url",
+                            "description": "example description",
+                            "created_at": "example created_at",
+                            "pinner": {
+                                "node_id": "example node_id",
+                                "full_name": "example full_name",
+                                "is_ads_only_profile": false,
+                                "username": "example username",
+                                "image_medium_url": "https://example.com/image_medium_url",
+                                "is_primary_website_verified": false,
+                                "follower_count": 100,
+                                "ads_only_profile_site": null
+                            },
+                            "images": {
+                                "170x": {
+                                    "width": 100,
+                                    "height": 100,
+                                    "url": "https://example.com/url"
+                                },
+                                "236x": {
+                                    "width": 100,
+                                    "height": 100,
+                                    "url": "https://example.com/url"
+                                },
+                                "474x": {
+                                    "width": 100,
+                                    "height": 100,
+                                    "url": "https://example.com/url"
+                                },
+                                "736x": {
+                                    "width": 100,
+                                    "height": 100,
+                                    "url": "https://example.com/url"
+                                },
+                                "orig": {
+                                    "width": 100,
+                                    "height": 100,
+                                    "url": "https://example.com/url"
+                                }
+                            }
+                        }
+                    ],
+                    "cursor": "example cursor"
+                }
+            }
+        }
+    ]
+}

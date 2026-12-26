@@ -1,0 +1,56 @@
+{
+    "fal-ai/flux-pro/v1.1-ultra": {
+        "prompt": "a lighthouse at dusk",
+        "num_images": 2,
+        "raw": true
+    },
+    "fal-ai/flux-pro/kontext": {
+        "prompt": "make the car red",
+        "image_url": "https://example.test/photo.jpg"
+    },
+    "fal-ai/flux-pro/kontext/max": {
+        "prompt": "make the car red",
+        "image_url": "https://example.test/photo.jpg"
+    },
+    "fal-ai/flux-pro/kontext/multi": {
+        "prompt": "put the mug on the desk",
+        "image_urls": [
+            "https://example.test/photo.jpg",
+            "https://example.test/desk.jpg"
+        ]
+    },
+    "fal-ai/flux-pro/kontext/max/multi": {
+        "prompt": "put the mug on the desk",
+        "image_urls": [
+            "https://example.test/photo.jpg",
+            "https://example.test/desk.jpg"
+        ]
+    },
+    "fal-ai/flux-pro/kontext/text-to-image": {
+        "prompt": "a red car",
+        "aspect_ratio": "16:9"
+    },
+    "fal-ai/flux-pro/kontext/max/text-to-image": {
+        "prompt": "a red car"
+    },
+    "fal-ai/flux-kontext/dev": {
+        "prompt": "make it winter",
+        "image_url": "https://example.test/photo.jpg"
+    },
+    "fal-ai/birefnet/v2": {
+        "image_url": "https://example.test/photo.jpg",
+        "model": "Portrait"
+    },
+    "fal-ai/clarity-upscaler": {
+        "image_url": "https://example.test/photo.jpg"
+    },
+    "fal-ai/aura-sr": {
+        "image_url": "https://example.test/photo.jpg",
+        "overlapping_tiles": true
+    },
+    "fal-ai/mmaudio-v2": {
+        "video_url": "https://example.test/clip.mp4",
+        "prompt": "rain on a tin roof",
+        "duration": 5
+    }
+}

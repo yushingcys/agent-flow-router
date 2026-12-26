@@ -1,0 +1,35 @@
+{
+    "name": "synthetic-foreign-run-events",
+    "description": "SYNTHETIC events request naming a run of another session: the run read shows it, and the events are never fetched.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.browser-use.com/api/v4/runs/run9"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "id": "run9",
+                    "task": "Get the title",
+                    "title": null,
+                    "model": "bu-4.0",
+                    "contextLimit": 200000,
+                    "status": "completed",
+                    "result": "Example Domain",
+                    "output": {
+                        "title": "Example Domain"
+                    },
+                    "error": null,
+                    "sessionId": "ses-other",
+                    "workspaceId": "wsp1",
+                    "totalInputTokens": 100,
+                    "totalOutputTokens": 20,
+                    "totalCostUsd": "0.042000",
+                    "createdAt": "2026-12-25T10:00:00Z",
+                    "updatedAt": "2026-12-25T10:02:00Z"
+                }
+            }
+        }
+    ]
+}

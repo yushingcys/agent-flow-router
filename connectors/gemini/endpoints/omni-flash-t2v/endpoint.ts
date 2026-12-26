@@ -3,6 +3,7 @@ import { z } from "zod";
 import {
     estimateOmni,
     evidenceOmni,
+    omniNotes,
     pollOmni,
     startOmni,
     tokenModel,
@@ -23,6 +24,7 @@ export default defineEndpoint({
             "multi-shot storyboards, on-screen text, and " +
             "single-continuous-shot prompting, at 360p to 4k in 16:9 or " +
             "9:16.",
+        notes: omniNotes,
     },
     request: { method: "POST", path: "/v1beta/interactions" },
     input: {

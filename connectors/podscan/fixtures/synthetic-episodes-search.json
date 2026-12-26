@@ -1,0 +1,67 @@
+{
+    "name": "synthetic-episodes-search",
+    "description": "SYNTHETIC - not recorded (no key held, 2026-12-25). Shape from the vendor's OpenAPI response schema for GET /episodes/search; values are placeholders.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://podscan.fm/api/v1/episodes/search?query=%22solar+energy%22&has_guests=true&per_page=2"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "episodes": [
+                        {
+                            "episode_fully_processed": true,
+                            "episode_analysis_status": "done",
+                            "episode_id": "ep_a1",
+                            "episode_guid": "5f0c-1",
+                            "episode_guid_is_uuid": false,
+                            "episode_title": "Panels on every roof",
+                            "episode_title_display": "Panels on every roof",
+                            "episode_url": "https://show.example/1",
+                            "episode_audio_url": "https://show.example/1.mp3",
+                            "audio_removed": false,
+                            "audio_removed_since": null,
+                            "episode_duration": 1860,
+                            "episode_has_guests": true,
+                            "episode_has_sponsors": true,
+                            "episode_word_count": 9,
+                            "posted_at": "2026-12-01T06:00:00+00:00",
+                            "episode_transcript": "[00:00:00 --> 00:00:04] Solar energy is having a moment.",
+                            "podcast": {
+                                "podcast_id": "pd_b2",
+                                "podcast_name": "Grid Talk",
+                                "podcast_url": "https://show.example"
+                            },
+                            "metadata": {
+                                "hosts": [
+                                    {
+                                        "host_name": "Jane Doe"
+                                    }
+                                ]
+                            },
+                            "topics": [
+                                {
+                                    "topic_id": "tp_c3",
+                                    "topic_name": "solar energy"
+                                }
+                            ],
+                            "companies": [],
+                            "sponsor_segments": null,
+                            "listener_engagement": null
+                        }
+                    ],
+                    "pagination": {
+                        "total": 1,
+                        "per_page": 2,
+                        "current_page": 1,
+                        "last_page": 1,
+                        "from": 1,
+                        "to": 1
+                    }
+                }
+            }
+        }
+    ]
+}

@@ -1,0 +1,65 @@
+{
+    "name": "synthetic-run-code",
+    "description": "SYNTHETIC throwaway run from the documented create reply and the open source Code Interpreter server's line format: create, execute on port 49999, delete 6 s later by the vendor's Date headers.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "https://api.e2b.app/v2/sandboxes",
+                "body": {
+                    "templateID": "code-interpreter-v1",
+                    "timeout": 60,
+                    "allow_internet_access": true,
+                    "network": {
+                        "allowPublicTraffic": false
+                    }
+                }
+            },
+            "res": {
+                "status": 201,
+                "headers": {
+                    "date": "Fri, 25 Dec 2026 23:59:57 GMT"
+                },
+                "body": {
+                    "templateID": "nlhz8vlwyupq845jsdg9",
+                    "sandboxID": "sbx1",
+                    "clientID": "6532622b",
+                    "alias": "code-interpreter-v1",
+                    "envdVersion": "0.12.0",
+                    "envdAccessToken": "envd-token",
+                    "trafficAccessToken": "traffic-token",
+                    "domain": null,
+                    "cpuCount": 2,
+                    "memoryMB": 1024
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "POST",
+                "url": "https://49999-sbx1.e2b.app/execute",
+                "body": {
+                    "code": "print('loading'); print('done'); 42",
+                    "language": "python"
+                }
+            },
+            "res": {
+                "status": 200,
+                "body": "{\"type\": \"number_of_executions\", \"execution_count\": 1}\n{\"type\": \"stdout\", \"text\": \"loading\\n\", \"timestamp\": null}\n{\"type\": \"stdout\", \"text\": \"done\\n\", \"timestamp\": null}\n{\"type\": \"result\", \"text\": \"42\", \"html\": null, \"png\": null, \"is_main_result\": true}\n{\"type\": \"end_of_execution\"}\n"
+            }
+        },
+        {
+            "req": {
+                "method": "DELETE",
+                "url": "https://api.e2b.app/sandboxes/sbx1"
+            },
+            "res": {
+                "status": 204,
+                "headers": {
+                    "date": "Sat, 26 Dec 2026 00:00:03 GMT"
+                },
+                "body": null
+            }
+        }
+    ]
+}

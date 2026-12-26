@@ -1,0 +1,47 @@
+{
+    "name": "synthetic-typing",
+    "description": "SYNTHETIC typing indicator: a message send with typing content.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "https://api.photon.codes/v1/projects/pho_prj_00000000000000000000000001/messages",
+                "body": {
+                    "spaceId": "pho_spc_1",
+                    "senderId": "pho_usr_2",
+                    "content": {
+                        "type": "typing",
+                        "active": true
+                    }
+                }
+            },
+            "res": {
+                "status": 201,
+                "body": {
+                    "id": "pho_msg_00000000000000000000000001",
+                    "projectId": "pho_prj_00000000000000000000000001",
+                    "platform": "imessage",
+                    "status": "received",
+                    "content": {
+                        "type": "typing",
+                        "active": true
+                    },
+                    "sentBy": {
+                        "id": "pho_usr_00000000000000000000000001",
+                        "handle": "+14155550123",
+                        "kind": "human"
+                    },
+                    "receivedBy": {
+                        "id": "pho_usr_00000000000000000000000002",
+                        "kind": "agent"
+                    },
+                    "space": {
+                        "id": "pho_spc_00000000000000000000000001",
+                        "kind": "direct"
+                    },
+                    "createdAt": "2026-12-25T10:00:00Z"
+                }
+            }
+        }
+    ]
+}

@@ -1,0 +1,40 @@
+{
+    "name": "synthetic-bilibili-huahuo-creators",
+    "description": "SYNTHETIC happy chain for tikhub#api/v1/bilibili/huahuo/search_upper (Bilibili Huahuo). TikHub envelope from the OpenAPI ResponseModel (api.tikhub.io/openapi.json, 2026-12-25); `data` fields from the endpoint's documented return values, values invented. Replace via `deno task record` when TIKHUB_API_KEY exists.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "code": 200,
+                    "request_id": "00000000-0000-4000-8000-000000000001",
+                    "message": "Request successful. This request will incur a charge.",
+                    "message_zh": "请求成功，本次请求将被计费。",
+                    "time": "2026-12-25 01:00:00",
+                    "time_stamp": 1798189200,
+                    "time_zone": "America/Los_Angeles",
+                    "docs": "https://api.tikhub.io/docs",
+                    "router": "/api/v1/bilibili/huahuo/search_upper",
+                    "params": {},
+                    "data": {
+                        "page": 1,
+                        "total_count": 1,
+                        "data": [
+                            {
+                                "upper_mid": 1234567890,
+                                "nickname": "示例UP主",
+                                "fans_num": 120000,
+                                "play_median": 52000,
+                                "interactive_rate": 0.08
+                            }
+                        ]
+                    }
+                }
+            }
+        }
+    ]
+}

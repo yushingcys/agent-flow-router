@@ -1,0 +1,86 @@
+{
+    "name": "synthetic-agent-follow-up",
+    "description": "SYNTHETIC follow-up in an owned session that has spent 0.05: the session budget sent is 0.05 plus the caller's 1. The run then fails out of OUR credits, whose text must not be relayed.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.browser-use.com/api/v4/sessions/ses1/cost"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "sessionId": "ses1",
+                    "numRuns": 1,
+                    "llmCostUsd": "0.040000",
+                    "searchCostUsd": "0.010000",
+                    "browserCostUsd": "0.002000",
+                    "proxyCostUsd": "0.100000",
+                    "proxyUsedMb": "20",
+                    "totalCostUsd": "0.152000"
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "POST",
+                "url": "https://api.browser-use.com/api/v4/runs",
+                "body": {
+                    "task": "And now?",
+                    "sessionId": "ses1",
+                    "maxCostUsd": 1.05
+                }
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "id": "run2",
+                    "status": "queued",
+                    "model": "bu-4.0",
+                    "sessionId": "ses1",
+                    "workspaceId": "wsp1",
+                    "eventsUrl": "https://api.browser-use.com/api/v4/runs/run2/events"
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.browser-use.com/api/v4/runs/run2/status"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "status": "failed"
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.browser-use.com/api/v4/runs/run2"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "id": "run2",
+                    "task": "Get the title",
+                    "title": null,
+                    "model": "bu-4.0",
+                    "contextLimit": 200000,
+                    "status": "failed",
+                    "result": null,
+                    "output": null,
+                    "error": "Out of credits. Buy credits: https://cloud.browser-use.com/billing",
+                    "sessionId": "ses1",
+                    "workspaceId": "wsp1",
+                    "totalInputTokens": 100,
+                    "totalOutputTokens": 20,
+                    "totalCostUsd": "0.010000",
+                    "createdAt": "2026-12-25T10:00:00Z",
+                    "updatedAt": "2026-12-25T10:02:00Z"
+                }
+            }
+        }
+    ]
+}

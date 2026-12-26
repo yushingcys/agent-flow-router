@@ -1,0 +1,58 @@
+{
+    "name": "synthetic-row-blocks",
+    "description": "SYNTHETIC EveryInfra 200 of an action priced per block of rows: limit 25 on blocks of 10 is `units: 3`. Shapes from the vendor's OpenAPI SocialResponse, values invented. ",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "id": "req_synthetic0001",
+                    "platform": "douyin",
+                    "action": "search",
+                    "count": 2,
+                    "results": [
+                        {
+                            "id": "7717165131847018737",
+                            "url": "https://www.douyin.com/video/7717165131847018737",
+                            "text": "城市骑行",
+                            "like_count": 3616,
+                            "platform": "douyin"
+                        },
+                        {
+                            "id": "7717165131847018738",
+                            "url": "https://www.douyin.com/video/7717165131847018738",
+                            "text": "夜骑",
+                            "like_count": 12,
+                            "platform": "douyin"
+                        }
+                    ],
+                    "next_page_token": "synthetic-token-2",
+                    "pagination": {
+                        "page": 1,
+                        "has_more": true,
+                        "stop_reason": null
+                    },
+                    "billing": {
+                        "charged": true,
+                        "credits": 1800,
+                        "cny": 0.16722,
+                        "list_price_credits": 1800,
+                        "charged_usd": 0.025,
+                        "balance_after_usd": 9.5,
+                        "tier_credits": 600,
+                        "units": 3,
+                        "rows_per_unit": 10
+                    },
+                    "quota": {
+                        "remaining_cny": 63.5,
+                        "remaining_credits": 684000
+                    }
+                }
+            }
+        }
+    ]
+}
