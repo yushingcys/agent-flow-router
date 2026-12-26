@@ -1,0 +1,46 @@
+{
+    "name": "synthetic-happy",
+    "description": "SYNTHETIC - not recorded (no Litescrape key held, 2026-12-25): the shape follows the OpenAPI response of https://litescrape.com/docs/facebook-company-ads; values are placeholders. Replace via `deno task record`. A 200 carrying a result group (ads): 1 Litescrape credit, RESULT 1.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.litescrape.com/api/facebook/company-ads?page_id=15087023444&country=US"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "search_metadata": {
+                        "status": "Success"
+                    },
+                    "search_parameters": {
+                        "page_id": "15087023444",
+                        "country": "US"
+                    },
+                    "ads": [
+                        {
+                            "ad_id": "example ad id",
+                            "url": "https://example.com/url",
+                            "page_id": "example page id",
+                            "page_url": "https://example.com/page_url",
+                            "page_name": "example page name",
+                            "page_likes": 1,
+                            "page_categories": [
+                                "example page categories"
+                            ],
+                            "page_deleted": false,
+                            "active": true,
+                            "start_date": 1,
+                            "end_date": 1,
+                            "platforms": [
+                                "example platforms"
+                            ]
+                        }
+                    ],
+                    "billed": true,
+                    "submit_feedback_for_this_response_here": "https://api.litescrape.com/api/feedback/example-not-a-valid-token"
+                }
+            }
+        }
+    ]
+}

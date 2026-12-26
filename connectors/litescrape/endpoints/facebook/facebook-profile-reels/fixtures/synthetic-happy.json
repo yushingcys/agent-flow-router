@@ -1,0 +1,41 @@
+{
+    "name": "synthetic-happy",
+    "description": "SYNTHETIC - not recorded (no Litescrape key held, 2026-12-25): the shape follows the OpenAPI response of https://litescrape.com/docs/facebook-profile-reels; values are placeholders. Replace via `deno task record`. A 200 carrying a result group (reels): 1 Litescrape credit, RESULT 1.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.litescrape.com/api/facebook/profile-reels?handle=NASA"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "search_metadata": {
+                        "status": "Success"
+                    },
+                    "search_parameters": {
+                        "handle": "NASA"
+                    },
+                    "reels": [
+                        {
+                            "id": "example id",
+                            "url": "https://example.com/url",
+                            "text": "example text",
+                            "thumbnail_url": null,
+                            "duration_ms": 1,
+                            "author": "example author",
+                            "play_count_text": "example play count text",
+                            "story_id": "example story id",
+                            "post_id": "example post id",
+                            "feedback_id": "example feedback id",
+                            "creation_time": 1,
+                            "is_paid_partnership": null
+                        }
+                    ],
+                    "billed": true,
+                    "submit_feedback_for_this_response_here": "https://api.litescrape.com/api/feedback/example-not-a-valid-token"
+                }
+            }
+        }
+    ]
+}

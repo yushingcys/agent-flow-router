@@ -1,0 +1,26 @@
+{
+    "name": "synthetic-happy",
+    "description": "SYNTHETIC - not recorded (no Litescrape key held, 2026-12-25): the shape follows the OpenAPI response of https://litescrape.com/docs/facebook-post-transcript; values are placeholders. Replace via `deno task record`. A 200 carrying a result group (transcript): 1 Litescrape credit, RESULT 1.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.litescrape.com/api/facebook/post-transcript?url=https%3A%2F%2Fwww.facebook.com%2Freel%2F1650217886488660%2F"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "search_metadata": {
+                        "status": "Success"
+                    },
+                    "search_parameters": {
+                        "url": "https://www.facebook.com/reel/1650217886488660/"
+                    },
+                    "transcript": "example transcript",
+                    "billed": true,
+                    "submit_feedback_for_this_response_here": "https://api.litescrape.com/api/feedback/example-not-a-valid-token"
+                }
+            }
+        }
+    ]
+}

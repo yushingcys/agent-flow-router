@@ -1,0 +1,39 @@
+{
+    "name": "synthetic-happy",
+    "description": "SYNTHETIC - not recorded (no Litescrape key held, 2026-12-25): the shape follows the OpenAPI response of https://litescrape.com/docs/homedepot-product; values are placeholders. Replace via `deno task record`. A 200 carrying a result group (product): 1 Litescrape credit, RESULT 1.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.litescrape.com/api/homedepot/product?url=https%3A%2F%2Fwww.homedepot.com%2Fp%2FDEWALT-20V-MAX-Cordless-Drill-DCD771C2%2F204279858"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "search_metadata": {
+                        "status": "Success"
+                    },
+                    "search_parameters": {
+                        "url": "https://www.homedepot.com/p/DEWALT-20V-MAX-Cordless-Drill-DCD771C2/204279858"
+                    },
+                    "product": {
+                        "product_id": "example product id",
+                        "title": "example title",
+                        "url": "https://example.com/url",
+                        "brand": "example brand",
+                        "image": "https://example.com/image",
+                        "images": [
+                            "https://example.com/images"
+                        ],
+                        "price": {
+                            "amount": 1.5,
+                            "currency": "example currency"
+                        }
+                    },
+                    "billed": true,
+                    "submit_feedback_for_this_response_here": "https://api.litescrape.com/api/feedback/example-not-a-valid-token"
+                }
+            }
+        }
+    ]
+}

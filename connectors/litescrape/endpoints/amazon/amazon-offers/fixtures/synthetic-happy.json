@@ -1,0 +1,55 @@
+{
+    "name": "synthetic-happy",
+    "description": "SYNTHETIC - not recorded (no Litescrape key held, 2026-12-25): the shape follows the OpenAPI response of https://litescrape.com/docs/amazon-offers; values are placeholders. Replace via `deno task record`. A 200 carrying a result group (featured_offer, offers): 1 Litescrape credit, RESULT 1.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.litescrape.com/api/amazon/offers?asin=B00FLYWNYQ"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "search_metadata": {
+                        "status": "Success"
+                    },
+                    "search_parameters": {
+                        "asin": "B00FLYWNYQ"
+                    },
+                    "featured_offer": {
+                        "condition": "example condition",
+                        "price": "example price",
+                        "seller_name": "example seller name",
+                        "seller_id": null,
+                        "seller_rating": null,
+                        "seller_ratings": null,
+                        "seller_feedback_percent": null,
+                        "ships_from": "example ships from",
+                        "delivery": "example delivery",
+                        "fulfilled_by_amazon": true,
+                        "prime": null,
+                        "free_delivery": true
+                    },
+                    "offers": [
+                        {
+                            "condition": "example condition",
+                            "price": "example price",
+                            "seller_name": "example seller name",
+                            "seller_id": null,
+                            "seller_rating": null,
+                            "seller_ratings": null,
+                            "seller_feedback_percent": null,
+                            "ships_from": "example ships from",
+                            "delivery": "example delivery",
+                            "fulfilled_by_amazon": true,
+                            "prime": null,
+                            "free_delivery": true
+                        }
+                    ],
+                    "billed": true,
+                    "submit_feedback_for_this_response_here": "https://api.litescrape.com/api/feedback/example-not-a-valid-token"
+                }
+            }
+        }
+    ]
+}

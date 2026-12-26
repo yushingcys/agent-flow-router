@@ -1,0 +1,60 @@
+import { z } from "zod";
+
+/** GET /tiktok/trending-hashtags query (https://litescrape.com/docs/tiktok-trending-hashtags, OpenAPI read 2026-12-25).
+ *  Optionality only; the `timeout` budget is left to the engine. */
+export const zTiktokTrendingHashtagsQuery = z.object({
+    region: z.enum([
+        "US",
+        "FR",
+        "DE",
+        "IT",
+        "ES",
+        "GB",
+        "AR",
+        "AU",
+        "BR",
+        "CA",
+        "CO",
+        "EG",
+        "ID",
+        "IL",
+        "JP",
+        "KR",
+        "MY",
+        "MX",
+        "PH",
+        "SA",
+        "SG",
+        "ZA",
+        "TW",
+        "TH",
+        "TR",
+        "AE",
+        "VN",
+    ]).describe("Market whose ranked board to read. Default 'US'.").optional(),
+    period: z.enum(["7", "30", "90"]).describe(
+        "Number of days in the ranking window. Default '7'.",
+    ).optional(),
+    industry: z.enum([
+        "apparel_accessories",
+        "baby_kids_maternity",
+        "beauty_personal_care",
+        "education",
+        "food_beverage",
+        "games",
+        "health",
+        "home_improvement",
+        "household_products",
+        "news_entertainment",
+        "pets",
+        "sports_outdoor",
+        "tech_electronics",
+        "travel",
+        "vehicle_transportation",
+    ]).describe(
+        "Filter by a Creative Center industry. Omit for the market-wide board.",
+    ).optional(),
+    limit: z.number().int().min(1).max(100).describe(
+        "Maximum hashtags. The public board currently shows three. Default 3.",
+    ).optional(),
+}).strict();

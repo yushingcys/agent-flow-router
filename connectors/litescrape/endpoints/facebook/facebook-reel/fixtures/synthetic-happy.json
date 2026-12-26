@@ -1,0 +1,58 @@
+{
+    "name": "synthetic-happy",
+    "description": "SYNTHETIC - not recorded (no Litescrape key held, 2026-12-25): the shape follows the OpenAPI response of https://litescrape.com/docs/facebook-reel; values are placeholders. Replace via `deno task record`. A 200 carrying a result group (reel): 1 Litescrape credit, RESULT 1.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.litescrape.com/api/facebook/reel?url=https%3A%2F%2Fwww.facebook.com%2Freel%2F1380134307388381%2F"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "search_metadata": {
+                        "status": "Success"
+                    },
+                    "search_parameters": {
+                        "url": "https://www.facebook.com/reel/1380134307388381/"
+                    },
+                    "reel": {
+                        "video_id": "example video id",
+                        "url": "https://example.com/url",
+                        "post": {
+                            "post_id": "example post id",
+                            "text": "example text",
+                            "creation_time": 1,
+                            "authors": [
+                                {
+                                    "id": "example id",
+                                    "name": "example name",
+                                    "url": "https://example.com/url"
+                                }
+                            ],
+                            "media": [
+                                {
+                                    "id": "example id",
+                                    "type": "example type"
+                                }
+                            ],
+                            "engagement": {
+                                "total_comment_count": 1
+                            }
+                        },
+                        "duration_ms": 1,
+                        "video_urls": {
+                            "browser_native_hd_url": "https://example.com/browser_native_hd_url",
+                            "browser_native_sd_url": "https://example.com/browser_native_sd_url",
+                            "dash_manifest_url": "https://example.com/dash_manifest_url"
+                        },
+                        "width": 1,
+                        "height": 1
+                    },
+                    "billed": true,
+                    "submit_feedback_for_this_response_here": "https://api.litescrape.com/api/feedback/example-not-a-valid-token"
+                }
+            }
+        }
+    ]
+}

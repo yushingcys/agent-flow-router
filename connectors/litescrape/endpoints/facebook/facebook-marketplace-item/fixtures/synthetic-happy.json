@@ -1,0 +1,44 @@
+{
+    "name": "synthetic-happy",
+    "description": "SYNTHETIC - not recorded (no Litescrape key held, 2026-12-25): the shape follows the OpenAPI response of https://litescrape.com/docs/facebook-marketplace-item; values are placeholders. Replace via `deno task record`. A 200 carrying a result group (listing): 1 Litescrape credit, RESULT 1.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.litescrape.com/api/facebook/marketplace-item?listing_id=1774138887019963"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "search_metadata": {
+                        "status": "Success"
+                    },
+                    "search_parameters": {
+                        "listing_id": "1774138887019963"
+                    },
+                    "listing": {
+                        "id": "example id",
+                        "url": "https://example.com/url",
+                        "title": "example title",
+                        "description": "example description",
+                        "price": {
+                            "amount": "example amount",
+                            "currency": "example currency",
+                            "display": "example display"
+                        },
+                        "condition": "example condition",
+                        "location": "example location",
+                        "status": "example status",
+                        "delivery_types": [
+                            "example delivery types"
+                        ],
+                        "category_id": "example category id",
+                        "created_at": 1
+                    },
+                    "billed": true,
+                    "submit_feedback_for_this_response_here": "https://api.litescrape.com/api/feedback/example-not-a-valid-token"
+                }
+            }
+        }
+    ]
+}

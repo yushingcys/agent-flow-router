@@ -1,0 +1,52 @@
+{
+    "name": "synthetic-happy",
+    "description": "SYNTHETIC - not recorded (no Litescrape key held, 2026-12-25): the shape follows the OpenAPI response of https://litescrape.com/docs/tiktok-search-users; values are placeholders. Replace via `deno task record`. A 200 carrying a result group (users): 1 Litescrape credit, RESULT 1.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.litescrape.com/api/tiktok/search-users?query=jazz+piano"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "search_metadata": {
+                        "status": "Success"
+                    },
+                    "search_parameters": {
+                        "query": "jazz piano"
+                    },
+                    "users": [
+                        {
+                            "user_info": {
+                                "uid": "example uid",
+                                "unique_id": "example unique id",
+                                "sec_uid": "example sec uid",
+                                "nickname": "example nickname",
+                                "signature": "example signature",
+                                "total_favorited": 1,
+                                "aweme_count": 1,
+                                "follower_count": 1,
+                                "following_count": 1
+                            },
+                            "items": [
+                                {
+                                    "id": "example id",
+                                    "url": "https://example.com/url",
+                                    "author": "example author",
+                                    "description": "example description",
+                                    "play_count": 1,
+                                    "width": 1,
+                                    "height": 1
+                                }
+                            ],
+                            "items_source": "example items source"
+                        }
+                    ],
+                    "billed": true,
+                    "submit_feedback_for_this_response_here": "https://api.litescrape.com/api/feedback/example-not-a-valid-token"
+                }
+            }
+        }
+    ]
+}

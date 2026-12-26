@@ -1,0 +1,42 @@
+{
+    "name": "synthetic-happy",
+    "description": "SYNTHETIC - not recorded (no Litescrape key held, 2026-12-25): the shape follows the OpenAPI response of https://litescrape.com/docs/facebook-page-reviews; values are placeholders. Replace via `deno task record`. A 200 carrying a result group (reviews): 1 Litescrape credit, RESULT 1.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.litescrape.com/api/facebook/page-reviews?url=https%3A%2F%2Fwww.facebook.com%2Fportosbakery&limit=6"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "search_metadata": {
+                        "status": "Success"
+                    },
+                    "search_parameters": {
+                        "url": "https://www.facebook.com/portosbakery",
+                        "limit": 6
+                    },
+                    "reviews": [
+                        {
+                            "post_id": "example post id",
+                            "published_at": 1,
+                            "url": null,
+                            "author": null,
+                            "author_id": null,
+                            "author_url": null,
+                            "avatar_url": null,
+                            "recommended": true,
+                            "text": null,
+                            "images": [],
+                            "like_count": null,
+                            "reaction_count": 1
+                        }
+                    ],
+                    "billed": true,
+                    "submit_feedback_for_this_response_here": "https://api.litescrape.com/api/feedback/example-not-a-valid-token"
+                }
+            }
+        }
+    ]
+}

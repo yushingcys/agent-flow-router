@@ -1,0 +1,57 @@
+{
+    "name": "synthetic-happy",
+    "description": "SYNTHETIC - not recorded (no Litescrape key held, 2026-12-25): the shape follows the OpenAPI response of https://litescrape.com/docs/tiktok-trending-hashtags; values are placeholders. Replace via `deno task record`. A 200 carrying a result group (hashtags): 1 Litescrape credit, RESULT 1.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.litescrape.com/api/tiktok/trending-hashtags?region=US&period=7&industry=education&limit=1"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "search_metadata": {
+                        "status": "Success"
+                    },
+                    "search_parameters": {
+                        "region": "US",
+                        "period": "7",
+                        "industry": "education",
+                        "limit": 1
+                    },
+                    "hashtags": [
+                        {
+                            "hashtag_id": "example hashtag id",
+                            "name": "example name",
+                            "rank": 1,
+                            "posts": 1,
+                            "views": 1,
+                            "industry_ids": [
+                                1
+                            ],
+                            "popularity": [
+                                {
+                                    "at": 1,
+                                    "value": 1
+                                }
+                            ],
+                            "top_creators": [
+                                {
+                                    "user_id": "example user id",
+                                    "handle": "example handle",
+                                    "nickname": "example nickname",
+                                    "country_code": "example country code",
+                                    "followers": 1,
+                                    "rank": 1,
+                                    "image": null
+                                }
+                            ]
+                        }
+                    ],
+                    "billed": true,
+                    "submit_feedback_for_this_response_here": "https://api.litescrape.com/api/feedback/example-not-a-valid-token"
+                }
+            }
+        }
+    ]
+}

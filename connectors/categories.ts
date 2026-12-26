@@ -839,4 +839,14 @@ export const LEAF_CATEGORIES = defineLeafCategories([
         displayName: "Presentations & Documents",
         description: "Generate slide decks, documents, and web pages.",
     },
+    {
+        id: "target",
+        displayName: "Target",
+        description: "Target data: products, prices, and availability.",
+    },
+    {
+        id: "sprouts",
+        displayName: "Sprouts",
+        description: "Sprouts data: products, prices, and availability.",
+    },
 ]);

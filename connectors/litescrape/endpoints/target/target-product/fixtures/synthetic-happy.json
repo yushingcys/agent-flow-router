@@ -1,0 +1,54 @@
+{
+    "name": "synthetic-happy",
+    "description": "SYNTHETIC - not recorded (no Litescrape key held, 2026-12-25): the shape follows the OpenAPI response of https://litescrape.com/docs/target-product; values are placeholders. Replace via `deno task record`. A 200 carrying a result group (product): 1 Litescrape credit, RESULT 1.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.litescrape.com/api/target/product?url=https%3A%2F%2Fwww.target.com%2Fp%2Fstarbucks-fall-blend-medium-roast-ground-coffee-10oz%2F-%2FA-16185604&store_id=1448"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "search_metadata": {
+                        "status": "Success"
+                    },
+                    "search_parameters": {
+                        "url": "https://www.target.com/p/starbucks-fall-blend-medium-roast-ground-coffee-10oz/-/A-16185604",
+                        "store_id": "1448"
+                    },
+                    "product": {
+                        "product_id": "example product id",
+                        "title": "example title",
+                        "url": "https://example.com/url",
+                        "brand": "example brand",
+                        "description": "example description",
+                        "image": "https://example.com/image",
+                        "images": [
+                            "https://example.com/images"
+                        ],
+                        "price": {
+                            "amount": 1.5,
+                            "currency": "example currency",
+                            "text": "example text"
+                        },
+                        "original_price": {
+                            "amount": 1.5,
+                            "currency": "example currency"
+                        },
+                        "availability": "example availability",
+                        "store_availability": {
+                            "store_id": "example store id",
+                            "status": "example status",
+                            "quantity": 1,
+                            "in_stock": false,
+                            "pickup_available": false
+                        }
+                    },
+                    "billed": true,
+                    "submit_feedback_for_this_response_here": "https://api.litescrape.com/api/feedback/example-not-a-valid-token"
+                }
+            }
+        }
+    ]
+}
