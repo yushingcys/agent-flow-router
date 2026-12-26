@@ -27,10 +27,11 @@ export default defineEndpoint({
         model: {
             kind: UsageModelKind.COMPOSITE,
             components: {
-                call: {
-                    kind: UsageModelKind.PER_CALL,
+                pages: {
+                    kind: UsageModelKind.PER_UNIT,
+                    unit: Unit.PAGE,
                     consumes: { credit: "default", amount: 0.0012 },
-                    label: "base fee",
+                    label: "pages",
                 },
                 results: {
                     kind: UsageModelKind.PER_UNIT,
@@ -41,13 +42,20 @@ export default defineEndpoint({
             },
         },
         estimate: ({ data }) => ({
-            counts: { results: Math.min(data.input.body.limit, 250) },
+            counts: {
+                pages: data.input.body.pages ?? 1,
+                results: Math.min(data.input.body.limit, 250) *
+                    (data.input.body.pages ?? 1),
+            },
         }),
         evidence: ({ data, utils }) => ({
             counts: {
+                pages: utils.json.optionalNum(data.output, "$.costUsd") === 0
+                    ? 0
+                    : (data.input.body.pages ?? 1),
                 results: Math.min(
                     utils.json.optionalNum(data.output, "$.items") ?? 0,
-                    250,
+                    250 * (data.input.body.pages ?? 1),
                 ),
             },
         }),

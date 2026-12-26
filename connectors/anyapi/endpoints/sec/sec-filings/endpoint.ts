@@ -7,9 +7,9 @@ export default defineEndpoint({
     meta: {
         displayName: "AnyAPI SEC EDGAR Filings",
         summary:
-            "List a public company's SEC EDGAR filings - form type, filing date, accession number, and document links - by ticker, company name, or CIK, with optional form-type and date filters.",
+            "List a public company's SEC EDGAR filings - form type, filing date, accession number, and document links - by ticker or company name, with optional form-type and date filters.",
         description:
-            "List a public company's SEC EDGAR filings - form type, filing date, accession number, and document links - by ticker, company name, or CIK, with optional form-type and date filters.",
+            "List a public company's SEC EDGAR filings - form type, filing date, accession number, and document links - by ticker or company name, with optional form-type and date filters.",
         docsUrl: "https://getanyapi.com/api/sec/filings",
         categories: ["equities"],
         notes: ["Send at least one of: ticker, companyName."],
@@ -23,13 +23,13 @@ export default defineEndpoint({
             components: {
                 call: {
                     kind: UsageModelKind.PER_CALL,
-                    consumes: { credit: "default", amount: 0.0022 },
+                    consumes: { credit: "default", amount: 0.0024 },
                     label: "base fee",
                 },
                 results: {
                     kind: UsageModelKind.PER_UNIT,
                     unit: Unit.RESULT,
-                    consumes: { credit: "default", amount: 0.00044 },
+                    consumes: { credit: "default", amount: 0.00048 },
                     label: "results",
                 },
             },

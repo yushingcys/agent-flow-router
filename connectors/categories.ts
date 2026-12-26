@@ -849,4 +849,16 @@ export const LEAF_CATEGORIES = defineLeafCategories([
         displayName: "Sprouts",
         description: "Sprouts data: products, prices, and availability.",
     },
+    {
+        id: "shopify",
+        displayName: "Shopify",
+        description:
+            "Shopify store data: store profiles, products, prices, and search.",
+    },
+    {
+        id: "slickdeals",
+        displayName: "Slickdeals",
+        description:
+            "Slickdeals data: deals, prices, coupon codes, and comments.",
+    },
 ]);

@@ -7,9 +7,9 @@ export default defineEndpoint({
     meta: {
         displayName: "AnyAPI LinkedIn Profile",
         summary:
-            "Fetch a rich LinkedIn member profile by URL: name, headline, avatar, location, connections and followers, current position, and full work experience with job titles, descriptions, dates, employment...",
+            "Get a LinkedIn profile by URL: name, headline, location, current job, full work experience, education, and skills for any LinkedIn member.",
         description:
-            "Fetch a rich LinkedIn member profile by URL: name, headline, avatar, location, connections and followers, current position, and full work experience with job titles, descriptions, dates, employment/workplace type, and per-role skills, plus education, skills, certifications, honors and awards, languages, projects, publications, and verified/premium/open-to-work flags.",
+            "Get a LinkedIn profile by URL: name, headline, location, current job, full work experience, education, and skills for any LinkedIn member.",
         docsUrl: "https://getanyapi.com/api/linkedin/profile",
         categories: ["linkedin"],
     },
@@ -19,7 +19,7 @@ export default defineEndpoint({
     usage: {
         model: {
             kind: UsageModelKind.PER_CALL,
-            consumes: { credit: "default", amount: 0.0029 },
+            consumes: { credit: "default", amount: 0.00145 },
             label: "request",
         },
     },

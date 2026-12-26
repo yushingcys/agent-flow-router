@@ -5,11 +5,11 @@ import { zBody } from "./schema/inputs.ts";
 
 export default defineEndpoint({
     meta: {
-        displayName: "AnyAPI Web Scrape",
+        displayName: "AnyAPI Scrape Markdown",
         summary:
-            "Scrape any web page and get its content back as clean Markdown (or HTML, or raw HTML) plus title and metadata.",
+            "Scrape any URL into clean Markdown: a web page's content as LLM-ready Markdown or HTML, with title and metadata, or the text of a PDF.",
         description:
-            "Scrape any web page and get its content back as clean Markdown (or HTML, or raw HTML) plus title and metadata.",
+            "Scrape any URL into clean Markdown: a web page's content as LLM-ready Markdown or HTML, with title and metadata, or the text of a PDF.",
         docsUrl: "https://getanyapi.com/api/web/scrape",
         categories: ["web-extraction"],
     },
@@ -19,7 +19,7 @@ export default defineEndpoint({
     usage: {
         model: {
             kind: UsageModelKind.PER_CALL,
-            consumes: { credit: "default", amount: 0.0007 },
+            consumes: { credit: "default", amount: 0.00063 },
             label: "request",
         },
     },

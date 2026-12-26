@@ -7,9 +7,9 @@ export default defineEndpoint({
     meta: {
         displayName: "AnyAPI Email Finding - QuickEnrich",
         summary:
-            "Find a work email from a LinkedIn profile, or from a company domain plus a name.",
+            "Find a person's work email from their name and company domain, or from a LinkedIn profile URL.",
         description:
-            "Find a work email from a LinkedIn profile, or from a company domain plus a name. Coverage is strongest for small and local businesses and thin for large technology employers.",
+            "Find a person's work email from their name and company domain, or from a LinkedIn profile URL. Coverage is strongest for small and local businesses and thin for large technology employers.",
         docsUrl: "https://getanyapi.com/api/email-finding/quickenrich",
         categories: ["people-enrichment"],
         notes: [

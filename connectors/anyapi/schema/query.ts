@@ -1,7 +1,8 @@
 import { z } from "zod";
 
-/** AnyAPI's context-budget controls, shared by every `/v1/run/{sku}`.
- *  They shape the returned `output` only; the charge is unchanged. */
+/** AnyAPI's query controls, shared by every `/v1/run/{sku}`: a price
+ *  ceiling, and context-budget controls that shape the returned `output`
+ *  only and leave the charge unchanged. */
 export const zQuery = z.strictObject({
     jq: z.string().min(1).describe(
         "A jq expression run against the result; its output replaces " +
@@ -21,5 +22,10 @@ export const zQuery = z.strictObject({
     summary: z.boolean().describe(
         "Return only a structural outline (top-level keys, item counts, " +
             "per-field byte sizes) instead of the data. Does not change cost.",
+    ).optional(),
+    max_cost_usd: z.string().regex(/^\d+(\.\d+)?$/).describe(
+        "The most this request may cost, in US dollars at AnyAPI's own " +
+            'prices, for example "0.05". Sources that would charge more are ' +
+            "skipped; if none is left the request is refused at no charge.",
     ).optional(),
 });

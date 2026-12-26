@@ -7,9 +7,9 @@ export default defineEndpoint({
     meta: {
         displayName: "AnyAPI Perplexity Search",
         summary:
-            "Ask Perplexity a web-grounded question and receive an answer with source citations.",
+            "Ask Perplexity a web-grounded question and receive its answer, with source citations when Perplexity cites pages.",
         description:
-            "Ask Perplexity a web-grounded question and receive an answer with source citations.",
+            "Ask Perplexity a web-grounded question and receive its answer, with source citations when Perplexity cites pages.",
         docsUrl: "https://getanyapi.com/api/perplexity/search",
         categories: ["ai-search"],
     },
@@ -19,7 +19,7 @@ export default defineEndpoint({
     usage: {
         model: {
             kind: UsageModelKind.PER_CALL,
-            consumes: { credit: "default", amount: 0.002 },
+            consumes: { credit: "default", amount: 0.0025 },
             label: "request",
         },
     },

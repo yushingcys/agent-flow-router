@@ -16,6 +16,7 @@ export default defineEndpoint({
     endpoint: "/maps.contacts",
     request: { method: "POST", path: "/v1/run/maps.contacts" },
     input: { schema: { body: zBody, queryParams: zQuery } },
+    timeouts: { requestMs: 300_000, runMs: 300_000 },
     usage: {
         model: {
             kind: UsageModelKind.PER_CALL,

@@ -7,9 +7,9 @@ export default defineEndpoint({
     meta: {
         displayName: "AnyAPI Google Maps Search",
         summary:
-            "Search Google Maps for places matching a query and location: up to 20 normalized place records with ratings, addresses, and contact basics per request.",
+            "Search Google Maps places and local businesses by query and location: name, rating, address, and contact details, up to 20 places per call.",
         description:
-            "Search Google Maps for places matching a query and location: up to 20 normalized place records with ratings, addresses, and contact basics per request.",
+            "Search Google Maps places and local businesses by query and location: name, rating, address, and contact details, up to 20 places per call.",
         docsUrl: "https://getanyapi.com/api/maps/search",
         categories: ["maps"],
     },
@@ -19,7 +19,7 @@ export default defineEndpoint({
     usage: {
         model: {
             kind: UsageModelKind.PER_CALL,
-            consumes: { credit: "default", amount: 0.00175 },
+            consumes: { credit: "default", amount: 0.00012 },
             label: "request",
         },
     },

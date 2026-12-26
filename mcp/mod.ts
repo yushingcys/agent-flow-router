@@ -94,6 +94,14 @@ const withPairs = (words: string[]) => [
 // A word in the provider or name says more than the same word in prose.
 const PROVIDER = 4, NAME = 3, CATEGORY = 2, PATH = 1.5, SUMMARY = 1;
 
+/** What people call a category when its id does not say it. Without this, an
+ *  endpoint like surf#market/price never matches the word "crypto". */
+const CATEGORY_ALSO: Record<string, string> = {
+    "token-prices": "crypto coin bitcoin ethereum",
+    "onchain-data": "crypto blockchain",
+    "defi": "crypto",
+};
+
 const FIELDS = new WeakMap<object, Map<string, number>>();
 function fieldsOf(doc: Bundle["endpoints"][string]) {
     let weights = FIELDS.get(doc);
@@ -106,7 +114,10 @@ function fieldsOf(doc: Bundle["endpoints"][string]) {
     };
     add(doc.meta.summary, SUMMARY);
     add(doc.id.slice(doc.id.indexOf("#") + 1), PATH);
-    add((doc.meta.categories ?? []).join(" "), CATEGORY);
+    for (const id of doc.meta.categories ?? []) {
+        add(id, CATEGORY);
+        add(CATEGORY_ALSO[id] ?? "", CATEGORY);
+    }
     add(doc.meta.displayName, NAME);
     add(doc.provider, PROVIDER);
     FIELDS.set(doc, weights);

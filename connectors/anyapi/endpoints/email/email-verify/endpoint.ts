@@ -7,9 +7,9 @@ export default defineEndpoint({
     meta: {
         displayName: "AnyAPI Email Verifier",
         summary:
-            "Verify an email address for deliverability: a status verdict (good, risky, or bad) with domain, mailbox, catch-all, disposable, and role signals plus a confidence score.",
+            "Verify an email address: check whether it can receive mail, with a good, risky, or bad verdict plus catch-all, disposable, and role signals.",
         description:
-            "Verify an email address for deliverability: a status verdict (good, risky, or bad) with domain, mailbox, catch-all, disposable, and role signals plus a confidence score. Malformed addresses are rejected by the input schema with no charge; every syntactically valid address returns a billed verdict, including undeliverable ones.",
+            "Verify an email address: check whether it can receive mail, with a good, risky, or bad verdict plus catch-all, disposable, and role signals.",
         docsUrl: "https://getanyapi.com/api/email/verify",
         categories: ["people-enrichment"],
     },

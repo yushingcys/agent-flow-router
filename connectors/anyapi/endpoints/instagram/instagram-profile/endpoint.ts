@@ -7,9 +7,9 @@ export default defineEndpoint({
     meta: {
         displayName: "AnyAPI Instagram Profile",
         summary:
-            "Fetch an Instagram account's public profile (followers, posts, bio, verification) by handle.",
+            "Get an Instagram profile and user info by username: followers, following, post count, bio, links, and verified status for any public account.",
         description:
-            "Fetch an Instagram account's public profile (followers, posts, bio, verification) by handle.",
+            "Get an Instagram profile and user info by username: followers, following, post count, bio, links, and verified status for any public account.",
         docsUrl: "https://getanyapi.com/api/instagram/profile",
         categories: ["instagram"],
     },
@@ -19,7 +19,7 @@ export default defineEndpoint({
     usage: {
         model: {
             kind: UsageModelKind.PER_CALL,
-            consumes: { credit: "default", amount: 0.001 },
+            consumes: { credit: "default", amount: 0.00022 },
             label: "request",
         },
     },

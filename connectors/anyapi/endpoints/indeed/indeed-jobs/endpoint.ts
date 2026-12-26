@@ -7,9 +7,9 @@ export default defineEndpoint({
     meta: {
         displayName: "AnyAPI Indeed Jobs",
         summary:
-            "Search Indeed job listings by keyword, location, and country, with up to 20 normalized job records per request.",
+            "Search job listings on Indeed by keyword, location, and country: title, company, salary, and description, up to 100 jobs per call.",
         description:
-            "Search Indeed job listings by keyword, location, and country, with up to 20 normalized job records per request.",
+            "Search job listings on Indeed by keyword, location, and country: title, company, salary, and description, up to 100 jobs per call.",
         docsUrl: "https://getanyapi.com/api/indeed/jobs",
         categories: ["jobs"],
     },
@@ -19,7 +19,7 @@ export default defineEndpoint({
     usage: {
         model: {
             kind: UsageModelKind.PER_CALL,
-            consumes: { credit: "default", amount: 0.00125 },
+            consumes: { credit: "default", amount: 0.00041 },
             label: "request",
         },
     },

@@ -16,10 +16,11 @@ export default defineEndpoint({
     endpoint: "/chatgpt.search",
     request: { method: "POST", path: "/v1/run/chatgpt.search" },
     input: { schema: { body: zBody, queryParams: zQuery } },
+    timeouts: { requestMs: 300_000, runMs: 300_000 },
     usage: {
         model: {
             kind: UsageModelKind.PER_CALL,
-            consumes: { credit: "default", amount: 0.0018 },
+            consumes: { credit: "default", amount: 0.0015 },
             label: "request",
         },
     },

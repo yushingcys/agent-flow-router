@@ -28,7 +28,7 @@ export default defineEndpoint({
                 results: {
                     kind: UsageModelKind.PER_UNIT,
                     unit: Unit.RESULT,
-                    consumes: { credit: "default", amount: 0.00165 },
+                    consumes: { credit: "default", amount: 0.0012 },
                     label: "results",
                 },
             },

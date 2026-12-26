@@ -9,7 +9,7 @@ export default defineEndpoint({
         summary:
             "Transcribe the spoken audio of a TikTok video with AnyAPI's own speech-to-text: timed sentence-level segments, speaker labels, detected language, and optional per-word timings, for videos TikTok pu...",
         description:
-            "Transcribe the spoken audio of a TikTok video with AnyAPI's own speech-to-text: timed sentence-level segments, speaker labels, detected language, and optional per-word timings, for videos TikTok publishes no caption track for and for videos whose caption track gets the words wrong. AnyAPI downloads the video and runs the audio through MAI-Transcribe-2 rather than reading anything TikTok wrote, which is why it handles non-English speech and hears words the native captions mishear. The answer also carries the video's id, URL, creator handle, and cover image. Turn on hostVideo to also get the MP4 on a hosted link that plays without TikTok's signed, short-lived CDN URL expiring on you. If you only want whatever TikTok itself published and you want it for a tenth of the price, tiktok.video_transcript is that.",
+            "Transcribe the spoken audio of a TikTok video with AnyAPI's own speech-to-text: timed sentence-level segments, speaker labels, detected language, and optional per-word timings, for videos TikTok publishes no caption track for and for videos whose caption track gets the words wrong. AnyAPI downloads the video and runs the audio through MAI-Transcribe rather than reading anything TikTok wrote, which is why it handles non-English speech and hears words the native captions mishear. The answer also carries the video's id, URL, creator handle, and cover image. Turn on hostVideo to also get the MP4 on a hosted link that plays without TikTok's signed, short-lived CDN URL expiring on you. If you only want whatever TikTok itself published and you want it for a tenth of the price, tiktok.video_transcript is that.",
         docsUrl: "https://getanyapi.com/api/tiktok/video-transcript-full",
         categories: ["tiktok"],
     },
@@ -40,10 +40,7 @@ export default defineEndpoint({
             },
         },
         estimate: ({ data }) => ({
-            counts: {
-                minutes: 16,
-                ...(data.input.body.hostVideo ? { hosting: 1 } : {}),
-            },
+            counts: { minutes: 16, hosting: data.input.body.hostVideo ? 1 : 0 },
         }),
         evidence: ({ data, utils }) => ({
             counts: {
@@ -56,7 +53,7 @@ export default defineEndpoint({
                     ),
                     16,
                 ),
-                ...(data.input.body.hostVideo ? { hosting: 1 } : {}),
+                hosting: data.input.body.hostVideo ? 1 : 0,
             },
         }),
     },

@@ -16,10 +16,11 @@ export default defineEndpoint({
     endpoint: "/ebay.product_full",
     request: { method: "POST", path: "/v1/run/ebay.product_full" },
     input: { schema: { body: zBody, queryParams: zQuery } },
+    timeouts: { requestMs: 300_000, runMs: 300_000 },
     usage: {
         model: {
             kind: UsageModelKind.PER_CALL,
-            consumes: { credit: "default", amount: 0.0018 },
+            consumes: { credit: "default", amount: 0.0012 },
             label: "request",
         },
     },

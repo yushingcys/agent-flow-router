@@ -3,18 +3,20 @@ import { defineProvider, presets } from "@shared/core";
 /**
  * AnyAPI (getanyapi.com) - one marketplace API over social, search,
  * e-commerce, jobs, real-estate and enrichment data. Every SKU is one
- * synchronous `POST https://api.getanyapi.com/v1/run/{sku}` with the SKU's
- * normalized input as the JSON body, `Authorization: Bearer aa_live_...`.
+ * `POST https://api.getanyapi.com/v1/run/{sku}` with the SKU's normalized
+ * input as the JSON body, `Authorization: Bearer aa_live_...`; the few the
+ * catalog marks durable may answer 202 and are polled (schema/durable.ts).
  * AnyAPI routes each call to the cheapest healthy upstream source (a
  * "lane") and fails over to the next on error.
  *
- * The endpoints are generated one per catalog SKU, with the body mirrored
- * from AnyAPI's OpenAPI document and the rate
- * card from its public catalog.
+ * The endpoints are generated one per catalog SKU by `deno task
+ * anyapi:scaffold`, with the body mirrored from AnyAPI's OpenAPI document
+ * and the rate card from its public catalog.
  *
  * BILLING (design D26/D27). AnyAPI prices in US dollars per request: flat,
- * or linear (base + per result / audio minute / ASIN, capped at `maxUsd`),
- * plus opt-in addons. The pool is US dollars and each endpoint's model is
+ * or linear (base + per result / keyword / audio minute, capped at
+ * `maxUsd`), plus opt-in addons. A SKU that takes `pages` is priced per
+ * page returned. The pool is US dollars and each endpoint's model is
  * the `pricing.from` offer - the lane default routing serves at. Every
  * success reports what the call cost in `costUsd`, so the provider
  * `consolidate` claims it and strips it from the output: a failover to a
@@ -51,7 +53,9 @@ export default defineProvider({
             "Send only fields the schema declares; another SKU's `limit`, " +
             "`cursor` or `sort` is rejected as invalid input at no charge.",
             "Paginated SKUs return `nextCursor`; pass it back as `cursor` " +
-            "(and the same `source`, if one was sent) for the next page.",
+            "(and the same `source`, if one was sent) for the next page, " +
+            "or send `pages` (2 to 10) to get several pages in one call, " +
+            "each billed at the page price.",
         ],
     },
     auth: { inject: presets.auth.bearer() },

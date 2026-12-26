@@ -1,0 +1,33 @@
+{
+    "name": "synthetic-durable-file",
+    "description": "SYNTHETIC youtube.video_download answered inside the initial wait: a 50 MB file costs $0.00819, the worked example in getanyapi.com/docs/durable-requests#downloads-priced-by-file-size. Other values invented. Bound to a call with max_cost_usd=0.5.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}?max_cost_usd=0.5"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "output": {
+                        "found": true,
+                        "data": {
+                            "videoUrl": "https://files.example.com/video.mp4",
+                            "durationSeconds": 213,
+                            "quality": "720p",
+                            "width": 1280,
+                            "height": 720,
+                            "fileSizeBytes": 50000000,
+                            "expiresUtc": 1798416000
+                        }
+                    },
+                    "provider": "AnyAPI",
+                    "costUsd": 0.00819,
+                    "items": 1,
+                    "replayed": false
+                }
+            }
+        }
+    ]
+}

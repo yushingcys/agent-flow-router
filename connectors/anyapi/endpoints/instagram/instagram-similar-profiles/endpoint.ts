@@ -7,9 +7,9 @@ export default defineEndpoint({
     meta: {
         displayName: "AnyAPI Instagram Similar Profiles",
         summary:
-            "List the accounts Instagram recommends as similar to a public profile, with each account's handle, display name, verified flag and avatar.",
+            "List the related profiles Instagram's website shows for a public profile, with each account's handle, display name, verified flag and avatar.",
         description:
-            "List the accounts Instagram recommends as similar to a public profile, with each account's handle, display name, verified flag and avatar.",
+            "List the related profiles Instagram's website shows for a public profile, with each account's handle, display name, verified flag and avatar. This is Instagram's shorter web list: it often holds only a few accounts and can be empty even for a large profile. For the full list of accounts Instagram suggests as similar, use instagram.suggested_profiles.",
         docsUrl: "https://getanyapi.com/api/instagram/similar-profiles",
         categories: ["instagram"],
     },
@@ -19,7 +19,7 @@ export default defineEndpoint({
     usage: {
         model: {
             kind: UsageModelKind.PER_CALL,
-            consumes: { credit: "default", amount: 0.0024 },
+            consumes: { credit: "default", amount: 0.00173 },
             label: "request",
         },
     },

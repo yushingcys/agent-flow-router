@@ -7,9 +7,9 @@ export default defineEndpoint({
     meta: {
         displayName: "AnyAPI Amazon Search",
         summary:
-            "Search Amazon from any search or category URL and get up to 20 matching products (title, price, rating, and thumbnail) in one normalized response.",
+            "Search Amazon products by search or category URL: title, price, rating, and image for up to 20 products per call.",
         description:
-            "Search Amazon from any search or category URL and get up to 20 matching products (title, price, rating, and thumbnail) in one normalized response.",
+            "Search Amazon products by search or category URL: title, price, rating, and image for up to 20 products per call.",
         docsUrl: "https://getanyapi.com/api/amazon/search",
         categories: ["amazon"],
     },
@@ -19,7 +19,7 @@ export default defineEndpoint({
     usage: {
         model: {
             kind: UsageModelKind.PER_CALL,
-            consumes: { credit: "default", amount: 0.0013 },
+            consumes: { credit: "default", amount: 0.00075 },
             label: "request",
         },
     },

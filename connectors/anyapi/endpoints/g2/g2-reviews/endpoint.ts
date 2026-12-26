@@ -29,7 +29,7 @@ export default defineEndpoint({
             components: {
                 call: {
                     kind: UsageModelKind.PER_CALL,
-                    consumes: { credit: "default", amount: 0.00006 },
+                    consumes: { credit: "default", amount: 0.00016 },
                     label: "base fee",
                 },
                 results: {
@@ -41,13 +41,13 @@ export default defineEndpoint({
             },
         },
         estimate: ({ data }) => ({
-            counts: { results: Math.min(data.input.body.limit, 88) },
+            counts: { results: Math.min(data.input.body.limit, 96) },
         }),
         evidence: ({ data, utils }) => ({
             counts: {
                 results: Math.min(
                     utils.json.optionalNum(data.output, "$.items") ?? 0,
-                    88,
+                    96,
                 ),
             },
         }),

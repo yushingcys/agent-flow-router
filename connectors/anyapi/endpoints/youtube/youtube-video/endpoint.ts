@@ -20,7 +20,7 @@ export default defineEndpoint({
     usage: {
         model: {
             kind: UsageModelKind.PER_CALL,
-            consumes: { credit: "default", amount: 0.0008 },
+            consumes: { credit: "default", amount: 0.00012 },
             label: "request",
         },
     },

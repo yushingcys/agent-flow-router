@@ -9,7 +9,7 @@ export default defineEndpoint({
         summary:
             "Transcribe any public Instagram reel or video post: the full speech transcript, speaker labels, and word-level timestamps, from a reel, /p/, or /tv/ URL or an Instagram CDN media URL you already hold.",
         description:
-            "Transcribe any public Instagram reel or video post: the full speech transcript, speaker labels, and word-level timestamps, from a reel, /p/, or /tv/ URL or an Instagram CDN media URL you already hold. A video post is transcribed exactly like a reel. A photo post comes back found with its record and an empty transcript, charged the request price only. Transcription runs on MAI-Transcribe-2, chosen for its accuracy and its speaker labels. Turn on hostVideo to also get the MP4 on a hosted link that plays without an Instagram session. If you only want the text, instagram.media_transcript is the cheaper transcript-only option; if you only want the file, instagram.post is where you go.",
+            "Transcribe any public Instagram reel or video post: the full speech transcript, speaker labels, and word-level timestamps, from a reel, /p/, or /tv/ URL or an Instagram CDN media URL you already hold. A video post is transcribed exactly like a reel. A photo post comes back found with its record and an empty transcript, charged the request price only. Transcription runs on MAI-Transcribe, chosen for its accuracy and its speaker labels. Turn on hostVideo to also get the MP4 on a hosted link that plays without an Instagram session. If you only want the text, instagram.media_transcript is the cheaper transcript-only option; if you only want the file, instagram.post is where you go.",
         docsUrl: "https://getanyapi.com/api/instagram/reel-transcript",
         categories: ["instagram"],
     },
@@ -40,10 +40,7 @@ export default defineEndpoint({
             },
         },
         estimate: ({ data }) => ({
-            counts: {
-                minutes: 16,
-                ...(data.input.body.hostVideo ? { hosting: 1 } : {}),
-            },
+            counts: { minutes: 16, hosting: data.input.body.hostVideo ? 1 : 0 },
         }),
         evidence: ({ data, utils }) => ({
             counts: {
@@ -56,7 +53,7 @@ export default defineEndpoint({
                     ),
                     16,
                 ),
-                ...(data.input.body.hostVideo ? { hosting: 1 } : {}),
+                hosting: data.input.body.hostVideo ? 1 : 0,
             },
         }),
     },

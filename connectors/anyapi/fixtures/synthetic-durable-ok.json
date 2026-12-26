@@ -1,0 +1,83 @@
+{
+    "name": "synthetic-durable-ok",
+    "description": "SYNTHETIC durable run (getanyapi.com/docs/durable-requests, 2026-12-25): the POST's initial wait ends in a 202 snapshot, one read comes too early (429), one is still running, then `succeeded` carries the ordinary run envelope as `result`. Values invented. Bound to any durable SKU called with no query parameters.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 202,
+                "body": {
+                    "requestId": "0d9f3c1e-5a52-4a36-9f1b-3f5f0f2c7a11",
+                    "sku": "synthetic",
+                    "createdAt": "2026-12-25T00:00:00Z",
+                    "status": "queued",
+                    "retryAfterSeconds": 2
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.getanyapi.com/v1/requests/0d9f3c1e-5a52-4a36-9f1b-3f5f0f2c7a11"
+            },
+            "res": {
+                "status": 429,
+                "headers": {
+                    "retry-after": "2"
+                },
+                "body": {
+                    "error": "read again after Retry-After seconds",
+                    "code": "rate_limited"
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.getanyapi.com/v1/requests/0d9f3c1e-5a52-4a36-9f1b-3f5f0f2c7a11"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "requestId": "0d9f3c1e-5a52-4a36-9f1b-3f5f0f2c7a11",
+                    "sku": "synthetic",
+                    "createdAt": "2026-12-25T00:00:00Z",
+                    "status": "running",
+                    "retryAfterSeconds": 2
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.getanyapi.com/v1/requests/0d9f3c1e-5a52-4a36-9f1b-3f5f0f2c7a11"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "requestId": "0d9f3c1e-5a52-4a36-9f1b-3f5f0f2c7a11",
+                    "sku": "synthetic",
+                    "createdAt": "2026-12-25T00:00:00Z",
+                    "status": "succeeded",
+                    "completedAt": "2026-12-25T00:01:30Z",
+                    "result": {
+                        "output": {
+                            "found": true,
+                            "data": {
+                                "email": "jane@example.com",
+                                "certainty": "sure"
+                            }
+                        },
+                        "provider": "AnyAPI",
+                        "costUsd": 0.0168,
+                        "items": 1,
+                        "replayed": false
+                    }
+                }
+            }
+        }
+    ]
+}

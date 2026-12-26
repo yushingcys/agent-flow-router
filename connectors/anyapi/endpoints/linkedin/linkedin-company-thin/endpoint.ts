@@ -7,9 +7,9 @@ export default defineEndpoint({
     meta: {
         displayName: "AnyAPI LinkedIn Company (basic)",
         summary:
-            "Basic company: name, description, employee count, industry, logo, website, tagline.",
+            "Basic company: name, description, employee count, industry, logo, website, tagline, plus follower count and founded year when available.",
         description:
-            "Basic company: name, description, employee count, industry, logo, website, tagline. No follower count, founded year, office locations, or funding data - for those use linkedin.company.",
+            "Basic company: name, description, employee count, industry, logo, website, tagline, plus follower count and founded year when available. No office locations or funding data - for those use linkedin.company.",
         docsUrl: "https://getanyapi.com/api/linkedin/company-thin",
         categories: ["linkedin"],
     },
@@ -19,7 +19,7 @@ export default defineEndpoint({
     usage: {
         model: {
             kind: UsageModelKind.PER_CALL,
-            consumes: { credit: "default", amount: 0.001 },
+            consumes: { credit: "default", amount: 0.00093 },
             label: "request",
         },
     },

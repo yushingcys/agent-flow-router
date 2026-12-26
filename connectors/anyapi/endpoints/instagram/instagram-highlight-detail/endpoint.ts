@@ -7,9 +7,9 @@ export default defineEndpoint({
     meta: {
         displayName: "AnyAPI Instagram Highlight Detail",
         summary:
-            "Fetch the details and media items of a single Instagram story highlight by id.",
+            "Fetch the details and media items of a single Instagram story highlight by id or highlight URL.",
         description:
-            "Fetch the details and media items of a single Instagram story highlight by id.",
+            "Fetch the details and media items of a single Instagram story highlight by id or highlight URL.",
         docsUrl: "https://getanyapi.com/api/instagram/highlight-detail",
         categories: ["instagram"],
     },
@@ -19,7 +19,7 @@ export default defineEndpoint({
     usage: {
         model: {
             kind: UsageModelKind.PER_CALL,
-            consumes: { credit: "default", amount: 0.0012 },
+            consumes: { credit: "default", amount: 0.0011 },
             label: "request",
         },
     },

@@ -7,9 +7,9 @@ export default defineEndpoint({
     meta: {
         displayName: "AnyAPI Zillow Property",
         summary:
-            "Fetch full details for a single Zillow property listing by URL (price, facts and features, photos, and price/tax history).",
+            "Fetch full details for a single Zillow property listing by URL: price, facts and features, photos, price and tax history, schools, listing agent and nearby homes.",
         description:
-            "Fetch full details for a single Zillow property listing by URL (price, facts and features, photos, and price/tax history).",
+            "Fetch full details for a single Zillow property listing by URL: price, facts and features, photos, price and tax history, schools, listing agent and nearby homes.",
         docsUrl: "https://getanyapi.com/api/zillow/property",
         categories: ["real-estate"],
     },
