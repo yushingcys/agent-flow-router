@@ -1,0 +1,44 @@
+{
+    "name": "synthetic-telegram-channel-posts",
+    "description": "SYNTHETIC happy chain for scrapecreators#v1/telegram/channel/posts (1 credit): the documented example, scrubbed and trimmed.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.url}}?handle=example"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "success": true,
+                    "credits_remaining": 24000,
+                    "credits_charged": 1,
+                    "channel": {
+                        "handle": "example handle",
+                        "name": "example name",
+                        "description": "example description",
+                        "url": "https://example.com/url",
+                        "avatar_url": "https://example.com/avatar_url",
+                        "is_verified": true,
+                        "subscriber_count": 100,
+                        "subscriber_count_text": "example subscriber_count_text"
+                    },
+                    "posts": [
+                        {
+                            "id": "1234567890",
+                            "channel_handle": "example channel_handle",
+                            "url": "https://example.com/url",
+                            "author_name": "example author_name",
+                            "author_url": "https://example.com/author_url",
+                            "text": "example text",
+                            "published_at": "2026-01-02T03:04:05.000Z",
+                            "view_count": 100
+                        }
+                    ],
+                    "cursor": "1234567890",
+                    "has_more": true
+                }
+            }
+        }
+    ]
+}

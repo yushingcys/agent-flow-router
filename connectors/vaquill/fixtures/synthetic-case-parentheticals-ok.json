@@ -1,0 +1,57 @@
+{
+    "name": "synthetic-case-parentheticals-ok",
+    "description": "SYNTHETIC - not recorded. Shape from the vendor OpenAPI (api.vaquill.ai/external/openapi.json, 2026-12-25), trimmed; people, parties and texts are placeholders. GET /us/cases/{case_id}/parentheticals.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.vaquill.ai/api/v1/us/cases/USCASE_1C4EE9310C9D69E89F2E/parentheticals?limit=1"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "count": 1,
+                    "limit": 1,
+                    "offset": 0,
+                    "hasMore": true,
+                    "creditsConsumed": 1,
+                    "processingTimeMs": 12.5,
+                    "caseId": "USCASE_1C4EE9310C9D69E89F2E",
+                    "results": [
+                        {
+                            "case": {
+                                "caseId": "USCASE_0123456789ABCDEF0123",
+                                "caseName": "Later v. Example",
+                                "caseNameShort": "Sample",
+                                "caseNameFull": null,
+                                "docketNumber": "70-18",
+                                "court": {
+                                    "courtId": "US_FED_SCOTUS",
+                                    "name": "Supreme Court of the United States",
+                                    "shortName": "SCOTUS",
+                                    "level": "supreme",
+                                    "stateCode": null
+                                },
+                                "decisionDate": "1973-01-22",
+                                "decisionDatePrecision": "day",
+                                "publicationStatus": "published",
+                                "citations": [
+                                    "550 U.S. 124"
+                                ],
+                                "sourceUrl": null,
+                                "citedByCount": 12,
+                                "outcome": null,
+                                "leadOpinionId": "USOP_E4BDE4235B8044C01030",
+                                "status": null
+                            },
+                            "opinionId": "USOP_0123456789ABCDEF0123",
+                            "describedOpinionId": "USOP_E4BDE4235B8044C01030",
+                            "text": "holding that the placeholder rule applies",
+                            "score": 0.8
+                        }
+                    ]
+                }
+            }
+        }
+    ]
+}

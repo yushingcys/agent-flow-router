@@ -1,0 +1,18 @@
+{
+    "name": "synthetic-forbidden",
+    "description": "SYNTHETIC - a key without the product (403 is documented, its body is not).",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.origin}}/v1/categories"
+            },
+            "res": {
+                "status": 403,
+                "body": {
+                    "message": "Forbidden"
+                }
+            }
+        }
+    ]
+}

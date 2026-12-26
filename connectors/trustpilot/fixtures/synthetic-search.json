@@ -1,0 +1,38 @@
+{
+    "name": "synthetic-search",
+    "description": "SYNTHETIC - from the documented example (developers.trustpilot.com/data-solutions-api, 2026-12-25): a fuzzy business search.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.origin}}/v1/business-units/search?query=trustpilot&perPage=5"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "businessUnits": [
+                        {
+                            "id": "46d6a890000064000500e0c3",
+                            "name": {
+                                "display": "Trustpilot",
+                                "identifying": "trustpilot.com",
+                                "referring": [
+                                    "trustpilot.com"
+                                ]
+                            },
+                            "address": {
+                                "countryCode": "DK"
+                            },
+                            "score": {
+                                "trustScore": 4.4,
+                                "stars": 4.5
+                            },
+                            "numberOfReviews": 469841
+                        }
+                    ],
+                    "nextToken": "eyJwYWdlIjoyfQ"
+                }
+            }
+        }
+    ]
+}

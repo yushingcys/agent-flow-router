@@ -1,0 +1,32 @@
+{
+    "name": "synthetic-happy",
+    "description": "SYNTHETIC - not recorded (no Litescrape key held, 2026-12-25): the shape follows the OpenAPI response of https://litescrape.com/docs/tiktok-playlist-videos; values are placeholders. Replace via `deno task record`. A 200 carrying a result group (videos): 1 Litescrape credit, RESULT 1.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.litescrape.com/api/tiktok/playlist-videos?url=https%3A%2F%2Fwww.tiktok.com%2F%40tiktok%2Fplaylist%2FSongs%2520Of%2520The%2520Summer%25202026-7681171537575824159"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "search_metadata": {
+                        "status": "Success"
+                    },
+                    "search_parameters": {
+                        "url": "https://www.tiktok.com/@tiktok/playlist/Songs%20Of%20The%20Summer%202026-7681171537575824159"
+                    },
+                    "videos": [
+                        {
+                            "position": 1,
+                            "caption": "example caption",
+                            "views_display": "example views display"
+                        }
+                    ],
+                    "billed": true,
+                    "submit_feedback_for_this_response_here": "https://api.litescrape.com/api/feedback/example-not-a-valid-token"
+                }
+            }
+        }
+    ]
+}

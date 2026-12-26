@@ -1,0 +1,62 @@
+{
+    "name": "synthetic-cases-resolve-ok",
+    "description": "SYNTHETIC - not recorded. Shape from the vendor OpenAPI (api.vaquill.ai/external/openapi.json, 2026-12-25), trimmed; people, parties and texts are placeholders. POST /us/cases/resolve.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "https://api.vaquill.ai/api/v1/us/cases/resolve",
+                "body": {
+                    "citations": [
+                        "410 U.S. 113"
+                    ]
+                }
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "results": [
+                        {
+                            "index": 0,
+                            "input": "410 U.S. 113",
+                            "status": "resolved",
+                            "case": {
+                                "caseId": "USCASE_1C4EE9310C9D69E89F2E",
+                                "caseName": "Sample v. Example",
+                                "caseNameShort": "Sample",
+                                "caseNameFull": null,
+                                "docketNumber": "70-18",
+                                "court": {
+                                    "courtId": "US_FED_SCOTUS",
+                                    "name": "Supreme Court of the United States",
+                                    "shortName": "SCOTUS",
+                                    "level": "supreme",
+                                    "stateCode": null
+                                },
+                                "decisionDate": "1973-01-22",
+                                "decisionDatePrecision": "day",
+                                "publicationStatus": "published",
+                                "citations": [
+                                    "410 U.S. 113"
+                                ],
+                                "sourceUrl": null,
+                                "citedByCount": 12,
+                                "outcome": null,
+                                "leadOpinionId": "USOP_E4BDE4235B8044C01030",
+                                "status": null
+                            },
+                            "candidates": []
+                        }
+                    ],
+                    "count": 1,
+                    "resolved": 1,
+                    "distinctCitations": 1,
+                    "statusCases": 0,
+                    "unresolvedShortForms": 0,
+                    "creditsConsumed": 1,
+                    "processingTimeMs": 12.5
+                }
+            }
+        }
+    ]
+}

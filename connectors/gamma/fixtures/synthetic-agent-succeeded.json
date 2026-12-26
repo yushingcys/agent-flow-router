@@ -1,0 +1,71 @@
+{
+    "name": "synthetic-agent-succeeded",
+    "description": "SYNTHETIC (no gamma key was available to record): the happy chain of both agent generators: create, one pending read with progress, then completed with an export. credits.remaining is our own balance and must not reach the caller. Shapes from the OpenAPI blocks on developers.gamma.app, 2026-12-25; ids and urls are placeholders.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 202,
+                "body": {
+                    "generationId": "gen_abc123",
+                    "status": "pending",
+                    "warnings": []
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.origin}}/v1.0/agent/generations/gen_abc123"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "generationId": "gen_abc123",
+                    "status": "pending",
+                    "warnings": [],
+                    "updatedTime": "2026-12-25T12:00:00.000Z",
+                    "progress": {
+                        "stages": {
+                            "writing": 4
+                        },
+                        "done": 2,
+                        "total": 10,
+                        "percent": 20
+                    }
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.origin}}/v1.0/agent/generations/gen_abc123"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "generationId": "gen_abc123",
+                    "status": "completed",
+                    "warnings": [],
+                    "updatedTime": "2026-12-25T12:00:00.000Z",
+                    "gamma": {
+                        "gammaId": "g_xyz",
+                        "gammaUrl": "https://gamma.test/docs/redacted",
+                        "title": "Q3 Update"
+                    },
+                    "result": {
+                        "summary": "A ten-card board update."
+                    },
+                    "exportUrl": "https://assets.gamma.test/redacted/q3.pptx",
+                    "credits": {
+                        "deducted": 87,
+                        "remaining": 4913
+                    }
+                }
+            }
+        }
+    ]
+}

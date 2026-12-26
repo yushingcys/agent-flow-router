@@ -1,0 +1,51 @@
+{
+    "name": "synthetic-contact",
+    "description": "SYNTHETIC - from the documented response shape (api.fiber.ai/openapi.json 1.52.0, 2026-12-25): one work email and two phones found: 1 + 2 credits.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "output": {
+                        "profile": {
+                            "emails": [
+                                {
+                                    "emailAddress": "jane@acme.example",
+                                    "type": "work",
+                                    "validationStatus": "valid",
+                                    "deliverabilityScore": 0.97,
+                                    "isCatchAll": false
+                                }
+                            ],
+                            "phoneNumbers": [
+                                {
+                                    "phoneNumber": "+15555550100",
+                                    "type": "mobile"
+                                },
+                                {
+                                    "phoneNumber": "+15555550101",
+                                    "type": "other"
+                                }
+                            ]
+                        }
+                    },
+                    "chargeInfo": {
+                        "method": "charged-now",
+                        "creditsCharged": 3,
+                        "lowCreditAlert": {
+                            "getMoreCreditsUrl": "https://fiber.ai/app/billing",
+                            "message": "Low credits",
+                            "availableCredits": 12
+                        }
+                    },
+                    "warnings": null,
+                    "advice": null
+                }
+            }
+        }
+    ]
+}

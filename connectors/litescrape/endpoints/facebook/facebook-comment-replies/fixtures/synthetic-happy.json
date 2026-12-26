@@ -1,0 +1,48 @@
+{
+    "name": "synthetic-happy",
+    "description": "SYNTHETIC - not recorded (no Litescrape key held, 2026-12-25): the shape follows the OpenAPI response of https://litescrape.com/docs/facebook-comment-replies; values are placeholders. Replace via `deno task record`. A 200 carrying a result group (replies): 1 Litescrape credit, RESULT 1.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.litescrape.com/api/facebook/comment-replies?feedback_id=ZmVlZGJhY2s6MQ%3D%3D&expansion_token=fbr1.example"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "search_metadata": {
+                        "status": "Success"
+                    },
+                    "search_parameters": {
+                        "feedback_id": "ZmVlZGJhY2s6MQ==",
+                        "expansion_token": "fbr1.example"
+                    },
+                    "replies": [
+                        {
+                            "id": "example id",
+                            "feedback_id": "example feedback id",
+                            "expansion_token": null,
+                            "text": "example text",
+                            "author": "example author",
+                            "author_id": null,
+                            "author_avatar_url": null,
+                            "attachments": [],
+                            "published_at": 1,
+                            "reactions": 1,
+                            "reaction_breakdown": [
+                                {
+                                    "id": "example id",
+                                    "name": "example name",
+                                    "count": 1
+                                }
+                            ],
+                            "reply_count": 1
+                        }
+                    ],
+                    "billed": true,
+                    "submit_feedback_for_this_response_here": "https://api.litescrape.com/api/feedback/example-not-a-valid-token"
+                }
+            }
+        }
+    ]
+}

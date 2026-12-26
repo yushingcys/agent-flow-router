@@ -45,6 +45,7 @@ const EVAL: [string, string[]][] = [
         "tikhub#api/v1/tiktok/app/v3/fetch_user_post_videos_v2",
         "tikhub#api/v1/tiktok/app/v3/fetch_user_post_videos_v3",
         "apify#apidojo/tiktok-scraper",
+        "everyinfra#tiktok/user_videos",
     ]],
     ["firecrawl crawl a site", ["firecrawl#crawl"]],
     ["exa search", ["exa#search"]],
@@ -53,6 +54,7 @@ const EVAL: [string, string[]][] = [
         "serpapi#youtube/transcript",
         "apify#starvibe/youtube-video-transcript",
         "apify#johnvc/youtubetranscripts",
+        "everyinfra#youtube/video_transcript",
     ]],
     ["transcribe audio to text", [
         "elevenlabs#v1/speech-to-text",
@@ -74,10 +76,6 @@ const EVAL: [string, string[]][] = [
     ["reddit posts", ["apify#trudax/reddit-scraper-lite"]],
 ];
 
-// tikhub's generated metadata says "homepage video" for a user's posts and
-// ties with "user like video"; keywords cannot tell them apart.
-const KNOWN_MISSES = ["tiktok videos of a user"];
-
 Deno.test("discover returns the expected endpoint in the top 3", () => {
     const misses = EVAL.filter(([query, want]) =>
         !rankEndpoints(docs, query).slice(0, 3).some((doc) =>
@@ -91,7 +89,7 @@ Deno.test("discover returns the expected endpoint in the top 3", () => {
     for (const [, want] of EVAL) {
         for (const id of want) assert(bundle.endpoints[id], id);
     }
-    assertEquals(misses, KNOWN_MISSES);
+    assertEquals(misses, []);
 });
 
 Deno.test("discover surfaces a provider named in the query", () => {

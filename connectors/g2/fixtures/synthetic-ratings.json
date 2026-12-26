@@ -1,0 +1,25 @@
+{
+    "name": "synthetic-ratings",
+    "description": "SYNTHETIC - from the documented example (data.g2.com/openapi/v2.yaml, 2026-12-25): a product's satisfaction scores.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.origin}}/api/v2/product_ratings/product-one"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "data": {
+                        "id": "100bcbe8-b458-426a-83b6-000000000001",
+                        "type": "products",
+                        "attributes": {
+                            "ease_of_use": 9.1,
+                            "quality_of_support": 8.7
+                        }
+                    }
+                }
+            }
+        }
+    ]
+}

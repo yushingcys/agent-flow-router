@@ -44,18 +44,16 @@ export const zAspectRatio = z
     .describe("Output shape. HeyGen defaults to 16:9 for text-to-video.");
 
 /**
- * START: `POST /v3/models/videos` with a run-stable Idempotency-Key, so a
+ * START: the endpoint's own create call (`POST /v3/models/videos`, or
+ * `/v3/models/avatars` for Avatar 6) with a run-stable Idempotency-Key, so a
  * retried activity converges on one job. Non-2xx is DATA (nothing was
  * charged); a 2xx without a video_id is a deterministic contract breach.
  */
 export const videoStart = async (
     { data, utils }: { data: LifecycleStartData; utils: LifecycleUtils },
 ): Promise<LifecycleOutcome> => {
-    const res = await utils.http({
-        method: "POST",
-        path: "/v3/models/videos",
+    const res = await utils.request({
         headers: { "Idempotency-Key": data.run.runId + ":video" },
-        body: data.input.body ?? {},
     });
     if (res.status < 200 || res.status >= 300) {
         return { kind: "COMPLETED", httpStatus: res.status, output: res.body };

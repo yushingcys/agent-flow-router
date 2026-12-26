@@ -11,11 +11,11 @@ import {
 import { directTransport, Engine } from "@agent-flow/connector-engine";
 
 /**
- * THE bytedance test suite (fixture strategy v2): six minimal shared chains
- * in `fixtures/` exercise every endpoint of the provider. `{{request.url}}` /
+ * THE Seedance test suite (fixture strategy v2): six minimal shared chains
+ * in `fixtures/` exercise every video endpoint of the provider. `{{request.url}}` /
  * `{{request.origin}}` bind each chain to the endpoint under test, and every
  * Seedance model posts to the SAME create-task path and polls the SAME task
- * path — so one recorded chain genuinely serves all four.
+ * path - so one recorded chain genuinely serves them all.
  *
  * The happy and reference-video chains are LIVE RECORDINGS (real generations
  * on seedance-2.0-mini at 480p/4s); the three failure shapes and the poll-5xx
@@ -39,7 +39,7 @@ const REF_VIDEO_TOKENS = 80770;
 const endpointIds = async (): Promise<string[]> => {
     const bundle = await testBundle();
     return Object.keys(bundle.endpoints)
-        .filter((id) => id.startsWith("bytedance#"))
+        .filter((id) => id.startsWith("bytedance#v1/video/"))
         .sort();
 };
 
@@ -283,6 +283,17 @@ Deno.test("bytedance: estimates are deduced from the vendor's token formula", as
         duration: "auto",
     });
     assertEquals(auto.evidence, { "720p": 648000 });
+
+    // 2.5 Flash also holds the 30 s of input clips a reference run may bill:
+    // (5 + 30) s at 720p = 756,000 tokens at $4.30/1M.
+    const flash = await estimateFor("bytedance#v1/video/seedance-2.5-flash", {
+        content: [...text, {
+            type: "video_url",
+            video_url: { url: "https://example.test/clip.mp4" },
+            role: "reference_video",
+        }],
+    });
+    assertEquals(flash.evidence, { "720p_with_video": 756000 });
 });
 
 Deno.test("bytedance: the input schema rejects before the wire", async () => {

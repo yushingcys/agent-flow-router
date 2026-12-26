@@ -1,0 +1,43 @@
+{
+    "name": "synthetic-object",
+    "description": "SYNTHETIC EveryInfra 200 of a single-object action: `results` is one object, one charge. Shapes from the vendor's OpenAPI SocialResponse, values invented. ",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "id": "req_synthetic0001",
+                    "platform": "bilibili",
+                    "action": "profile",
+                    "results": {
+                        "user_id": "946974",
+                        "name": "Synthetic Studio",
+                        "url": "https://space.bilibili.com/946974",
+                        "level": 6,
+                        "follower_count": 19356604,
+                        "video_count": 963,
+                        "is_verified": true,
+                        "platform": "bilibili"
+                    },
+                    "billing": {
+                        "charged": true,
+                        "credits": 40,
+                        "cny": 0.003716,
+                        "list_price_credits": 40,
+                        "charged_usd": 0.000556,
+                        "balance_after_usd": 9.5,
+                        "tier_credits": 40
+                    },
+                    "quota": {
+                        "remaining_cny": 63.5,
+                        "remaining_credits": 684000
+                    }
+                }
+            }
+        }
+    ]
+}

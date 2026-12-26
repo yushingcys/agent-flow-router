@@ -1,0 +1,40 @@
+{
+    "name": "synthetic-interact-list",
+    "description": "SYNTHETIC: GET /v2/interact on a shared account: one session of this workspace, then one of another's that must never be relayed.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "success": true,
+                    "sessions": [
+                        {
+                            "id": "550e8400-e29b-41d4-a716-446655440000",
+                            "status": "active",
+                            "cdpUrl": "wss://hangar.firecrawl.dev/cdp?token=redacted",
+                            "liveViewUrl": "https://hangar.firecrawl.dev/live#redacted",
+                            "interactiveLiveViewUrl": "https://hangar.firecrawl.dev/live#redacted",
+                            "streamWebView": true,
+                            "createdAt": "2026-12-25T10:00:00Z",
+                            "lastActivity": "2026-12-25T10:04:00Z"
+                        },
+                        {
+                            "id": "another-workspace",
+                            "status": "active",
+                            "cdpUrl": "wss://hangar.firecrawl.dev/cdp?token=redacted",
+                            "liveViewUrl": "https://hangar.firecrawl.dev/live#redacted",
+                            "interactiveLiveViewUrl": "https://hangar.firecrawl.dev/live#redacted",
+                            "streamWebView": true,
+                            "createdAt": "2026-12-25T09:00:00Z",
+                            "lastActivity": "2026-12-25T10:04:00Z"
+                        }
+                    ]
+                }
+            }
+        }
+    ]
+}

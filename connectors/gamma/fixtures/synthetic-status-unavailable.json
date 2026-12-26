@@ -1,0 +1,33 @@
+{
+    "name": "synthetic-status-unavailable",
+    "description": "SYNTHETIC (no gamma key was available to record): the job starts, then the status read answers 503. It still runs upstream. Shapes from the OpenAPI blocks on developers.gamma.app, 2026-12-25; ids and urls are placeholders.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 202,
+                "body": {
+                    "generationId": "gen_abc123",
+                    "status": "pending",
+                    "warnings": []
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.origin}}/v1.0/agent/generations/gen_abc123"
+            },
+            "res": {
+                "status": 503,
+                "body": {
+                    "message": "Something went wrong",
+                    "statusCode": 503
+                }
+            }
+        }
+    ]
+}

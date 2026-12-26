@@ -1,0 +1,40 @@
+{
+    "name": "synthetic-linktree",
+    "description": "SYNTHETIC happy chain for scrapecreators#v1/linktree (1 credit): the documented example, scrubbed and trimmed.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.url}}?url=https%3A%2F%2Flinktr.ee%2Fexample"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "success": true,
+                    "credits_remaining": 24000,
+                    "credits_charged": 1,
+                    "id": 100,
+                    "username": "example username",
+                    "profilePictureUrl": "https://example.com/profilePictureUrl",
+                    "description": "example description",
+                    "verticals": [
+                        "example verticals"
+                    ],
+                    "linkPlatforms": [
+                        "example linkPlatforms"
+                    ],
+                    "timezone": "example timezone",
+                    "links": [
+                        {
+                            "id": 100,
+                            "type": "example type",
+                            "title": "example title",
+                            "url": "https://example.com/url"
+                        }
+                    ],
+                    "instagram": "https://example.com/instagram"
+                }
+            }
+        }
+    ]
+}

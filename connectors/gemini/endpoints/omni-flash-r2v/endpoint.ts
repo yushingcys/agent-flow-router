@@ -3,6 +3,7 @@ import { z } from "zod";
 import {
     estimateOmni,
     evidenceOmni,
+    omniNotes,
     pollOmni,
     startOmni,
     tokenModel,
@@ -28,6 +29,7 @@ export default defineEndpoint({
             "bound in the prompt with <IMAGE_REF_N> / <VIDEO_REF_N> " +
             "tags. 3-10 s with native audio, 360p to 4k.",
         notes: [
+            ...omniNotes,
             "Up to 6 reference images and 3 reference clips of at most " +
             "3 s each, plus one text block; each media block takes " +
             "exactly one of uri or data.",

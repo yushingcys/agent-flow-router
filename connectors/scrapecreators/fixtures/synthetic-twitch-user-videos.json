@@ -1,0 +1,47 @@
+{
+    "name": "synthetic-twitch-user-videos",
+    "description": "SYNTHETIC happy chain for scrapecreators#v1/twitch/user/videos (1 credit): the documented example, scrubbed and trimmed.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.url}}?handle=example"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "success": true,
+                    "credits_remaining": 24000,
+                    "credits_charged": 1,
+                    "id": "1234567890",
+                    "isLive": true,
+                    "currentViewersCount": 100,
+                    "stream": {
+                        "id": "1234567890",
+                        "createdAt": "2026-01-02T03:04:05.000Z",
+                        "game": {
+                            "id": "1234567890",
+                            "displayName": "example displayName",
+                            "__typename": "example __typename"
+                        },
+                        "type": "example type",
+                        "viewersCount": 100,
+                        "__typename": "example __typename",
+                        "tags": [
+                            {
+                                "id": "example id",
+                                "name": "example name",
+                                "__typename": "example __typename"
+                            }
+                        ]
+                    },
+                    "handle": "example handle",
+                    "displayName": "example displayName",
+                    "profileImageURL": "https://example.com/profileImageURL",
+                    "bannerImageURL": "https://example.com/bannerImageURL",
+                    "description": "example description"
+                }
+            }
+        }
+    ]
+}

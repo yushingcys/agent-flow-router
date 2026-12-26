@@ -1,0 +1,52 @@
+{
+    "name": "synthetic-happy",
+    "description": "SYNTHETIC - not recorded (no Litescrape key held, 2026-12-25): the shape follows the OpenAPI response of https://litescrape.com/docs/google-shopping-merchant-urls; values are placeholders. Replace via `deno task record`. A 200 carrying a result group (results): 1 Litescrape credit, RESULT 1.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "https://api.litescrape.com/api/google/shopping/merchant-urls",
+                "body": {
+                    "gl": "us",
+                    "hl": "en",
+                    "products": [
+                        {
+                            "gpcid": "2786756917538688235",
+                            "headline_offer_docid": "5148952067814683768",
+                            "merchant": "Target"
+                        }
+                    ]
+                }
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "search_metadata": {
+                        "status": "Success"
+                    },
+                    "search_parameters": {
+                        "gl": "us",
+                        "hl": "en",
+                        "products": [
+                            {
+                                "gpcid": "2786756917538688235",
+                                "headline_offer_docid": "5148952067814683768",
+                                "merchant": "Target"
+                            }
+                        ]
+                    },
+                    "results": [
+                        {
+                            "gpcid": "example gpcid",
+                            "headline_offer_docid": "example headline offer docid",
+                            "status": "example status",
+                            "merchant_url": "https://example.com/merchant_url"
+                        }
+                    ],
+                    "billed": true,
+                    "submit_feedback_for_this_response_here": "https://api.litescrape.com/api/feedback/example-not-a-valid-token"
+                }
+            }
+        }
+    ]
+}

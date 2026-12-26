@@ -1,0 +1,33 @@
+{
+    "name": "synthetic-themes",
+    "description": "SYNTHETIC (no gamma key was available to record): one page of built-in themes. The url asserts the pinned type. Shapes from the OpenAPI blocks on developers.gamma.app, 2026-12-25; ids and urls are placeholders.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.url}}?limit=1&type=standard"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "data": [
+                        {
+                            "id": "abc123",
+                            "name": "Prism",
+                            "type": "standard",
+                            "colorKeywords": [
+                                "light",
+                                "blue"
+                            ],
+                            "toneKeywords": [
+                                "playful"
+                            ]
+                        }
+                    ],
+                    "hasMore": true,
+                    "nextCursor": "next123"
+                }
+            }
+        }
+    ]
+}

@@ -1,0 +1,44 @@
+{
+    "name": "synthetic-agent-no-credit-figure",
+    "description": "SYNTHETIC (no gamma key was available to record): the job finishes but Gamma's charge lookup failed, so credits is empty. Shapes from the OpenAPI blocks on developers.gamma.app, 2026-12-25; ids and urls are placeholders.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 202,
+                "body": {
+                    "generationId": "gen_abc123",
+                    "status": "pending",
+                    "warnings": []
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.origin}}/v1.0/agent/generations/gen_abc123"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "generationId": "gen_abc123",
+                    "status": "completed",
+                    "warnings": [],
+                    "updatedTime": "2026-12-25T12:00:00.000Z",
+                    "gamma": {
+                        "gammaId": "g_xyz",
+                        "gammaUrl": "https://gamma.test/docs/redacted",
+                        "title": "Q3 Update"
+                    },
+                    "result": {
+                        "summary": "Done."
+                    },
+                    "credits": {}
+                }
+            }
+        }
+    ]
+}

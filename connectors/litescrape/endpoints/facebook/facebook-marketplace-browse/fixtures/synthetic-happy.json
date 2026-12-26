@@ -1,0 +1,52 @@
+{
+    "name": "synthetic-happy",
+    "description": "SYNTHETIC - not recorded (no Litescrape key held, 2026-12-25): the shape follows the OpenAPI response of https://litescrape.com/docs/facebook-marketplace-browse; values are placeholders. Replace via `deno task record`. A 200 carrying a result group (listings): 1 Litescrape credit, RESULT 1.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.litescrape.com/api/facebook/marketplace-browse?latitude=47.61&longitude=-122.33&query=bicycle&availability=sold&delivery_method=local_pickup&sort_by=creation_time_descend&limit=4"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "search_metadata": {
+                        "status": "Success"
+                    },
+                    "search_parameters": {
+                        "latitude": 47.61,
+                        "longitude": -122.33,
+                        "query": "bicycle",
+                        "availability": "sold",
+                        "delivery_method": "local_pickup",
+                        "sort_by": "creation_time_descend",
+                        "limit": 4
+                    },
+                    "listings": [
+                        {
+                            "id": "example id",
+                            "title": "example title",
+                            "price": {
+                                "formatted_amount": "example formatted amount",
+                                "amount_with_offset_in_currency": "example amount with offset in currency",
+                                "amount": "example amount"
+                            },
+                            "creation_time": 1,
+                            "delivery_types": [
+                                "example delivery types"
+                            ],
+                            "is_sold": true,
+                            "is_pending": false,
+                            "is_live": true,
+                            "is_hidden": false,
+                            "url": "https://example.com/url",
+                            "category_id": "example category id"
+                        }
+                    ],
+                    "billed": true,
+                    "submit_feedback_for_this_response_here": "https://api.litescrape.com/api/feedback/example-not-a-valid-token"
+                }
+            }
+        }
+    ]
+}

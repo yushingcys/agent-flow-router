@@ -1,0 +1,50 @@
+{
+    "name": "synthetic-happy",
+    "description": "SYNTHETIC — not recorded. Crustdata POST /social_post/search returning two posts (1.0 credit).",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 200,
+                "headers": {
+                    "x-credits-used": "1"
+                },
+                "body": {
+                    "posts": [
+                        {
+                            "share_url": "https://www.linkedin.com/posts/stripe_payments-activity-1",
+                            "date_posted": "2026-11-01T12:00:00Z",
+                            "text": "Announcing our latest billing API updates.",
+                            "actor": {
+                                "name": "Stripe",
+                                "crustdata_entity_id": 1001
+                            },
+                            "engagement": {
+                                "total_reactions": 84,
+                                "total_comments": 12
+                            }
+                        },
+                        {
+                            "share_url": "https://www.linkedin.com/posts/notion_agents-activity-2",
+                            "date_posted": "2026-11-02T15:30:00Z",
+                            "text": "How engineering teams ship faster with AI workflows.",
+                            "actor": {
+                                "name": "Notion",
+                                "crustdata_entity_id": 1003
+                            },
+                            "engagement": {
+                                "total_reactions": 61,
+                                "total_comments": 9
+                            }
+                        }
+                    ],
+                    "total_count": 2,
+                    "next_cursor": null
+                }
+            }
+        }
+    ]
+}

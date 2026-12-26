@@ -1,0 +1,59 @@
+{
+    "name": "synthetic-task-failed",
+    "description": "SYNTHETIC (no Meshy key was available to record): the task is accepted, then fails while it runs. Meshy refunds it. Shapes from the v2 OpenAPI and the Creative Lab pages, 2026-12-25; ids, times and urls are placeholders.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 202,
+                "body": {
+                    "id": "018a210d-8ba4-705c-b111-1f1776f7f578",
+                    "type": "rigging",
+                    "status": "PENDING",
+                    "progress": 0,
+                    "created_at": 1798156800000,
+                    "started_at": null,
+                    "finished_at": null,
+                    "expires_at": null,
+                    "preceding_tasks": 1,
+                    "consumed_credits": null,
+                    "task_error": null,
+                    "input": {},
+                    "output": null
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.origin}}/openapi/v2/tasks/018a210d-8ba4-705c-b111-1f1776f7f578"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "id": "018a210d-8ba4-705c-b111-1f1776f7f578",
+                    "type": "rigging",
+                    "status": "FAILED",
+                    "progress": 100,
+                    "created_at": 1798156800000,
+                    "started_at": 1798156805000,
+                    "finished_at": 1798156880000,
+                    "expires_at": null,
+                    "preceding_tasks": 0,
+                    "consumed_credits": 0,
+                    "task_error": {
+                        "type": "invalid_input",
+                        "code": "model_not_riggable",
+                        "message": "No humanoid character was found in the model.",
+                        "doc_url": "https://docs.meshy.ai/en/api/v2/errors#model-not-riggable"
+                    },
+                    "input": {},
+                    "output": null
+                }
+            }
+        }
+    ]
+}

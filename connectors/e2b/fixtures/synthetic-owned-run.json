@@ -1,0 +1,44 @@
+{
+    "name": "synthetic-owned-run",
+    "description": "SYNTHETIC run in an owned sandbox: connect (documented 200 for a running one), then execute. Nothing is deleted.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "https://api.e2b.app/v2/sandboxes/sbx1/connect",
+                "body": {
+                    "timeout": 90
+                }
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "templateID": "nlhz8vlwyupq845jsdg9",
+                    "sandboxID": "sbx1",
+                    "clientID": "6532622b",
+                    "alias": "code-interpreter-v1",
+                    "envdVersion": "0.12.0",
+                    "envdAccessToken": "envd-token",
+                    "trafficAccessToken": "traffic-token",
+                    "domain": null,
+                    "cpuCount": 2,
+                    "memoryMB": 1024
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "POST",
+                "url": "https://49999-sbx1.e2b.app/execute",
+                "body": {
+                    "code": "x",
+                    "language": "python"
+                }
+            },
+            "res": {
+                "status": 200,
+                "body": "{\"type\": \"number_of_executions\", \"execution_count\": 1}\n{\"type\": \"stdout\", \"text\": \"loading\\n\", \"timestamp\": null}\n{\"type\": \"stdout\", \"text\": \"done\\n\", \"timestamp\": null}\n{\"type\": \"result\", \"text\": \"42\", \"html\": null, \"png\": null, \"is_main_result\": true}\n{\"type\": \"end_of_execution\"}\n"
+            }
+        }
+    ]
+}

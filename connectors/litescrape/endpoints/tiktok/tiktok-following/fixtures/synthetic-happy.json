@@ -1,0 +1,54 @@
+{
+    "name": "synthetic-happy",
+    "description": "SYNTHETIC - not recorded (no Litescrape key held, 2026-12-25): the shape follows the OpenAPI response of https://litescrape.com/docs/tiktok-following; values are placeholders. Replace via `deno task record`. A 200 carrying a result group (users): 1 Litescrape credit, RESULT 1.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.litescrape.com/api/tiktok/following?handle=tiktok&count=3"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "search_metadata": {
+                        "status": "Success"
+                    },
+                    "search_parameters": {
+                        "handle": "tiktok",
+                        "count": 3
+                    },
+                    "users": [
+                        {
+                            "stats": {
+                                "diggCount": 1,
+                                "followerCount": 1,
+                                "followingCount": 1,
+                                "friendCount": 1,
+                                "heart": 1,
+                                "heartCount": 1,
+                                "videoCount": 1
+                            },
+                            "statsV2": {
+                                "diggCount": "example diggCount",
+                                "followerCount": "example followerCount",
+                                "followingCount": "example followingCount",
+                                "friendCount": "example friendCount",
+                                "heart": "example heart",
+                                "heartCount": "example heartCount",
+                                "videoCount": "example videoCount"
+                            },
+                            "user": {
+                                "id": "example id",
+                                "nickname": "example nickname",
+                                "uniqueId": "example uniqueId",
+                                "verified": true
+                            }
+                        }
+                    ],
+                    "billed": true,
+                    "submit_feedback_for_this_response_here": "https://api.litescrape.com/api/feedback/example-not-a-valid-token"
+                }
+            }
+        }
+    ]
+}

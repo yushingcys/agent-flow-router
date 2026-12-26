@@ -1,0 +1,21 @@
+{
+    "name": "synthetic-not-found",
+    "description": "SYNTHETIC problem document: another workspace's message id is unknown inside this project.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.photon.codes/v1/projects/pho_prj_00000000000000000000000001/messages/pho_msg_other"
+            },
+            "res": {
+                "status": 404,
+                "body": {
+                    "type": "https://photon.codes/docs/problems/message-not-found",
+                    "code": "MESSAGE_NOT_FOUND",
+                    "title": "Message Not Found",
+                    "status": 404
+                }
+            }
+        }
+    ]
+}

@@ -1,0 +1,29 @@
+{
+    "higgsfield/cinema-studio/4.0": {
+        "prompt": "<<<image_1>>> walks through neon rain",
+        "image_urls": [
+            "https://example.test/hero.jpg"
+        ],
+        "camera_movement": "dolly-in",
+        "camera_lens": "anamorphic"
+    },
+    "higgsfield/genjutsu/motion-transfer/v1.0": {
+        "video_url": "https://example.test/dance.mp4",
+        "image_urls": [
+            "https://example.test/hero.jpg"
+        ]
+    },
+    "higgsfield/genjutsu/object-swap/v1.0": {
+        "video_url": "https://example.test/dance.mp4",
+        "image_urls": [
+            "https://example.test/hero.jpg"
+        ],
+        "prompt": "swap the cup for this can",
+        "resolution": "1080p"
+    },
+    "higgsfield/genjutsu/restyle/v1.0": {
+        "video_url": "https://example.test/dance.mp4",
+        "preset_id": "c2143317-f28d-4c3c-a0b8-39bd547e08a7",
+        "resolution": "480p"
+    }
+}

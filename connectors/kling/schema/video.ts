@@ -38,12 +38,13 @@ export function promptItem(maxChars: number, describe: string) {
 /** `settings.resolution` — a PRICE SELECTOR on every endpoint. */
 export function zResolution<const T extends readonly [string, ...string[]]>(
     values: T,
+    vendorDefault: T[number] = "720p",
 ) {
     return z
         .enum(values)
         .describe(
             `Output resolution (${values.join(" | ")}). Selects the ` +
-                "per-second rate. Kling defaults to 720p.",
+                `per-second rate. Kling defaults to ${vendorDefault}.`,
         );
 }
 

@@ -1,0 +1,43 @@
+{
+    "name": "synthetic-happy",
+    "description": "SYNTHETIC - not recorded (no Litescrape key held, 2026-12-25): the shape follows the OpenAPI response of https://litescrape.com/docs/instagram-location-posts; values are placeholders. Replace via `deno task record`. A 200 carrying a result group (posts): 1 Litescrape credit, RESULT 1.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.litescrape.com/api/instagram/location-posts?location_id=212988663&limit=1&match_location=area"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "search_metadata": {
+                        "status": "Success"
+                    },
+                    "search_parameters": {
+                        "location_id": "212988663",
+                        "limit": 1,
+                        "match_location": "area"
+                    },
+                    "posts": [
+                        {
+                            "id": "example id",
+                            "shortcode": "example shortcode",
+                            "url": "https://example.com/url",
+                            "author": null,
+                            "coauthors": [],
+                            "tagged_users": [],
+                            "caption": null,
+                            "caption_edited": true,
+                            "hashtags": [],
+                            "mentions": [],
+                            "published_at": 1,
+                            "likes": null
+                        }
+                    ],
+                    "billed": true,
+                    "submit_feedback_for_this_response_here": "https://api.litescrape.com/api/feedback/example-not-a-valid-token"
+                }
+            }
+        }
+    ]
+}

@@ -1,0 +1,21 @@
+{
+    "name": "synthetic-unauthorized",
+    "description": "SYNTHETIC 401 in Twilio's documented error shape.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://lookups.twilio.com/v2/PhoneNumbers/%2B14159929960"
+            },
+            "res": {
+                "status": 401,
+                "body": {
+                    "code": 20003,
+                    "message": "Authenticate",
+                    "more_info": "https://www.twilio.com/docs/errors/20003",
+                    "status": 401
+                }
+            }
+        }
+    ]
+}

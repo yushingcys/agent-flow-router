@@ -20,9 +20,12 @@ export default defineEndpoint({
         docsUrl: "https://cloro.dev/docs/api-reference/endpoint/monitor-google",
         categories: ["web-search", "seo", "geo"],
         notes: [
-            "Billing: 5 credits per request (3 base + 2 sync surcharge), " +
-            "plus 2 credits per page after the first, plus 2 credits for " +
-            "the AI Overview add-on (aioverview or paaAioverview).",
+            "Billing: 3 credits per request, plus 2 credits per page after " +
+            "the first, plus 2 credits for the AI Overview add-on " +
+            "(aioverview or paaAioverview).",
+            "Google asks for sign-in from page 4, so more than 3 pages " +
+            "needs udm 54, 57 or 61, or infiniteScroll on a phone device; " +
+            "otherwise cloro answers 400.",
         ],
     },
     request: { method: "POST", path: "/monitor/google" },
@@ -43,9 +46,8 @@ export default defineEndpoint({
                 call: {
                     kind: UsageModelKind.PER_CALL,
                     label: "base fee",
-                    description: "3 base credits + 2 sync surcharge; " +
-                        "includes the first page",
-                    consumes: { credit: "default", amount: 5 },
+                    description: "3 base credits; includes the first page",
+                    consumes: { credit: "default", amount: 3 },
                 },
                 extra_page: {
                     kind: UsageModelKind.PER_UNIT,

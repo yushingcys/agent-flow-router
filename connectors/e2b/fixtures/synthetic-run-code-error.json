@@ -1,0 +1,66 @@
+{
+    "name": "synthetic-run-code-error",
+    "description": "SYNTHETIC throwaway run whose code raises: a 200 with the exception as data. The create reply omits the size, as the docs' own sample does, so it is read from the sandbox.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "https://api.e2b.app/v2/sandboxes"
+            },
+            "res": {
+                "status": 201,
+                "headers": {
+                    "date": "Fri, 25 Dec 2026 12:00:00 GMT"
+                },
+                "body": {
+                    "templateID": "nlhz8vlwyupq845jsdg9",
+                    "sandboxID": "sbx1",
+                    "clientID": "6532622b",
+                    "alias": "code-interpreter-v1",
+                    "envdVersion": "0.12.0",
+                    "envdAccessToken": "envd-token",
+                    "trafficAccessToken": "traffic-token",
+                    "domain": null
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "POST",
+                "url": "https://49999-sbx1.e2b.app/execute"
+            },
+            "res": {
+                "status": 200,
+                "body": "{\"type\": \"error\", \"name\": \"ZeroDivisionError\", \"value\": \"division by zero\", \"traceback\": \"Traceback (most recent call last): ...\"}\n{\"type\": \"end_of_execution\"}\n"
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.e2b.app/sandboxes/sbx1"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "sandboxID": "sbx1",
+                    "state": "running",
+                    "cpuCount": 2,
+                    "memoryMB": 512
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "DELETE",
+                "url": "https://api.e2b.app/sandboxes/sbx1"
+            },
+            "res": {
+                "status": 204,
+                "headers": {
+                    "date": "Fri, 25 Dec 2026 12:00:01 GMT"
+                },
+                "body": null
+            }
+        }
+    ]
+}

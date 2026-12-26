@@ -1,0 +1,95 @@
+{
+    "name": "synthetic-task-succeeded",
+    "description": "SYNTHETIC (no Meshy key was available to record): the happy chain every v2 endpoint shares. The create answers 202 with the task object, one PENDING read asks for a 3 second wait, then SUCCEEDED. consumed_credits is null (Meshy could not read the charge), so each endpoint settles on its own rate card. Shapes from the v2 OpenAPI and the Creative Lab pages, 2026-12-25; ids, times and urls are placeholders.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 202,
+                "body": {
+                    "id": "018a210d-8ba4-705c-b111-1f1776f7f578",
+                    "type": "image-to-3d",
+                    "status": "PENDING",
+                    "progress": 0,
+                    "created_at": 1798156800000,
+                    "started_at": null,
+                    "finished_at": null,
+                    "expires_at": null,
+                    "preceding_tasks": 1,
+                    "consumed_credits": null,
+                    "task_error": null,
+                    "input": {},
+                    "output": null
+                },
+                "headers": {
+                    "retry-after": "3"
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.origin}}/openapi/v2/tasks/018a210d-8ba4-705c-b111-1f1776f7f578"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "id": "018a210d-8ba4-705c-b111-1f1776f7f578",
+                    "type": "image-to-3d",
+                    "status": "PENDING",
+                    "progress": 0,
+                    "created_at": 1798156800000,
+                    "started_at": null,
+                    "finished_at": null,
+                    "expires_at": null,
+                    "preceding_tasks": 1,
+                    "consumed_credits": null,
+                    "task_error": null,
+                    "input": {},
+                    "output": null
+                },
+                "headers": {
+                    "retry-after": "3"
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.origin}}/openapi/v2/tasks/018a210d-8ba4-705c-b111-1f1776f7f578"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "id": "018a210d-8ba4-705c-b111-1f1776f7f578",
+                    "type": "image-to-3d",
+                    "status": "SUCCEEDED",
+                    "progress": 100,
+                    "created_at": 1798156800000,
+                    "started_at": 1798156805000,
+                    "finished_at": 1798156880000,
+                    "expires_at": 1798416080000,
+                    "preceding_tasks": 0,
+                    "consumed_credits": null,
+                    "task_error": null,
+                    "input": {},
+                    "output": {
+                        "model_urls": {
+                            "glb": "https://assets.meshy.test/redacted/model.glb"
+                        },
+                        "thumbnail_url": "https://assets.meshy.test/redacted/preview.png",
+                        "texture_urls": [
+                            {
+                                "base_color": "https://assets.meshy.test/redacted/base_color.png"
+                            }
+                        ],
+                        "face_count": 120000
+                    }
+                }
+            }
+        }
+    ]
+}

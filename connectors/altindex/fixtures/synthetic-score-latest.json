@@ -1,0 +1,33 @@
+{
+    "name": "synthetic-score-latest",
+    "description": "SYNTHETIC - not recorded (no key held, 2026-12-25). The example response printed at developers.altindex.com.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://v2.api.altindex.com/api/score/latest?tickers=AAPL"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "as_of": "2026-09-09T18:42:07Z",
+                    "results": [
+                        {
+                            "ticker": "AAPL",
+                            "date": "2026-09-08",
+                            "composite": 78,
+                            "audience": 71,
+                            "employment": 64,
+                            "customer": null,
+                            "fundamental": 55,
+                            "confidence": 82,
+                            "ai_price": 331.64,
+                            "anchor_price": 318.22
+                        }
+                    ],
+                    "errors": []
+                }
+            }
+        }
+    ]
+}

@@ -1,0 +1,45 @@
+{
+    "name": "synthetic-happy",
+    "description": "SYNTHETIC — not recorded. Crustdata POST /web/search/live returning 3 results (1 credit).",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 200,
+                "headers": {
+                    "x-credits-used": "1"
+                },
+                "body": {
+                    "results": [
+                        {
+                            "source": "news",
+                            "title": "Fintech infrastructure funding surges in Q4",
+                            "url": "https://example.com/news/fintech-q4",
+                            "snippet": "Enterprise payment APIs raised $1.4B across 18 Series A and B rounds."
+                        },
+                        {
+                            "source": "web",
+                            "title": "Stripe Developer Documentation",
+                            "url": "https://docs.stripe.com",
+                            "snippet": "Accept payments and automate financial workflows."
+                        },
+                        {
+                            "source": "web",
+                            "title": "Modern Treasury Blog",
+                            "url": "https://www.moderntreasury.com/journal",
+                            "snippet": "Payment operations for high-growth platforms."
+                        }
+                    ],
+                    "metadata": {
+                        "total_results": 3,
+                        "failed_pages": 0,
+                        "empty_pages": 0
+                    }
+                }
+            }
+        }
+    ]
+}

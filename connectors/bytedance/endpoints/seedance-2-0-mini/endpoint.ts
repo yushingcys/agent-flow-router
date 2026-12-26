@@ -1,9 +1,10 @@
 import { defineEndpoint, Unit, UsageModelKind } from "@shared/core";
+import { taskPoll, taskStart, videoNotes } from "../../schema/task.ts";
 import { zSeedance20MiniBody } from "./schema/inputs.ts";
 
 /**
  * Seedance 2.0 Mini — the cheapest tier (480p/720p) with audio-visual sync,
- * for bulk generation. Async machinery is inherited from the provider.
+ * for bulk generation. Async machinery is the shared task lifecycle.
  */
 export default defineEndpoint({
     meta: {
@@ -23,6 +24,7 @@ export default defineEndpoint({
             "high-volume variant generation, A/B testing creative, cheap " +
             "first passes before re-running a winner on a higher tier.",
         categories: ["video-generation"],
+        notes: videoNotes,
     },
     /** PUBLIC identity: the friendly model name (design D1). */
     endpoint: "/v1/video/seedance-2.0-mini",
@@ -46,6 +48,7 @@ export default defineEndpoint({
             }),
         }),
     },
+    lifecycle: { start: taskStart, poll: taskPoll },
     usage: {
         /** The VENDOR's published rate card, both columns (design D2/D3). */
         model: {

@@ -1,0 +1,48 @@
+{
+    "name": "synthetic-insufficient-credits",
+    "description": "SYNTHETIC - from the documented response shape (docs.reversecontact.com/openapi.json, 2026-12-25): a submit refused before any task exists.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 402,
+                "body": {
+                    "success": false,
+                    "data": null,
+                    "error": {
+                        "code": "INSUFFICIENT_CREDITS",
+                        "message": "No credits left"
+                    },
+                    "quotas": {
+                        "creditsConsumed": 0,
+                        "workspace": {
+                            "id": "ws_abc123",
+                            "credits": {
+                                "total": 60000,
+                                "used": 4539,
+                                "left": 55461
+                            },
+                            "hasUnlimitedCredits": false,
+                            "allowDailyOvercost": false,
+                            "minuteRateLimit": {
+                                "limit": 100,
+                                "used": 1,
+                                "left": 99,
+                                "nextReset": "2026-12-25T14:16:00.000Z"
+                            },
+                            "bulkShare": null
+                        },
+                        "key": null
+                    },
+                    "metadata": {
+                        "requestId": "a9a842f2-ac02-4f37-aa4f-b8c738dd74af",
+                        "executionTimeMs": 95
+                    }
+                }
+            }
+        }
+    ]
+}

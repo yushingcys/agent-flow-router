@@ -1,0 +1,64 @@
+{
+    "name": "synthetic-happy",
+    "description": "SYNTHETIC - not recorded. Shape from the Company mna_and_investment reference (agent-docs.akta.pro, 2026-12-25), trimmed; people, companies, ids and URLs are placeholders.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.akta.pro/api/v1/company/enrichment/mna_and_investment/canva.com"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "data": {
+                        "uuid": "00000l1",
+                        "mna_and_investment": {
+                            "mna_overview": {
+                                "total_mna": 14,
+                                "last_mna_date": {
+                                    "month": 4,
+                                    "year": 2026
+                                }
+                            },
+                            "mna": [
+                                {
+                                    "id": 1,
+                                    "acquiree": {
+                                        "name": "Sample Target",
+                                        "uuid": "0002wxa"
+                                    },
+                                    "announced_date": {
+                                        "month": 4,
+                                        "year": 2026
+                                    }
+                                }
+                            ],
+                            "investment_overview": {
+                                "total_investment": 4,
+                                "last_investment_date": {
+                                    "month": 12,
+                                    "year": 2025
+                                }
+                            },
+                            "investment": [
+                                {
+                                    "id": 2,
+                                    "investee": {
+                                        "name": "Sample Investee",
+                                        "uuid": "00000hy"
+                                    },
+                                    "announced_date": {
+                                        "month": 12,
+                                        "year": 2025
+                                    }
+                                }
+                            ],
+                            "note": "Additional data: 13 more acquisitions; 3 more investments."
+                        }
+                    },
+                    "credits_consumed": 5
+                }
+            }
+        }
+    ]
+}

@@ -1,0 +1,32 @@
+{
+    "name": "synthetic-cases-changes-ok",
+    "description": "SYNTHETIC - not recorded. Shape from the vendor OpenAPI (api.vaquill.ai/external/openapi.json, 2026-12-25), trimmed; people, parties and texts are placeholders. GET /us/cases/changes.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.vaquill.ai/api/v1/us/cases/changes?since=2026-11-01T00%3A00%3A00Z&limit=1"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "results": [
+                        {
+                            "caseId": "USCASE_1C4EE9310C9D69E89F2E",
+                            "changeType": "upsert",
+                            "updatedAt": "2026-11-02T00:00:00Z"
+                        }
+                    ],
+                    "count": 1,
+                    "since": "2026-11-01T00:00:00Z",
+                    "asOf": "2026-11-02T00:05:00Z",
+                    "dataVersion": null,
+                    "hasMore": false,
+                    "nextCursor": null,
+                    "creditsConsumed": 1,
+                    "processingTimeMs": 12.5
+                }
+            }
+        }
+    ]
+}

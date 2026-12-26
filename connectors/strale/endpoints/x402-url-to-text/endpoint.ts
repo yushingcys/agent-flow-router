@@ -11,6 +11,9 @@ export default defineEndpoint({
         description:
             "Get the text of a web page quickly, without rendering JavaScript. Suits most content sites. Source: HTTP fetch + HTML-to-plaintext conversion.",
         categories: ["web-scraping"],
+        notes: [
+            "Runs the same Strale capability as `x402/v2/url-to-text`; both x402 protocol versions are listed.",
+        ],
     },
     endpoint: "/x402/url-to-text",
     request: { method: "POST", path: "/v1/do" },

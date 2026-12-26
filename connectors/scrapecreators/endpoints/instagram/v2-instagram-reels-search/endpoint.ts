@@ -5,10 +5,9 @@ import { zQuery } from "./schema/inputs.ts";
 export default defineEndpoint({
     meta: {
         displayName: "ScrapeCreators Instagram: Search Reels",
-        summary:
-            "Use this when you only want Google-indexed Instagram reels matching a keyword or phrase, with optional date filters and pagination.",
+        summary: "Find Google-indexed Instagram reels by keyword or phrase.",
         description:
-            "Use this when you only want Google-indexed Instagram reels matching a keyword or phrase, with optional date filters and pagination. It returns reel media, engagement, owner, location, and audio details. Results are best-effort rather than a complete Instagram-native search. For Instagram-curated topic posts, use /v1/instagram/search/popular. For an exact hashtag across posts and reels, use /v1/instagram/search/hashtag. Pages 1 through 11 are supported; page 12 or greater returns a 400 response.",
+            "Find Google-indexed Instagram reels by keyword or phrase. Results are best-effort, not a complete Instagram search. For a custom date range, send both start_date and end_date in the same request. Reels must have an Instagram publication date within the range, inclusive in UTC. Google may miss reels it did not index with a matching date. Pages 1 through 11 are supported. Repeat the same query and filters when following next_page. A custom-range page with no matching reels returns an uncharged 404; if next_page is non-null, you can continue there. For Instagram-curated topic posts, use /v1/instagram/search/popular. For an exact hashtag across posts and reels, use /v1/instagram/search/hashtag.",
         docsUrl: "https://docs.scrapecreators.com/v2/instagram/reels/search",
         categories: ["instagram"],
     },

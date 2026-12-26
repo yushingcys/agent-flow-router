@@ -1,0 +1,38 @@
+{
+    "name": "synthetic-failed",
+    "description": "SYNTHETIC — not recorded. Exa /agent/runs job that transitions to failed status during polling.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "https://api.exa.ai/agent/runs"
+            },
+            "res": {
+                "status": 201,
+                "body": {
+                    "id": "run_fail_99",
+                    "object": "agent_run",
+                    "status": "queued"
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.exa.ai/agent/runs/run_fail_99"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "id": "run_fail_99",
+                    "object": "agent_run",
+                    "status": "failed",
+                    "error": {
+                        "code": "AGENT_EXECUTION_ERROR",
+                        "message": "Agent run failed upstream"
+                    }
+                }
+            }
+        }
+    ]
+}

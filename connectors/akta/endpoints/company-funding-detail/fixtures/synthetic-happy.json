@@ -1,0 +1,57 @@
+{
+    "name": "synthetic-happy",
+    "description": "SYNTHETIC - not recorded. Shape from the Company funding_detail reference (agent-docs.akta.pro, 2026-12-25), trimmed; people, companies, ids and URLs are placeholders.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.akta.pro/api/v1/company/enrichment/funding_detail/canva.com"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "data": {
+                        "uuid": "00000l1",
+                        "funding_detail": {
+                            "funding_overview": {
+                                "funding_stage": {
+                                    "code": "private_equity",
+                                    "label": "Private Equity"
+                                },
+                                "last_funding_date": {
+                                    "month": 6,
+                                    "year": 2026
+                                },
+                                "total_funding_usd": 2533500000
+                            },
+                            "funding_rounds": [
+                                {
+                                    "id": 1,
+                                    "date": {
+                                        "month": 6,
+                                        "year": 2026
+                                    },
+                                    "round": {
+                                        "code": "private_equity_round",
+                                        "label": "Private equity round"
+                                    }
+                                }
+                            ],
+                            "investors": [
+                                {
+                                    "name": "Sample Investor",
+                                    "type": {
+                                        "code": "private",
+                                        "label": "Private"
+                                    },
+                                    "uuid": "00000k3"
+                                }
+                            ]
+                        }
+                    },
+                    "credits_consumed": 3
+                }
+            }
+        }
+    ]
+}

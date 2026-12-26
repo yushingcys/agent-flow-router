@@ -1,0 +1,51 @@
+{
+    "name": "synthetic-opinions-batch-ok",
+    "description": "SYNTHETIC - not recorded. Shape from the vendor OpenAPI (api.vaquill.ai/external/openapi.json, 2026-12-25), trimmed; people, parties and texts are placeholders. POST /us/opinions/batch.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "https://api.vaquill.ai/api/v1/us/opinions/batch",
+                "body": {
+                    "opinionIds": [
+                        "USOP_E4BDE4235B8044C01030",
+                        "USOP_0123456789ABCDEF0123"
+                    ],
+                    "format": "text"
+                }
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "results": [
+                        {
+                            "opinionId": "USOP_E4BDE4235B8044C01030",
+                            "caseId": "USCASE_1C4EE9310C9D69E89F2E",
+                            "caseName": "Sample v. Example",
+                            "courtId": "US_FED_SCOTUS",
+                            "courtName": "Supreme Court of the United States",
+                            "decisionDate": "1973-01-22",
+                            "ordinal": 1,
+                            "kind": "lead",
+                            "isPerCuriam": false,
+                            "authorName": "Sample Justice",
+                            "textFromOcr": false,
+                            "qualityFlags": [],
+                            "format": "text",
+                            "body": "Placeholder opinion text."
+                        }
+                    ],
+                    "notFound": [
+                        "USOP_0123456789ABCDEF0123"
+                    ],
+                    "bodyUnavailable": [],
+                    "deferred": [],
+                    "count": 1,
+                    "duplicatesCollapsed": 0,
+                    "creditsConsumed": 2,
+                    "processingTimeMs": 12.5
+                }
+            }
+        }
+    ]
+}

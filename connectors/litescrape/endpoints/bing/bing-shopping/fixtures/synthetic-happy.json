@@ -1,0 +1,43 @@
+{
+    "name": "synthetic-happy",
+    "description": "SYNTHETIC - not recorded (no Litescrape key held, 2026-12-25): the shape follows the OpenAPI response of https://litescrape.com/docs/bing-shopping; values are placeholders. Replace via `deno task record`. A 200 carrying a result group (shopping_results): 1 Litescrape credit, RESULT 1.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.litescrape.com/api/bing/shopping?q=coffee+maker&mkt=en-US"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "search_metadata": {
+                        "status": "Success"
+                    },
+                    "search_parameters": {
+                        "q": "coffee maker",
+                        "mkt": "en-US"
+                    },
+                    "shopping_results": [
+                        {
+                            "title": "example title",
+                            "link": "https://example.com/link",
+                            "product_token": "example product token",
+                            "price": "example price",
+                            "extracted_price": 1.5,
+                            "seller": "example seller",
+                            "rating": 1.5,
+                            "reviews": "example reviews",
+                            "thumbnails": [
+                                "https://example.com/thumbnails"
+                            ],
+                            "free_shipping": true,
+                            "special_offer": "example special offer"
+                        }
+                    ],
+                    "billed": true,
+                    "submit_feedback_for_this_response_here": "https://api.litescrape.com/api/feedback/example-not-a-valid-token"
+                }
+            }
+        }
+    ]
+}

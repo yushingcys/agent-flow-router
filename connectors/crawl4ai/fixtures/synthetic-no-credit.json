@@ -1,0 +1,29 @@
+{
+    "name": "synthetic-no-credit",
+    "description": "SYNTHETIC 402 no_credit in the documented shape: message, balance and actions address the account holder and must not be relayed.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 402,
+                "body": {
+                    "error": "no_credit",
+                    "balance": -0.5,
+                    "message": "Your balance is -0.50. Start a plan: https://pay.crawl4ai.com/x",
+                    "actions": {
+                        "subscribe": "https://pay.crawl4ai.com/x"
+                    },
+                    "failure": {
+                        "reason": "payment_required",
+                        "failed_by": "caller",
+                        "message": "No credit left.",
+                        "retry": false
+                    }
+                }
+            }
+        }
+    ]
+}

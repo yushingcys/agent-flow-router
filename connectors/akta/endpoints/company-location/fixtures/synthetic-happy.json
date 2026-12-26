@@ -1,0 +1,45 @@
+{
+    "name": "synthetic-happy",
+    "description": "SYNTHETIC - not recorded. Shape from the Company location reference (agent-docs.akta.pro, 2026-12-25), trimmed; people, companies, ids and URLs are placeholders.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.akta.pro/api/v1/company/enrichment/location/canva.com"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "data": {
+                        "uuid": "00000l1",
+                        "location": {
+                            "hq": {
+                                "city": "Sydney",
+                                "country": "AUS",
+                                "region": "Oceania"
+                            },
+                            "market_served": {
+                                "is_global": true
+                            },
+                            "offices": [
+                                {
+                                    "city": "Sydney",
+                                    "country": "AUS",
+                                    "description": "Headquarters.",
+                                    "source": [
+                                        "https://example.com/a"
+                                    ],
+                                    "type": {
+                                        "code": "headquarters",
+                                        "label": "Headquarters"
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    "credits_consumed": 0.5
+                }
+            }
+        }
+    ]
+}

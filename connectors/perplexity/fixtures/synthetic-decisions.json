@@ -1,0 +1,41 @@
+{
+    "name": "synthetic-decisions",
+    "description": "SYNTHETIC POST /v1/decisions web_grounding chain from the documented DecisionsResponse: 1 question, 1 search, 1,663 input tokens (the vendor guide's example).",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "model": "pplx-decider-v1.3",
+                    "answers": {
+                        "supported": {
+                            "type": "noul",
+                            "noul": 0.998
+                        }
+                    },
+                    "usage": {
+                        "input_tokens": 1663,
+                        "output_tokens": 1,
+                        "tool_calls_details": {
+                            "search_web": {
+                                "invocation": 1
+                            }
+                        }
+                    },
+                    "search_results": [
+                        {
+                            "title": "NASA",
+                            "url": "https://nssdc.example.gov/jwst",
+                            "snippet": "JWST launched on 25 December 2021",
+                            "last_updated": "2026-11-04"
+                        }
+                    ]
+                }
+            }
+        }
+    ]
+}

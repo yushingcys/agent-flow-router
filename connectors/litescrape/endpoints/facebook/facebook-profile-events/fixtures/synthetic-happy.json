@@ -1,0 +1,51 @@
+{
+    "name": "synthetic-happy",
+    "description": "SYNTHETIC - not recorded (no Litescrape key held, 2026-12-25): the shape follows the OpenAPI response of https://litescrape.com/docs/facebook-profile-events; values are placeholders. Replace via `deno task record`. A 200 carrying a result group (events): 1 Litescrape credit, RESULT 1.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.litescrape.com/api/facebook/profile-events?handle=NASA"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "search_metadata": {
+                        "status": "Success"
+                    },
+                    "search_parameters": {
+                        "handle": "NASA"
+                    },
+                    "events": [
+                        {
+                            "id": "example id",
+                            "name": "example name",
+                            "url": "https://example.com/url",
+                            "displayed_time": "example displayed time",
+                            "place": "example place",
+                            "online": null,
+                            "image_url": "https://example.com/image_url",
+                            "description": null,
+                            "event_creator": {
+                                "id": "example id",
+                                "name": "example name",
+                                "type": "example type",
+                                "url": "https://example.com/url"
+                            },
+                            "event_place": {
+                                "id": "example id",
+                                "name": "example name",
+                                "type": "example type",
+                                "city": "example city"
+                            },
+                            "start_timestamp": 1,
+                            "event_kind": "example event kind"
+                        }
+                    ],
+                    "billed": true,
+                    "submit_feedback_for_this_response_here": "https://api.litescrape.com/api/feedback/example-not-a-valid-token"
+                }
+            }
+        }
+    ]
+}

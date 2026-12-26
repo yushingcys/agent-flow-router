@@ -1,0 +1,30 @@
+{
+    "name": "synthetic-submit-rejected",
+    "description": "SYNTHETIC (no higgsfield key was available to record): the quote succeeds, then the submit is refused for an empty balance. Shapes from docs.higgsfield.ai (requests, billing and each model page), 2026-12-25; ids and urls are placeholders.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{estimate.url}}"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "usd": "2.3112"
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 403,
+                "body": {
+                    "detail": "Not enough credits"
+                }
+            }
+        }
+    ]
+}

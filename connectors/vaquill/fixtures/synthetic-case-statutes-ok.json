@@ -1,0 +1,42 @@
+{
+    "name": "synthetic-case-statutes-ok",
+    "description": "SYNTHETIC - not recorded. Shape from the vendor OpenAPI (api.vaquill.ai/external/openapi.json, 2026-12-25), trimmed; people, parties and texts are placeholders. GET /us/cases/{case_id}/statutes.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.vaquill.ai/api/v1/us/cases/USCASE_1C4EE9310C9D69E89F2E/statutes?resolvedOnly=true&limit=1"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "count": 1,
+                    "limit": 1,
+                    "offset": 0,
+                    "hasMore": true,
+                    "creditsConsumed": 1,
+                    "processingTimeMs": 12.5,
+                    "caseId": "USCASE_1C4EE9310C9D69E89F2E",
+                    "results": [
+                        {
+                            "actId": "USC_T42_C21_S1983",
+                            "citation": "42 U.S.C. § 1983",
+                            "citationText": "42 U.S.C. § 1983",
+                            "corpusType": "statute",
+                            "jurisdiction": "US",
+                            "pinpoints": [],
+                            "subsections": [],
+                            "mentionCount": 2,
+                            "resolutionStatus": "resolved"
+                        }
+                    ],
+                    "coverage": {
+                        "complete": true,
+                        "checkedAt": null,
+                        "message": null
+                    }
+                }
+            }
+        }
+    ]
+}

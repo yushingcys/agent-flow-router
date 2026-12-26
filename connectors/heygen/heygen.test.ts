@@ -30,7 +30,7 @@ const VOICE: OwnedResource = {
 };
 const PUBLIC_VOICE = "83548de556df48ba8c09c42a57c51d85";
 
-Deno.test("heygen: ten catalog endpoints, one auth fn, shared lifecycle fns", async () => {
+Deno.test("heygen: thirteen catalog endpoints, one auth fn, shared lifecycle fns", async () => {
     const bundle = await testBundle();
     const ids = Object.keys(bundle.endpoints)
         .filter((id) => id.startsWith("heygen#")).sort();
@@ -38,6 +38,9 @@ Deno.test("heygen: ten catalog endpoints, one auth fn, shared lifecycle fns", as
         "heygen#promo/text-to-speech/turbo-free",
         "heygen#speech-to-speech",
         "heygen#text-to-speech",
+        "heygen#v1/decision/heygen-decision-1",
+        "heygen#v1/video/heygen-avatar-6-i2v",
+        "heygen#v1/video/heygen-avatar-6-r2v",
         "heygen#v1/video/heygen-video-1-i2v",
         "heygen#v1/video/heygen-video-1-r2v",
         "heygen#v1/video/heygen-video-1-t2v",
@@ -59,6 +62,8 @@ Deno.test("heygen: ten catalog endpoints, one auth fn, shared lifecycle fns", as
         "heygen#v1/video/heygen-video-1-t2v",
         "heygen#v1/video/heygen-video-1-i2v",
         "heygen#v1/video/heygen-video-1-r2v",
+        "heygen#v1/video/heygen-avatar-6-i2v",
+        "heygen#v1/video/heygen-avatar-6-r2v",
     ];
     assertEquals(new Set(videos.map((id) => key(id, "start"))).size, 1);
     assertEquals(new Set(videos.map((id) => key(id, "poll"))).size, 1);
@@ -312,4 +317,91 @@ Deno.test("heygen video: a failed job and a rejected submit are zero-billed", as
     });
     assertEquals(rejected.httpStatus, 401);
     assertEquals(rejected.usage.credits, {});
+});
+
+Deno.test("heygen avatar 6: billed on the finished length, 10-minute hold", async () => {
+    const media = (url: string) => ({ type: "url", url });
+    const AUDIO = media("https://example.com/speech.wav");
+    const PHOTO = [media("https://example.com/host.jpg")];
+    const CLIP = [media("https://example.com/robot.mp4")];
+    // dollars per minute, from HeyGen's own price table
+    const cases: [string, Record<string, Json>, number][] = [
+        ["i2v", { model: "heygen-avatar-6-turbo" }, 3],
+        ["i2v", { model: "heygen-avatar-6-turbo", resolution: "2k" }, 5.25],
+        ["i2v", { model: "heygen-avatar-6" }, 6],
+        ["r2v", { model: "heygen-avatar-6", resolution: "2k" }, 8.7],
+        ["r2v", { model: "heygen-avatar-6", service_tier: "fast" }, 12],
+    ];
+    for (const [mode, options, perMinute] of cases) {
+        const unit = await testSealedUnit(
+            `heygen#v1/video/heygen-avatar-6-${mode}`,
+        );
+        const input = {
+            body: {
+                audio: AUDIO,
+                ...(mode === "i2v"
+                    ? { reference_images: PHOTO }
+                    : { reference_videos: CLIP }),
+                ...options,
+            },
+        };
+        const label = `${mode} ${JSON.stringify(options)}`;
+        const result = await runEndpoint({
+            unit,
+            input,
+            mode: "replay",
+            fixture: await fixture("synthetic-avatar"),
+        });
+        assertEquals(result.httpStatus, 200, label);
+        // 12.6 s -> 13 billed seconds
+        assertAlmostEquals(credits(result), 13 * perMinute / 60, EPS, label);
+        assertAlmostEquals(
+            (await estimateEndpoint(unit, input)).credits.default,
+            10 * perMinute,
+            EPS,
+            label,
+        );
+    }
+});
+
+Deno.test("heygen decision: input tokens at the model's rate, one read per question held", async () => {
+    const unit = await testSealedUnit("heygen#v1/decision/heygen-decision-1");
+    const body = {
+        state: "Export fails for the whole team.",
+        questions: {
+            blocked: { type: "noul", instructions: "Is work blocked?" },
+            tone: { type: "choice", criteria: { calm: null, angry: null } },
+        },
+    };
+    const run = async (extra: Record<string, Json>) =>
+        credits(
+            await runEndpoint({
+                unit,
+                input: { body: { ...body, ...extra } },
+                mode: "replay",
+                fixture: await fixture("synthetic-decision"),
+            }),
+        );
+    assertAlmostEquals(await run({}), 1200 * 0.042 / 1e6, EPS);
+    assertAlmostEquals(
+        await run({ model: "heygen-decision-1" }),
+        1200 * 0.07 / 1e6,
+        EPS,
+    );
+    const held = async (extra: Record<string, Json>) =>
+        (await estimateEndpoint(unit, { body: { ...body, ...extra } }))
+            .evidence.turbo_token;
+    const text = await held({});
+    assert(text > 512 && text < 1200, String(text));
+    // media tokens are unknown: a full context window per question
+    assertEquals(
+        await held({
+            assets: {
+                videos: {
+                    ad: { type: "url", url: "https://example.com/ad.mp4" },
+                },
+            },
+        }),
+        2 * 262_144,
+    );
 });

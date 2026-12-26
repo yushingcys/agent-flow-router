@@ -1,0 +1,51 @@
+{
+    "name": "synthetic-happy",
+    "description": "SYNTHETIC — not recorded. Bulk Organization Enrichment response matching two requested domains (apollo.io and example.com).",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "https://api.apollo.io/api/v1/organizations/bulk_enrich"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "status": "success",
+                    "error_code": null,
+                    "error_message": null,
+                    "total_requested_enrichments": 2,
+                    "unique_enriched_records": 2,
+                    "missing_records": 0,
+                    "organizations": [
+                        {
+                            "id": "ORG1",
+                            "name": "Apollo.io",
+                            "website_url": "http://www.apollo.io",
+                            "linkedin_url": "https://www.linkedin.com/company/apolloio",
+                            "primary_domain": "apollo.io",
+                            "industry": "information technology & services",
+                            "estimated_num_employees": 1600,
+                            "founded_year": 2015,
+                            "city": "San Francisco",
+                            "state": "California",
+                            "country": "United States"
+                        },
+                        {
+                            "id": "ORG2",
+                            "name": "Northstar Analytics",
+                            "website_url": "http://www.example.com",
+                            "linkedin_url": "https://www.linkedin.com/company/northstar-analytics",
+                            "primary_domain": "example.com",
+                            "industry": "computer software",
+                            "estimated_num_employees": 120,
+                            "founded_year": 2019,
+                            "city": "Austin",
+                            "state": "Texas",
+                            "country": "United States"
+                        }
+                    ]
+                }
+            }
+        }
+    ]
+}

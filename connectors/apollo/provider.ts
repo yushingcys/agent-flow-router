@@ -2,13 +2,13 @@ import { defineProvider, presets } from "@shared/core";
 
 /**
  * Apollo (apollo.io) — B2B sales intelligence, ported from the hosted gateway
- * `adaptors/apollo`. Eight synchronous JSON endpoints on ONE wire surface,
+ * `adaptors/apollo`. Ten synchronous JSON endpoints on ONE wire surface,
  * `https://api.apollo.io/api/v1/<path>`, `x-api-key` auth. Filters ride the
- * QUERY STRING even on the POST searches (Apollo's contract): an array
- * filter is a repeated key whose name carries the `[]`
+ * QUERY STRING on the searches and single-record lookups (Apollo's contract):
+ * an array filter is a repeated key whose name carries the `[]`
  * (`person_titles[]=a&person_titles[]=b`), which is exactly the engine's
- * repeated-key encoding — no `toRequest`; no endpoint declares a body, so
- * none is sent (design D6).
+ * repeated-key encoding — no `toRequest`. The two bulk enrichment endpoints
+ * (`organizations/bulk_enrich` and `people/bulk_match`) carry a JSON body.
  *
  * BILLING (design D3). Apollo bills in CREDITS from its published rate card
  * (https://docs.apollo.io/docs/api-pricing, checked 2026-09-16): 1 credit

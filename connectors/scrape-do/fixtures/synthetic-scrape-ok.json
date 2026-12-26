@@ -1,0 +1,19 @@
+{
+    "name": "synthetic-scrape-ok",
+    "description": "SYNTHETIC rendered residential fetch from the documented response: the page is the body, the cost is the Scrape.do-Request-Cost header.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.scrape.do/?url=https%3A%2F%2Fexample.com%2F&super=true&geoCode=us&render=true&output=markdown&token=test-key"
+            },
+            "res": {
+                "status": 200,
+                "headers": {
+                    "scrape.do-request-cost": "25"
+                },
+                "body": "# Example Domain\n\nThis domain is for use in documentation examples."
+            }
+        }
+    ]
+}

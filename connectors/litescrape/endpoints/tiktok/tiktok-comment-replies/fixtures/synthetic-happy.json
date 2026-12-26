@@ -1,0 +1,55 @@
+{
+    "name": "synthetic-happy",
+    "description": "SYNTHETIC - not recorded (no Litescrape key held, 2026-12-25): the shape follows the OpenAPI response of https://litescrape.com/docs/tiktok-comment-replies; values are placeholders. Replace via `deno task record`. A 200 carrying a result group (comments): 1 Litescrape credit, RESULT 1.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.litescrape.com/api/tiktok/comment-replies?video_id=7681307586901134622&comment_id=7681330380372558606&count=3"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "search_metadata": {
+                        "status": "Success"
+                    },
+                    "search_parameters": {
+                        "video_id": "7681307586901134622",
+                        "comment_id": "7681330380372558606",
+                        "count": 3
+                    },
+                    "comments": [
+                        {
+                            "aweme_id": "example aweme id",
+                            "cid": "example cid",
+                            "digg_count": 1,
+                            "text": "example text",
+                            "user": {
+                                "account_labels": null,
+                                "ad_cover_url": null,
+                                "advance_feature_item_order": null,
+                                "advanced_feature_info": null,
+                                "avatar_thumb": {
+                                    "uri": "example uri",
+                                    "url_list": [
+                                        "https://example.com/url_list"
+                                    ],
+                                    "url_prefix": null
+                                },
+                                "bold_fields": null,
+                                "can_message_follow_status_list": null,
+                                "can_set_geofencing": null,
+                                "cha_list": null,
+                                "cover_url": null,
+                                "custom_verify": "example custom verify",
+                                "enterprise_verify_reason": "example enterprise verify reason"
+                            }
+                        }
+                    ],
+                    "billed": true,
+                    "submit_feedback_for_this_response_here": "https://api.litescrape.com/api/feedback/example-not-a-valid-token"
+                }
+            }
+        }
+    ]
+}

@@ -1,4 +1,5 @@
 import { defineEndpoint, Unit, UsageModelKind } from "@shared/core";
+import { relay } from "../../schema/relay.ts";
 import { zGeminiBody } from "./schema/inputs.ts";
 
 export default defineEndpoint({
@@ -17,8 +18,8 @@ export default defineEndpoint({
         docsUrl: "https://cloro.dev/docs/api-reference/endpoint/monitor-gemini",
         categories: ["ai-search", "geo"],
         notes: [
-            "Billing: 6 credits per request (4 base + 2 sync " +
-            "surcharge), plus 2 credits when state is set.",
+            "Billing: 4 credits per request, plus 2 credits when state is " +
+            "set.",
         ],
     },
     request: { method: "POST", path: "/monitor/gemini" },
@@ -30,25 +31,7 @@ export default defineEndpoint({
     timeouts: { pollMs: 1_000 },
     lifecycle: {
         start: async () => ({ kind: "RUNNING" }),
-        poll: async ({ utils }) => {
-            const response = await utils.request();
-            const raw = response.headers["x-credits-charged"];
-            const parsed = raw !== undefined && /^\d+$/.test(raw.trim())
-                ? Number(raw)
-                : undefined;
-            const creditsCharged =
-                parsed !== undefined && Number.isSafeInteger(parsed)
-                    ? parsed
-                    : undefined;
-            return {
-                kind: "COMPLETED",
-                httpStatus: response.status,
-                output: response.body,
-                ...(creditsCharged !== undefined
-                    ? { state: { data: { creditsCharged } } }
-                    : {}),
-            };
-        },
+        poll: relay,
     },
     usage: {
         model: {
@@ -57,8 +40,8 @@ export default defineEndpoint({
                 call: {
                     kind: UsageModelKind.PER_CALL,
                     label: "base fee",
-                    description: "4 base credits + 2 sync surcharge",
-                    consumes: { credit: "default", amount: 6 },
+                    description: "4 base credits",
+                    consumes: { credit: "default", amount: 4 },
                 },
                 state_targeting: {
                     kind: UsageModelKind.PER_UNIT,

@@ -1,0 +1,19 @@
+{
+    "name": "synthetic-provider-error",
+    "description": "SYNTHETIC — not recorded. Exa 401 unauthorized error.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "https://api.exa.ai/answer"
+            },
+            "res": {
+                "status": 401,
+                "body": {
+                    "error": "x-api-key header is invalid",
+                    "tag": "UNAUTHORIZED"
+                }
+            }
+        }
+    ]
+}

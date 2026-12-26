@@ -9,20 +9,23 @@ import { defineProvider, presets } from "@shared/core";
  * (sync GET + queryParams) alongside it. Nothing here needs a lifecycle.
  *
  * EMPTY ANSWERS ARE FREE TO THE CALLER, whether or not the vendor refunds
- * them. Nine endpoints take the provider-level `consolidate` below (the
- * vendor's claim IS the bill, and a refunded miss claims 0). Four override
- * it because the vendor charges an answer the caller does not pay for:
- * `#search` (an empty page), `#section/{act_id}/body` (`available: false`),
- * `#section/{act_id}/changes` (an empty page) and `#resolve` (a citation
- * that does not resolve). Each declines the vendor's claim in that case so
- * the derived fold settles at what the caller owes; the difference is the
- * broker's cost.
+ * them. Most endpoints take the provider-level `consolidate` below (the
+ * vendor's claim IS the bill, and a refunded miss claims 0). The rest
+ * override it because the vendor charges an answer the caller does not pay
+ * for. On the statutes: `#search` (an empty page), `#section/{act_id}/body`
+ * (`available: false`), `#section/{act_id}/changes` (an empty page) and
+ * `#resolve` (a citation that does not resolve). On case law: every paged
+ * list (an empty page, `pageUsage` in schema/case-law.ts) and
+ * `#us/cases/resolve` (a citation not found). Each declines the vendor's
+ * claim in that case so the derived fold settles at what the caller owes;
+ * the difference is the broker's cost.
  *
  * RATE CARD: the pinned `consumes.amount`s across this connector are the
  * published per-endpoint credit prices from
- * https://api.vaquill.ai/api/v1/api-credits/pricing, read 2026-09-17. That
- * endpoint is the machine-readable card and is free and unauthenticated, so
- * a repricing is checkable without a key.
+ * https://api.vaquill.ai/api/v1/api-credits/pricing, read 2026-09-17 for the
+ * statutes and 2026-12-25 for case law. That endpoint is the
+ * machine-readable card and is free and unauthenticated, so a repricing is
+ * checkable without a key.
  *
  * ONE pool, and the vendor reports its own draw on every response, so the
  * provider owns both halves of the settle: `credits` declares the pool,
@@ -32,7 +35,8 @@ export default defineProvider({
     name: "vaquill",
     meta: {
         displayName: "Vaquill",
-        summary: "US primary law: statutes, regulations, and court rules.",
+        summary: "US primary law and case law: statutes, regulations, court " +
+            "rules, and opinions.",
         description: "US primary law, retrieved and cited. Hybrid semantic " +
             "and keyword search across the United States Code, the Code of " +
             "Federal Regulations, all 50 state statutory codes plus DC and " +
@@ -42,8 +46,12 @@ export default defineProvider({
             "pull a section's full text as it stood on a past date, read " +
             "the sections that cite it, the defined terms that govern it, " +
             "its neighbours in statutory order, its amendment history, and " +
-            "the equivalent provision in other states. Sourced from " +
-            "official government publishers only.",
+            "the equivalent provision in other states, sourced from " +
+            "official government publishers only. Case law covers federal " +
+            "and state courts: search and read opinions, check the " +
+            "citations in a document, follow what cites a case and how it " +
+            "was treated, and look up dockets, judges, courts and oral " +
+            "arguments.",
         homepageUrl: "https://www.vaquill.ai",
         docsUrl: "https://www.vaquill.ai/docs/api-guide/quickstart",
         categories: ["legal-research"],
@@ -56,10 +64,10 @@ export default defineProvider({
             "unmatched cross-state comparison, an empty count or browse " +
             "level, a section nothing cites, a chapter that defines " +
             "nothing, a batch row whose text cannot be resolved); the " +
-            "four it still charges (a search that matches nothing, a " +
-            "section text outside the held editions, an empty change " +
-            "page, a citation that does not resolve) are free to the " +
-            "caller all the same.",
+            "ones it still charges (a search or case-law page with no " +
+            "rows, a section text outside the held editions, an empty " +
+            "change page, a citation that does not resolve) are free to " +
+            "the caller all the same.",
             "Section identifiers (`actId`) are stable and hierarchical, so " +
             "a hit from search feeds straight into every section endpoint " +
             "with no second lookup.",

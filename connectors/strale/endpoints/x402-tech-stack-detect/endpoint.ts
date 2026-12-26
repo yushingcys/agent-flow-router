@@ -11,7 +11,10 @@ export default defineEndpoint({
         description:
             "Detect the technology a website runs on (CMS, frameworks, analytics, CDN, payments and marketing tools) from its headers and HTML. Source: HTTP response analysis (headers, JavaScript libraries, meta tags).",
         categories: ["domain-intelligence"],
-        notes: ["Provide at least one of: `url`, `domain`."],
+        notes: [
+            "Provide at least one of: `url`, `domain`.",
+            "Runs the same Strale capability as `x402/v2/tech-stack-detect`; both x402 protocol versions are listed.",
+        ],
     },
     endpoint: "/x402/tech-stack-detect",
     request: { method: "POST", path: "/v1/do" },

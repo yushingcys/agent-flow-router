@@ -1,0 +1,21 @@
+{
+    "name": "synthetic-premium",
+    "description": "SYNTHETIC - not recorded (no key held, 2026-12-25). The documented QEPx04 refusal for a table the account does not subscribe to.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://data.nasdaq.com/api/v3/datatables/ETFG/FUND/metadata.json"
+            },
+            "res": {
+                "status": 403,
+                "body": {
+                    "quandl_error": {
+                        "code": "QEPx04",
+                        "message": "You do not have permission to view this dataset. Please subscribe to this dataset to get access."
+                    }
+                }
+            }
+        }
+    ]
+}

@@ -1,0 +1,27 @@
+{
+    "name": "synthetic-benchmark",
+    "description": "SYNTHETIC - from the documented example values (api.levels.fyi/reference/openapi.json, 2026-12-25): percentiles for one level.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.origin}}/v1/api/benchmark/software-engineer"
+            },
+            "res": {
+                "status": 200,
+                "body": [
+                    {
+                        "level": "L4",
+                        "order": 3,
+                        "sampleSize": 152,
+                        "p10": 180000,
+                        "p25": 220000,
+                        "p50": 320000,
+                        "p75": 400000,
+                        "p90": 480000
+                    }
+                ]
+            }
+        }
+    ]
+}

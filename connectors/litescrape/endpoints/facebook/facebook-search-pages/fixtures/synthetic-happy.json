@@ -1,0 +1,44 @@
+{
+    "name": "synthetic-happy",
+    "description": "SYNTHETIC - not recorded (no Litescrape key held, 2026-12-25): the shape follows the OpenAPI response of https://litescrape.com/docs/facebook-search-pages; values are placeholders. Replace via `deno task record`. A 200 carrying a result group (pages): 1 Litescrape credit, RESULT 1.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.litescrape.com/api/facebook/search-pages?query=NASA&limit=15&country=US&ad_type=ALL"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "search_metadata": {
+                        "status": "Success"
+                    },
+                    "search_parameters": {
+                        "query": "NASA",
+                        "limit": 15,
+                        "country": "US",
+                        "ad_type": "ALL"
+                    },
+                    "pages": [
+                        {
+                            "page_id": "example page id",
+                            "name": "example name",
+                            "category": "example category",
+                            "page_alias": "example page alias",
+                            "image_uri": "https://example.com/image_uri",
+                            "likes": 1,
+                            "verification": "example verification",
+                            "entity_type": "example entity type",
+                            "ig_username": "example ig username",
+                            "ig_followers": 1,
+                            "country": null,
+                            "ig_verification": true
+                        }
+                    ],
+                    "billed": true,
+                    "submit_feedback_for_this_response_here": "https://api.litescrape.com/api/feedback/example-not-a-valid-token"
+                }
+            }
+        }
+    ]
+}

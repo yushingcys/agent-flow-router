@@ -1,0 +1,34 @@
+{
+    "name": "synthetic-happy",
+    "description": "SYNTHETIC - not recorded (no Litescrape key held, 2026-12-25): the shape follows the OpenAPI response of https://litescrape.com/docs/bing-autocomplete; values are placeholders. Replace via `deno task record`. A 200 carrying a result group (suggestions): 1 Litescrape credit, RESULT 1.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.litescrape.com/api/bing/autocomplete?q=tesla"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "search_metadata": {
+                        "status": "Success"
+                    },
+                    "search_parameters": {
+                        "q": "tesla"
+                    },
+                    "suggestions": [
+                        {
+                            "value": "example value",
+                            "link": "https://example.com/link",
+                            "title": "example title",
+                            "description": "example description",
+                            "thumbnail": null
+                        }
+                    ],
+                    "billed": true,
+                    "submit_feedback_for_this_response_here": "https://api.litescrape.com/api/feedback/example-not-a-valid-token"
+                }
+            }
+        }
+    ]
+}

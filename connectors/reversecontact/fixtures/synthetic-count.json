@@ -1,0 +1,47 @@
+{
+    "name": "synthetic-count",
+    "description": "SYNTHETIC - from the documented response shape (docs.reversecontact.com/openapi.json, 2026-12-25): a count on a Free plan key, which draws 1 credit.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "success": true,
+                    "data": {
+                        "count": 1284
+                    },
+                    "error": null,
+                    "quotas": {
+                        "creditsConsumed": 1,
+                        "workspace": {
+                            "id": "ws_abc123",
+                            "credits": {
+                                "total": 60000,
+                                "used": 4539,
+                                "left": 55461
+                            },
+                            "hasUnlimitedCredits": false,
+                            "allowDailyOvercost": false,
+                            "minuteRateLimit": {
+                                "limit": 100,
+                                "used": 1,
+                                "left": 99,
+                                "nextReset": "2026-12-25T14:16:00.000Z"
+                            },
+                            "bulkShare": null
+                        },
+                        "key": null
+                    },
+                    "metadata": {
+                        "requestId": "a9a842f2-ac02-4f37-aa4f-b8c738dd74af",
+                        "executionTimeMs": 95
+                    }
+                }
+            }
+        }
+    ]
+}

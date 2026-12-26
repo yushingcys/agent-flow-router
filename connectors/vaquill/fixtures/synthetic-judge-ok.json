@@ -1,0 +1,47 @@
+{
+    "name": "synthetic-judge-ok",
+    "description": "SYNTHETIC - not recorded. Shape from the vendor OpenAPI (api.vaquill.ai/external/openapi.json, 2026-12-25), trimmed; people, parties and texts are placeholders. GET /us/judges/{judge_id}.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.vaquill.ai/api/v1/us/judges/USJDG_A0030F562815D4D21F18"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "judge": {
+                        "judgeId": "USJDG_A0030F562815D4D21F18",
+                        "name": "Sample A. Judge",
+                        "nameFirst": "Sample",
+                        "nameMiddle": "A.",
+                        "nameLast": "Judge",
+                        "nameSuffix": null,
+                        "dateOfBirth": "1950-01-01",
+                        "dateOfBirthPrecision": "year",
+                        "positions": [
+                            {
+                                "courtId": "US_FED_SCOTUS",
+                                "courtName": "Supreme Court of the United States",
+                                "positionType": "judge",
+                                "jobTitle": "Associate Justice",
+                                "dateStart": "2000-01-01"
+                            }
+                        ],
+                        "education": [
+                            {
+                                "schoolName": "Sample Law School",
+                                "degreeLevel": "jd",
+                                "degreeYear": 1975
+                            }
+                        ],
+                        "politicalAffiliations": [],
+                        "abaRatings": []
+                    },
+                    "creditsConsumed": 1,
+                    "processingTimeMs": 12.5
+                }
+            }
+        }
+    ]
+}

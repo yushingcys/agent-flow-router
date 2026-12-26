@@ -39,25 +39,3 @@ export const zUule = z.string().min(1).describe(
     "Pre-encoded Google UULE string for precise geo-targeting. Mutually " +
         "exclusive with location.",
 );
-
-/** The include block of the assistant engines without paid add-ons
- *  (Gemini, Copilot, Perplexity). */
-export const zAssistantInclude = z.strictObject({
-    markdown: z.boolean().optional().describe(
-        "Include the answer as markdown.",
-    ),
-    html: z.boolean().optional().describe(
-        "Include the HTML of the response.",
-    ),
-    rawResponse: z.boolean().optional().describe(
-        "Include the raw streaming response events.",
-    ),
-});
-
-/** The body of the assistant engines without paid add-ons. */
-export const zAssistantBody = z.strictObject({
-    prompt: zPrompt.describe("The prompt to send."),
-    country: zCountry,
-    include: zAssistantInclude.optional(),
-    state: zState.optional(),
-});

@@ -1,0 +1,33 @@
+{
+    "name": "synthetic-google-ads-advertisers",
+    "description": "SYNTHETIC happy chain for scrapecreators#v1/google/ad-library/advertisers/search (1 credit): the documented example, scrubbed and trimmed.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.url}}?query=example"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "success": true,
+                    "credits_remaining": 24000,
+                    "credits_charged": 1,
+                    "advertisers": [
+                        {
+                            "name": "example name",
+                            "advertiser_id": "example advertiser_id",
+                            "region": "example region",
+                            "number_of_ads_estimate": 100
+                        }
+                    ],
+                    "websites": [
+                        {
+                            "domain": "example domain"
+                        }
+                    ]
+                }
+            }
+        }
+    ]
+}

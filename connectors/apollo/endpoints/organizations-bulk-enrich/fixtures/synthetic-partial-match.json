@@ -1,0 +1,33 @@
+{
+    "name": "synthetic-partial-match",
+    "description": "SYNTHETIC — not recorded. Bulk Organization Enrichment where one domain matches and one unmatched domain returns null in organizations.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "https://api.apollo.io/api/v1/organizations/bulk_enrich"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "status": "success",
+                    "error_code": null,
+                    "error_message": null,
+                    "total_requested_enrichments": 2,
+                    "unique_enriched_records": 1,
+                    "missing_records": 1,
+                    "organizations": [
+                        {
+                            "id": "ORG1",
+                            "name": "Apollo.io",
+                            "primary_domain": "apollo.io",
+                            "industry": "information technology & services",
+                            "estimated_num_employees": 1600
+                        },
+                        null
+                    ]
+                }
+            }
+        }
+    ]
+}

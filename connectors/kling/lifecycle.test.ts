@@ -60,10 +60,12 @@ const HAPPY_UNITS: Record<string, number> = {
     "kling#motion-control/kling-2.6": 2.5,
 };
 
+/** The Advanced-package models; the 4.x Flagship ones are covered by
+ *  flagship.test.ts. */
 const endpointIds = async (): Promise<string[]> => {
     const bundle = await testBundle();
     return Object.keys(bundle.endpoints)
-        .filter((id) => id.startsWith("kling#"))
+        .filter((id) => id.startsWith("kling#") && !id.includes("/kling-4."))
         .sort();
 };
 

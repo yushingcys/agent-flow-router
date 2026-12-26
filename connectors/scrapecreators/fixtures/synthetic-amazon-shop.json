@@ -1,0 +1,61 @@
+{
+    "name": "synthetic-amazon-shop",
+    "description": "SYNTHETIC happy chain for scrapecreators#v1/amazon/shop (1 credit): the documented example, scrubbed and trimmed.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.url}}?url=https%3A%2F%2Fwww.amazon.com%2Fshop%2Fexample"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "success": true,
+                    "credits_remaining": 24000,
+                    "credits_charged": 1,
+                    "avatar": "https://example.com/avatar",
+                    "name": "example name",
+                    "description": "example description",
+                    "socials": [
+                        "https://example.com/socials"
+                    ],
+                    "lists": [
+                        {
+                            "title": "example title",
+                            "itemCount": 100,
+                            "image": "https://example.com/image",
+                            "url": "https://example.com/url"
+                        }
+                    ],
+                    "videos": [
+                        {
+                            "id": "example id",
+                            "title": "example title",
+                            "thumbnail": "https://example.com/thumbnail",
+                            "asins": [
+                                "example asins"
+                            ]
+                        }
+                    ],
+                    "trendingPicks": [
+                        {
+                            "url": "https://example.com/url",
+                            "image": "https://example.com/image",
+                            "price": 100,
+                            "discount": 100
+                        }
+                    ],
+                    "curations": [
+                        {
+                            "title": "example title",
+                            "postCount": 100,
+                            "image": "https://example.com/image",
+                            "url": "https://example.com/url"
+                        }
+                    ],
+                    "pageToken": "example pageToken"
+                }
+            }
+        }
+    ]
+}

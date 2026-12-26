@@ -1,0 +1,36 @@
+{
+    "name": "synthetic-happy",
+    "description": "SYNTHETIC - not recorded. Shape from the Company management_profile reference (agent-docs.akta.pro, 2026-12-25), trimmed; people, companies, ids and URLs are placeholders.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.akta.pro/api/v1/company/enrichment/management_profile/canva.com"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "data": {
+                        "uuid": "00000l1",
+                        "management_profile": {
+                            "number_of_profiles": 1,
+                            "profiles": [
+                                {
+                                    "name": "Sample Person",
+                                    "designation": "Co-founder & CEO",
+                                    "start_date": 2013,
+                                    "overview": "Placeholder overview.",
+                                    "profile_commentary": "Placeholder commentary.",
+                                    "source": [
+                                        "https://example.com/a"
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "credits_consumed": 1
+                }
+            }
+        }
+    ]
+}

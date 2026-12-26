@@ -1,0 +1,63 @@
+{
+    "name": "synthetic-happy",
+    "description": "SYNTHETIC — not recorded. Tavily POST /research (201 pending) -> GET /research/{id}?include_usage=true (202 in_progress) -> GET (200 completed, 16 credits).",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "https://api.tavily.com/research"
+            },
+            "res": {
+                "status": 201,
+                "body": {
+                    "request_id": "123e4567-e89b-12d3-a456-426614174111",
+                    "created_at": "2026-06-15T10:30:00Z",
+                    "status": "pending",
+                    "input": "What are the latest developments in solid-state batteries?",
+                    "model": "mini",
+                    "response_time": 0.41
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.tavily.com/research/123e4567-e89b-12d3-a456-426614174111?include_usage=true"
+            },
+            "res": {
+                "status": 202,
+                "body": {
+                    "request_id": "123e4567-e89b-12d3-a456-426614174111",
+                    "status": "in_progress",
+                    "response_time": 5.12
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.tavily.com/research/123e4567-e89b-12d3-a456-426614174111?include_usage=true"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "request_id": "123e4567-e89b-12d3-a456-426614174111",
+                    "created_at": "2026-06-15T10:30:00Z",
+                    "status": "completed",
+                    "content": "## Solid-State Battery Developments\n\nSulfide and oxide solid electrolytes have reached automotive pilot lines [1].",
+                    "sources": [
+                        {
+                            "title": "Solid-state batteries reach 500 Wh/kg",
+                            "url": "https://example.com/solid-state-2026",
+                            "favicon": "https://example.com/favicon.ico"
+                        }
+                    ],
+                    "response_time": 14.8,
+                    "usage": {
+                        "credits": 16
+                    }
+                }
+            }
+        }
+    ]
+}

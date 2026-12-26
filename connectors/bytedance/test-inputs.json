@@ -38,5 +38,15 @@
         ],
         "resolution": "480p",
         "duration": 4
+    },
+    "v1/video/seedance-2.5-flash": {
+        "content": [
+            {
+                "type": "text",
+                "text": "a sea lion plays with a cat on a beach at sunset"
+            }
+        ],
+        "resolution": "480p",
+        "duration": 4
     }
 }

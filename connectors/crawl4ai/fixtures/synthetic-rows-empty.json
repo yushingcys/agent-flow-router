@@ -1,0 +1,30 @@
+{
+    "name": "synthetic-rows-empty",
+    "description": "SYNTHETIC empty run: the documented free answer, usage.credits 0 and no rows part.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "tool": "amazon-product",
+                    "request_id": "req_2",
+                    "took_ms": 900,
+                    "usage": {
+                        "credits": 0
+                    },
+                    "data": {
+                        "meta": {
+                            "warnings": [
+                                "no product page for this ASIN"
+                            ]
+                        }
+                    }
+                }
+            }
+        }
+    ]
+}

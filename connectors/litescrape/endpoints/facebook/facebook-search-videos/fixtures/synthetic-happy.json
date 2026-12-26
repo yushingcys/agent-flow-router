@@ -1,0 +1,41 @@
+{
+    "name": "synthetic-happy",
+    "description": "SYNTHETIC - not recorded (no Litescrape key held, 2026-12-25): the shape follows the OpenAPI response of https://litescrape.com/docs/facebook-search-videos; values are placeholders. Replace via `deno task record`. A 200 carrying a result group (videos): 1 Litescrape credit, RESULT 1.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.litescrape.com/api/facebook/search-videos?query=ai+agents"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "search_metadata": {
+                        "status": "Success"
+                    },
+                    "search_parameters": {
+                        "query": "ai agents"
+                    },
+                    "videos": [
+                        {
+                            "id": "example id",
+                            "is_paid_partnership": null,
+                            "url": "https://example.com/url",
+                            "text": "example text",
+                            "description": "example description",
+                            "thumbnail_url": "https://example.com/thumbnail_url",
+                            "duration_ms": 1,
+                            "published_time": 1,
+                            "author": "example author",
+                            "author_id": "example author id",
+                            "author_url": "https://example.com/author_url",
+                            "creation_time": 1
+                        }
+                    ],
+                    "billed": true,
+                    "submit_feedback_for_this_response_here": "https://api.litescrape.com/api/feedback/example-not-a-valid-token"
+                }
+            }
+        }
+    ]
+}

@@ -2,13 +2,14 @@ import { defineProvider, presets } from "@shared/core";
 
 /**
  * Google Gemini API (ai.google.dev/gemini-api) - Gemini Omni Flash video
- * generation and editing, at `https://generativelanguage.googleapis.com`,
- * auth `x-goog-api-key`.
+ * and Nano Banana images, generation and editing, at
+ * `https://generativelanguage.googleapis.com`, auth `x-goog-api-key`.
  *
- * Omni runs on the Interactions API, not Veo's `:predictLongRunning`: each
- * endpoint creates a background interaction (`POST /v1beta/interactions`
- * with `background: true`) and polls `GET /v1beta/interactions/{id}`
- * (`schema/omni.ts`). Each catalog path pins one Omni task mode
+ * Both run on the Interactions API (`POST /v1beta/interactions`). Nano
+ * Banana answers in the create call itself, with the image base64 inline
+ * (`schema/image.ts`). Omni takes up to minutes, so its endpoints create a
+ * background interaction (`background: true`) and poll
+ * `GET /v1beta/interactions/{id}` (`schema/omni.ts`). Each video path pins one Omni task mode
  * (`generation_config.video_config.task`).
  *
  * The finished video is delivered by uri by default: it lives in the
@@ -18,36 +19,31 @@ import { defineProvider, presets } from "@shared/core";
  * MP4 base64 in the result instead.
  *
  * BILLING in US dollars per token, settled on the interaction's `usage`
- * (see `tokenModel` in schema/omni.ts).
+ * (see `tokenModel` in schema/omni.ts and `imageModel` in schema/image.ts).
  */
 export default defineProvider({
     name: "gemini",
     meta: {
         displayName: "Google Gemini",
         summary:
-            "Gemini Omni Flash: text, image and reference to video, plus video editing and extension.",
+            "Gemini Omni Flash video and Nano Banana images: generation, references and editing.",
         description: "Google's Gemini Omni Flash video model on the Gemini " +
             "API: text-to-video and image-to-video (including first-to-" +
             "last-frame interpolation) with native audio, reference-guided " +
             "generation from up to six images and short clips, and " +
             "natural-language editing and extension of existing videos, " +
             "either an uploaded clip or a previous interaction. 3-10 s " +
-            "clips at 24 fps, 360p to 4k, 16:9 or 9:16.",
+            "clips at 24 fps, 360p to 4k, 16:9 or 9:16. Also the Nano " +
+            "Banana image models (2.1, Pro and 2 Lite): text-to-image and " +
+            "editing with up to 14 reference images, legible text, and " +
+            "Google Search grounding, at 1K to 4K.",
         homepageUrl: "https://ai.google.dev",
         docsUrl: "https://ai.google.dev/gemini-api/docs/omni",
-        categories: ["video-generation"],
+        categories: ["video-generation", "image-generation"],
         notes: [
-            "Generation is asynchronous (about 20 s to 2 min); the run " +
-            "polls until the interaction settles and cannot be cancelled.",
-            "By default the video is delivered by uri: the result's " +
-            "`video.file` is the Files API id to pass to " +
-            "`gemini#v1beta/files/{file}/download`. Files expire after 48 " +
-            "hours.",
-            "Billed per token on the interaction's usage: $1.50 / 1M input, " +
-            "$9 / 1M text and thinking output, $17.50 / 1M video output " +
-            "(720p is 5,792 tokens per second, about $0.10/s). The hold " +
-            "estimates the video tokens from resolution and duration.",
-            "Safety-filter rejections fail the run unbilled.",
+            "Billed per token on the usage Google reports, at the rates " +
+            "each endpoint states. The pre-run hold is an estimate.",
+            "Requests Google's safety filters reject are not billed.",
         ],
     },
     auth: { inject: presets.auth.header("x-goog-api-key") },

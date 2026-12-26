@@ -1,0 +1,150 @@
+{
+    "name": "synthetic-session-meter",
+    "description": "SYNTHETIC session meter: the first day takes the browser opened before the session was recorded, the second day only its own, and a day with an open browser cannot settle.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.browser-use.com/api/v4/browsers?agentSessionId=ses1&pageSize=100"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "items": [
+                        {
+                            "id": "b2",
+                            "status": "stopped",
+                            "liveUrl": "https://live.browser-use.com/x",
+                            "cdpUrl": "https://cdp.browser-use.com/x",
+                            "timeoutAt": "2026-12-25T11:00:00Z",
+                            "startedAt": "2026-12-26T12:00:00Z",
+                            "finishedAt": "2026-12-26T12:10:00Z",
+                            "proxyUsedMb": "40",
+                            "proxyCost": "0.20",
+                            "browserCost": "0.01",
+                            "agentSessionId": "ses1",
+                            "recordingUrl": null,
+                            "metadata": {},
+                            "extensions": []
+                        },
+                        {
+                            "id": "b1",
+                            "status": "stopped",
+                            "liveUrl": "https://live.browser-use.com/x",
+                            "cdpUrl": "https://cdp.browser-use.com/x",
+                            "timeoutAt": "2026-12-25T11:00:00Z",
+                            "startedAt": "2026-12-25T10:00:00Z",
+                            "finishedAt": "2026-12-25T10:05:00Z",
+                            "proxyUsedMb": "20",
+                            "proxyCost": "0.10",
+                            "browserCost": "0.005",
+                            "agentSessionId": "ses1",
+                            "recordingUrl": null,
+                            "metadata": {},
+                            "extensions": []
+                        }
+                    ],
+                    "totalItems": 2,
+                    "pageNumber": 1,
+                    "pageSize": 100
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.browser-use.com/api/v4/browsers?agentSessionId=ses1&pageSize=100"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "items": [
+                        {
+                            "id": "b2",
+                            "status": "stopped",
+                            "liveUrl": "https://live.browser-use.com/x",
+                            "cdpUrl": "https://cdp.browser-use.com/x",
+                            "timeoutAt": "2026-12-25T11:00:00Z",
+                            "startedAt": "2026-12-26T12:00:00Z",
+                            "finishedAt": "2026-12-26T12:10:00Z",
+                            "proxyUsedMb": "40",
+                            "proxyCost": "0.20",
+                            "browserCost": "0.01",
+                            "agentSessionId": "ses1",
+                            "recordingUrl": null,
+                            "metadata": {},
+                            "extensions": []
+                        },
+                        {
+                            "id": "b1",
+                            "status": "stopped",
+                            "liveUrl": "https://live.browser-use.com/x",
+                            "cdpUrl": "https://cdp.browser-use.com/x",
+                            "timeoutAt": "2026-12-25T11:00:00Z",
+                            "startedAt": "2026-12-25T10:00:00Z",
+                            "finishedAt": "2026-12-25T10:05:00Z",
+                            "proxyUsedMb": "20",
+                            "proxyCost": "0.10",
+                            "browserCost": "0.005",
+                            "agentSessionId": "ses1",
+                            "recordingUrl": null,
+                            "metadata": {},
+                            "extensions": []
+                        }
+                    ],
+                    "totalItems": 2,
+                    "pageNumber": 1,
+                    "pageSize": 100
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.browser-use.com/api/v4/browsers?agentSessionId=ses1&pageSize=100"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "items": [
+                        {
+                            "id": "b2",
+                            "status": "active",
+                            "liveUrl": "https://live.browser-use.com/x",
+                            "cdpUrl": "https://cdp.browser-use.com/x",
+                            "timeoutAt": "2026-12-25T11:00:00Z",
+                            "startedAt": "2026-12-26T12:00:00Z",
+                            "finishedAt": null,
+                            "proxyUsedMb": "40",
+                            "proxyCost": "0.20",
+                            "browserCost": "0.01",
+                            "agentSessionId": "ses1",
+                            "recordingUrl": null,
+                            "metadata": {},
+                            "extensions": []
+                        },
+                        {
+                            "id": "b1",
+                            "status": "stopped",
+                            "liveUrl": "https://live.browser-use.com/x",
+                            "cdpUrl": "https://cdp.browser-use.com/x",
+                            "timeoutAt": "2026-12-25T11:00:00Z",
+                            "startedAt": "2026-12-25T10:00:00Z",
+                            "finishedAt": "2026-12-25T10:05:00Z",
+                            "proxyUsedMb": "20",
+                            "proxyCost": "0.10",
+                            "browserCost": "0.005",
+                            "agentSessionId": "ses1",
+                            "recordingUrl": null,
+                            "metadata": {},
+                            "extensions": []
+                        }
+                    ],
+                    "totalItems": 2,
+                    "pageNumber": 1,
+                    "pageSize": 100
+                }
+            }
+        }
+    ]
+}

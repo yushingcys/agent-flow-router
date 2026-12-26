@@ -3,6 +3,7 @@ import { z } from "zod";
 import {
     estimateOmni,
     evidenceOmni,
+    omniNotes,
     pollOmni,
     startOmni,
     tokenModel,
@@ -28,6 +29,7 @@ export default defineEndpoint({
             "`previous_interaction_id`. Returns an MP4 of the source " +
             "length with native audio.",
         notes: [
+            ...omniNotes,
             "Pass either one source video block (at most 10 s) or " +
             "`previous_interaction_id`, plus one text block. With " +
             "`previous_interaction_id` the explicit edit task is " +

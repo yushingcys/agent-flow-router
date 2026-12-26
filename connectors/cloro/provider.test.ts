@@ -39,13 +39,14 @@ const CHATGPT_BODY = {
 };
 
 Deno.test("cloro billing: the X-Credits-Charged claim settles the bill", async () => {
-    const result = await run(CHATGPT, CHATGPT_BODY, { [METER]: "11" });
+    // 5 base + 2 state + 0.5 for the one product whose offers loaded: the
+    // charge is fractional, and ads are free
+    const result = await run(CHATGPT, CHATGPT_BODY, { [METER]: "7.5" });
     assertEquals(result.httpStatus, 200);
     assertEquals(result.isProviderError, false);
-    // 7 base + 2 raw data (shopping and ads share one add-on) + 2 state
     assertEquals(result.usage, {
-        credits: { default: 11 },
-        evidence: { call: 1, raw_data: 1, state_targeting: 1 },
+        credits: { default: 7.5 },
+        evidence: { call: 1, shopping_product: 1, state_targeting: 1 },
     });
 });
 
@@ -54,8 +55,8 @@ Deno.test("cloro billing: a claim that differs from the card wins, the card ride
     const result = await run(CHATGPT, CHATGPT_BODY, { [METER]: "8" });
     assertEquals(result.usage, {
         credits: { default: 8 },
-        evidence: { call: 1, raw_data: 1, state_targeting: 1 },
-        mismatch: { derived: { default: 11 } },
+        evidence: { call: 1, shopping_product: 1, state_targeting: 1 },
+        mismatch: { derived: { default: 7.5 } },
     });
 });
 
@@ -66,14 +67,15 @@ Deno.test("cloro billing: missing or malformed meters fall back to the card", as
             { [METER]: "" },
             { [METER]: "-1" },
             { [METER]: "1e2" },
+            { [METER]: "5." },
             { [METER]: "NaN" },
             { [METER]: "9007199254740992" },
         ]
     ) {
         const result = await run(CHATGPT, CHATGPT_BODY, headers);
         assertEquals(result.usage, {
-            credits: { default: 11 },
-            evidence: { call: 1, raw_data: 1, state_targeting: 1 },
+            credits: { default: 7.5 },
+            evidence: { call: 1, shopping_product: 1, state_targeting: 1 },
         }, JSON.stringify(headers));
     }
 });
@@ -99,7 +101,7 @@ Deno.test("cloro billing: provider errors settle zero and are digested", async (
 });
 
 // The card, per endpoint, with no meter header. Rate card:
-// https://cloro.dev/docs/guides/providers (checked 2026-09-21).
+// https://cloro.com/docs/guides/providers (checked 2026-12-25).
 const cards: {
     id: string;
     body: Record<string, Json>;
@@ -109,31 +111,76 @@ const cards: {
     {
         id: CHATGPT,
         body: { prompt: "p", country: "US" },
-        credits: 7,
+        credits: 5,
         evidence: { call: 1 },
     },
     {
+        // everything but shopping is free
         id: CHATGPT,
-        body: { prompt: "p", country: "US", include: { markdown: true } },
-        credits: 7,
+        body: {
+            prompt: "p",
+            country: "US",
+            include: { markdown: true, rawResponse: true, ads: true },
+        },
+        credits: 5,
         evidence: { call: 1 },
     },
-    ...["gemini", "perplexity"].map((engine) => ({
-        id: `cloro#monitor/${engine}`,
-        body: { prompt: "p", country: "US", state: "NY" },
-        credits: 8,
-        evidence: { call: 1, state_targeting: 1 },
-    })),
     {
-        id: "cloro#monitor/copilot",
-        body: { prompt: "p", country: "US" },
-        credits: 7,
+        id: "cloro#monitor/gemini",
+        body: { prompt: "p", country: "US", state: "NY" },
+        credits: 6,
+        evidence: { call: 1, state_targeting: 1 },
+    },
+    {
+        id: "cloro#monitor/meta-ai",
+        body: {
+            prompt: "p",
+            country: "US",
+            state: "NY",
+            include: { placeDetails: true },
+        },
+        credits: 8,
+        evidence: { call: 1, place_details: 1, state_targeting: 1 },
+    },
+    {
+        id: "cloro#monitor/bing/aimode",
+        body: { prompt: "p", country: "US", include: { ads: true } },
+        credits: 5,
+        evidence: { call: 1, ads: 1 },
+    },
+    {
+        id: "cloro#monitor/bing",
+        body: { query: "q", country: "US", include: { aioverview: false } },
+        credits: 3,
         evidence: { call: 1 },
+    },
+    {
+        id: "cloro#monitor/bing",
+        body: {
+            query: "q",
+            country: "US",
+            pages: 3,
+            include: { aioverview: { markdown: true } },
+        },
+        credits: 9,
+        evidence: { call: 1, extra_page: 2, ai_overview: 1 },
+    },
+    {
+        id: "cloro#monitor/google/product",
+        body: { productResultToken: "1794844800.placeholder" },
+        credits: 1,
+        evidence: { CALL: 1 },
+    },
+    {
+        id: "cloro#monitor/google/goto",
+        body: { url: "https://www.google.com/goto?url=abc" },
+        credits: 0.1,
+        evidence: { CALL: 1 },
     },
     {
         id: "cloro#monitor/google",
         body: { query: "q", country: "US" },
-        credits: 5,
+        credits: 3,
         evidence: { call: 1 },
     },
     {
@@ -144,7 +191,7 @@ const cards: {
             pages: 3,
             include: { aioverview: {} },
         },
-        credits: 11,
+        credits: 9,
         evidence: { call: 1, extra_page: 2, ai_overview: 1 },
     },
     {
@@ -154,47 +201,40 @@ const cards: {
             url: "https://www.google.com/search?q=laptops&num=30",
             include: { paaAioverview: true },
         },
-        credits: 11,
+        credits: 9,
         evidence: { call: 1, extra_page: 2, ai_overview: 1 },
     },
     {
         // num is read from the query string, never from the fragment
         id: "cloro#monitor/google",
         body: { url: "https://www.google.com/search?q=laptops#x&num=100" },
-        credits: 5,
+        credits: 3,
         evidence: { call: 1 },
     },
     {
         // num above 100 caps at 10 pages
         id: "cloro#monitor/google",
         body: { url: "https://www.google.com/search?q=laptops&num=250" },
-        credits: 23,
+        credits: 21,
         evidence: { call: 1, extra_page: 9 },
     },
     {
         id: "cloro#monitor/google/news",
         body: { query: "q", country: "US" },
-        credits: 5,
+        credits: 3,
         evidence: { call: 1 },
     },
     {
         id: "cloro#monitor/google/news",
         body: { query: "q", gl: "us", pages: 2 },
-        credits: 7,
+        credits: 5,
         evidence: { call: 1, extra_page: 1 },
     },
     {
-        // productResults in the body are not charged without the flag
         id: "cloro#monitor/aimode",
         body: { prompt: "p", country: "US" },
-        credits: 6,
-        evidence: { call: 1 },
-    },
-    {
-        id: "cloro#monitor/aimode",
-        body: { prompt: "p", country: "US", include: { expandProducts: true } },
-        credits: 9,
-        evidence: { call: 1, expanded_product: 3 },
+        credits: 4,
+        evidence: { CALL: 1 },
     },
 ];
 
@@ -211,7 +251,8 @@ for (const card of cards) {
 Deno.test("cloro estimates: holds match the card before the run", async () => {
     const estimate = async (id: string, body: Record<string, Json>) =>
         (await estimateEndpoint(await testSealedUnit(id), { body })).credits;
-    assertEquals(await estimate(CHATGPT, CHATGPT_BODY), { default: 11 });
+    // shopping holds 10 products: 5 base + 2 state + 5
+    assertEquals(await estimate(CHATGPT, CHATGPT_BODY), { default: 12 });
     assertEquals(
         await estimate("cloro#monitor/google", {
             query: "q",
@@ -219,23 +260,14 @@ Deno.test("cloro estimates: holds match the card before the run", async () => {
             pages: 4,
             include: { aioverview: { markdown: true } },
         }),
-        { default: 13 },
+        { default: 11 },
     );
     assertEquals(
         await estimate("cloro#monitor/google/news", {
             query: "q",
             country: "US",
         }),
-        { default: 5 },
-    );
-    // the hold covers cloro's documented maximum of 6 expanded clusters
-    assertEquals(
-        await estimate("cloro#monitor/aimode", {
-            prompt: "p",
-            country: "US",
-            include: { expandProducts: true },
-        }),
-        { default: 12 },
+        { default: 3 },
     );
 });
 
@@ -290,15 +322,25 @@ Deno.test("cloro input: localization is required before the wire", async () => {
 
 // Run mode by measured latency (2026-09-22 drill, 2026-09-23 run): the
 // fast engines stay sync, the slow assistants run async on agent-flow's side.
-const SYNC = ["google", "google/news", "aimode"];
-const ASYNC = ["chatgpt", "gemini", "copilot", "perplexity"];
+const SYNC = [
+    "google",
+    "google/news",
+    "google/product",
+    "google/goto",
+    "aimode",
+    "bing",
+];
+const ASYNC = ["chatgpt", "gemini", "bing/aimode", "meta-ai"];
 
 Deno.test("cloro: every endpoint shares the meter relay, the claim and the error digest", async () => {
     const bundle = await testBundle();
     const docs = Object.values(bundle.endpoints).filter((doc) =>
         doc.id.startsWith("cloro#")
     );
-    assertEquals(docs.length, 7);
+    assertEquals(
+        docs.map((doc) => doc.id).sort(),
+        [...SYNC, ...ASYNC].map((engine) => `cloro#monitor/${engine}`).sort(),
+    );
     const keys = (pick: (doc: typeof docs[number]) => unknown) =>
         new Set(docs.map(pick)).size;
     const doc = (engine: string) => bundle.endpoints[`cloro#monitor/${engine}`];
@@ -316,22 +358,12 @@ Deno.test("cloro: every endpoint shares the meter relay, the claim and the error
     }
     assertEquals(keys((doc) => doc.usage.consolidate?.$fn.key), 1);
     assertEquals(keys((doc) => doc.output?.fromError?.$fn.key), 1);
-    // the three assistant engines without add-ons intern to one estimate
-    const plain = docs.filter((doc) =>
-        ["gemini", "copilot", "perplexity"].some((engine) =>
-            doc.id === `cloro#monitor/${engine}`
-        )
-    );
-    assertEquals(
-        new Set(plain.map((doc) => doc.usage.estimate.$fn.key)).size,
-        1,
-    );
 });
 
 Deno.test("cloro run mode: an async engine is acknowledged, then one poll makes the call", async () => {
     const input = { body: CHATGPT_BODY };
     const fixture = await loadFixture(ANSWER);
-    fixture.calls[0].res.headers = { [METER]: "11" };
+    fixture.calls[0].res.headers = { [METER]: "7" };
     const loaded = await loadEndpoint({
         unit: await testSealedUnit(CHATGPT),
         input,
@@ -344,7 +376,7 @@ Deno.test("cloro run mode: an async engine is acknowledged, then one poll makes 
     const polled = await loaded.poll(input, started.state);
     assert(polled.kind === RunKind.COMPLETED, "one poll completes it");
     assertEquals(polled.httpStatus, 200);
-    assertEquals(polled.usage.credits, { default: 11 });
+    assertEquals(polled.usage.credits, { default: 7 });
 });
 
 Deno.test({
@@ -369,7 +401,8 @@ Deno.test({
     },
 });
 
-// Real recordings (2026-09-21): the vendor claim equals the card.
+// Real recordings (2026-09-21), made while cloro still charged its 2-credit
+// sync surcharge: the recorded claim settles and today's card is the mismatch.
 for (
     const recorded of <{
         id: string;
@@ -414,6 +447,7 @@ for (
         assertEquals(result.usage, {
             credits: { default: recorded.credits },
             evidence: { call: 1 },
+            mismatch: { derived: { default: recorded.credits - 2 } },
         });
     });
 }

@@ -1,0 +1,39 @@
+{
+    "name": "synthetic-happy",
+    "description": "SYNTHETIC - not recorded (no Litescrape key held, 2026-12-25): the shape follows the OpenAPI response of https://litescrape.com/docs/linkedin-job; values are placeholders. Replace via `deno task record`. A 200 carrying a result group (job): 1 Litescrape credit, RESULT 1.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.litescrape.com/api/linkedin/job?job_id=4465379983"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "search_metadata": {
+                        "status": "Success"
+                    },
+                    "search_parameters": {
+                        "job_id": "4465379983"
+                    },
+                    "job": {
+                        "job_id": "example job id",
+                        "title": "example title",
+                        "link": "https://example.com/link",
+                        "company": "example company",
+                        "location": "example location",
+                        "posted_at": null,
+                        "description": "example description",
+                        "seniority": "example seniority",
+                        "employment_type": "example employment type",
+                        "job_function": null,
+                        "industries": "example industries",
+                        "posted_relative": "example posted relative"
+                    },
+                    "billed": true,
+                    "submit_feedback_for_this_response_here": "https://api.litescrape.com/api/feedback/example-not-a-valid-token"
+                }
+            }
+        }
+    ]
+}

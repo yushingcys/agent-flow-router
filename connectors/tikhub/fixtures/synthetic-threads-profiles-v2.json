@@ -1,0 +1,45 @@
+{
+    "name": "synthetic-threads-profiles-v2",
+    "description": "SYNTHETIC happy chain for tikhub#api/v1/threads/web/search_profiles_v2 (Threads). TikHub envelope from the OpenAPI ResponseModel (api.tikhub.io/openapi.json, 2026-12-25); `data` fields from the endpoint's documented return values, values invented. Replace via `deno task record` when TIKHUB_API_KEY exists.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.url}}?query=example"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "code": 200,
+                    "request_id": "00000000-0000-4000-8000-000000000001",
+                    "message": "Request successful. This request will incur a charge.",
+                    "message_zh": "请求成功，本次请求将被计费。",
+                    "time": "2026-12-25 01:00:00",
+                    "time_stamp": 1798189200,
+                    "time_zone": "America/Los_Angeles",
+                    "docs": "https://api.tikhub.io/docs",
+                    "router": "/api/v1/threads/web/search_profiles_v2",
+                    "params": {
+                        "query": "example"
+                    },
+                    "data": {
+                        "results": [
+                            {
+                                "pk": "1234567890",
+                                "id": "1234567890",
+                                "username": "example",
+                                "full_name": "Example",
+                                "is_verified": false,
+                                "follower_count": 1200,
+                                "biography": "Example bio",
+                                "text_post_app_is_private": false
+                            }
+                        ],
+                        "has_more": false,
+                        "next_cursor": null
+                    }
+                }
+            }
+        }
+    ]
+}

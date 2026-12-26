@@ -1,0 +1,41 @@
+{
+    "name": "synthetic-spotify-track",
+    "description": "SYNTHETIC happy chain for scrapecreators#v1/spotify/track (1 credit): the documented example, scrubbed and trimmed.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.url}}?id=example"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "success": true,
+                    "credits_remaining": 24000,
+                    "credits_charged": 1,
+                    "popularity": 100,
+                    "__typename": "example __typename",
+                    "associationsV3": {
+                        "audioAssociations": [],
+                        "videoAssociations": {
+                            "totalCount": 100
+                        }
+                    },
+                    "contentRating": {
+                        "label": "example label"
+                    },
+                    "duration": {
+                        "totalMilliseconds": 100
+                    },
+                    "id": "example id",
+                    "mediaType": "example mediaType",
+                    "name": "example name",
+                    "playability": {
+                        "playable": true,
+                        "reason": "example reason"
+                    }
+                }
+            }
+        }
+    ]
+}

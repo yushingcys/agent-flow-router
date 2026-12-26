@@ -1,0 +1,49 @@
+{
+    "name": "synthetic-events",
+    "description": "SYNTHETIC events of a session's latest run.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.browser-use.com/api/v4/sessions/ses1"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "sessionId": "ses1",
+                    "workspaceId": "wsp1",
+                    "latestRunId": "run1",
+                    "task": "Get the title",
+                    "title": null,
+                    "status": "completed",
+                    "createdAt": "2026-12-25T10:00:00Z",
+                    "updatedAt": "2026-12-25T10:02:00Z"
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.browser-use.com/api/v4/runs/run1/events?limit=5"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "events": [
+                        {
+                            "runId": "run1",
+                            "id": 1,
+                            "ts": "2026-12-25T10:00:01Z",
+                            "type": "browser.ready",
+                            "data": {
+                                "live_view_url": "https://live.browser-use.com/x"
+                            }
+                        }
+                    ],
+                    "nextAfter": 1,
+                    "hasMore": false
+                }
+            }
+        }
+    ]
+}

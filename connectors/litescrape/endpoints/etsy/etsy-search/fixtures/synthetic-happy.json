@@ -1,0 +1,44 @@
+{
+    "name": "synthetic-happy",
+    "description": "SYNTHETIC - not recorded (no Litescrape key held, 2026-12-25): the shape follows the OpenAPI response of https://litescrape.com/docs/etsy-search; values are placeholders. Replace via `deno task record`. A 200 carrying a result group (products): 1 Litescrape credit, RESULT 1.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.litescrape.com/api/etsy/search?query=ceramic+mug&sort=price_high&min_price=8&max_price=120&page=2"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "search_metadata": {
+                        "status": "Success"
+                    },
+                    "search_parameters": {
+                        "query": "ceramic mug",
+                        "sort": "price_high",
+                        "min_price": 8,
+                        "max_price": 120,
+                        "page": 2
+                    },
+                    "products": [
+                        {
+                            "product_id": "example product id",
+                            "title": "example title",
+                            "url": "https://example.com/url",
+                            "brand": "example brand",
+                            "image": "https://example.com/image",
+                            "price": {
+                                "amount": 1,
+                                "currency": "example currency",
+                                "text": "example text"
+                            },
+                            "availability": "https://example.com/availability"
+                        }
+                    ],
+                    "billed": true,
+                    "submit_feedback_for_this_response_here": "https://api.litescrape.com/api/feedback/example-not-a-valid-token"
+                }
+            }
+        }
+    ]
+}

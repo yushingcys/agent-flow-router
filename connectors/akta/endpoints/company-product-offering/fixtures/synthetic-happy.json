@@ -1,0 +1,36 @@
+{
+    "name": "synthetic-happy",
+    "description": "SYNTHETIC - not recorded. Shape from the Company product_offering reference (agent-docs.akta.pro, 2026-12-25), trimmed; people, companies, ids and URLs are placeholders.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.akta.pro/api/v1/company/enrichment/product_offering/canva.com"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "data": {
+                        "uuid": "00000l1",
+                        "product_offering": {
+                            "brand": [
+                                {
+                                    "name": "Sample Brand",
+                                    "description": "Placeholder description.",
+                                    "source": [
+                                        "https://example.com/a"
+                                    ]
+                                }
+                            ],
+                            "core_offering": "Cloud-based design platform.",
+                            "differentiator": "All-in-one workspace.",
+                            "functional_benefit": "Design without specialist skills.",
+                            "problem_solved": "Producing visual content at scale."
+                        }
+                    },
+                    "credits_consumed": 2
+                }
+            }
+        }
+    ]
+}

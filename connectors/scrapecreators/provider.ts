@@ -1,8 +1,9 @@
 import { defineProvider, presets } from "@shared/core";
 
 /**
- * ScrapeCreators (scrapecreators.com) — real-time public social media data
- * across TikTok, YouTube, Reddit, Instagram, X (Twitter), and Facebook.
+ * ScrapeCreators (scrapecreators.com) - real-time public social media data
+ * across TikTok, YouTube, Reddit, Instagram, X (Twitter), Facebook, LinkedIn,
+ * Threads, Pinterest, Snapchat, Telegram, Spotify, Twitch, GitHub and more.
  * Synchronous JSON REST API against `https://api.scrapecreators.com`, auth via
  * `x-api-key: <SCRAPECREATORS_API_KEY>`.
  *
@@ -12,7 +13,8 @@ import { defineProvider, presets } from "@shared/core";
  * audience demographics costs 26 credits; Instagram post comments costs 1
  * credit or 15 credits with `include_replies=true`; AI long-video
  * transcription with `allow_long_transcription=true` costs 10 credits per
- * started minute.
+ * started minute; a social profile lookup costs 10, a creator email lookup
+ * costs 10 when it finds one, and Google company ads with details cost 25.
  *
  * Responses include `credits_charged` (plucked by `usage.consolidate` so the
  * vendor's actual charge settles the run) and `credits_remaining` (stripped by
@@ -24,12 +26,16 @@ export default defineProvider({
     meta: {
         displayName: "ScrapeCreators",
         summary:
-            "Real-time public social media data across TikTok, YouTube, Reddit, Instagram, X, and Facebook.",
+            "Real-time public social media data across TikTok, YouTube, Instagram, X, Facebook, LinkedIn, Threads, Spotify, Twitch, GitHub, and more.",
         description:
             "Public social media scraping API across TikTok (including TikTok " +
             "Shop and Ad Library), YouTube, Reddit, Instagram, X (Twitter), " +
-            "and Facebook (including Meta Ad Library) — profiles, posts, " +
-            "videos, comments, replies, search, trending feeds, and video " +
+            "Facebook (including Meta Ad Library), LinkedIn and Google (both " +
+            "including their ad libraries), Threads, Bluesky, Truth Social, " +
+            "Pinterest, Snapchat, Telegram, Kwai, Flickr, Cosmos, Twitch, " +
+            "Kick, Rumble, Spotify, Apple Music, SoundCloud, GitHub, Amazon " +
+            "Shop, and link-in-bio pages - profiles, posts, videos, " +
+            "comments, replies, search, trending feeds, ads, and video " +
             "transcripts through one unified API.",
         homepageUrl: "https://scrapecreators.com",
         docsUrl: "https://docs.scrapecreators.com",
@@ -40,6 +46,26 @@ export default defineProvider({
             "instagram",
             "twitter",
             "facebook",
+            "linkedin",
+            "threads",
+            "bluesky",
+            "truthsocial",
+            "pinterest",
+            "snapchat",
+            "telegram",
+            "kwai",
+            "flickr",
+            "cosmos",
+            "twitch",
+            "kick",
+            "rumble",
+            "spotify",
+            "apple-music",
+            "soundcloud",
+            "github",
+            "amazon",
+            "people-enrichment",
+            "ads",
         ],
         notes: [
             "Most endpoints cost 1 credit per successful call; TikTok " +

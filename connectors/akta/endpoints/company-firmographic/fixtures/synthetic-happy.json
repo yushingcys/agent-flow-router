@@ -1,0 +1,38 @@
+{
+    "name": "synthetic-happy",
+    "description": "SYNTHETIC - not recorded. Shape from the Company firmographic reference (agent-docs.akta.pro, 2026-12-25), trimmed; people, companies, ids and URLs are placeholders.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.akta.pro/api/v1/company/enrichment/firmographic/canva.com"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "data": {
+                        "uuid": "00000l1",
+                        "firmographic": {
+                            "name": "Canva",
+                            "legal_name": "Canva",
+                            "website": "canva.com",
+                            "company_type": {
+                                "code": "private",
+                                "label": "Private"
+                            },
+                            "founded_year": 2013,
+                            "company_description_short": "Visual communication platform.",
+                            "operating_status": {
+                                "code": "operating",
+                                "label": "Operating"
+                            },
+                            "headcount_range": "1001-5000",
+                            "akta_rank": 381
+                        }
+                    },
+                    "credits_consumed": 2
+                }
+            }
+        }
+    ]
+}

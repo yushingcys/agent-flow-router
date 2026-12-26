@@ -1,0 +1,69 @@
+{
+    "name": "synthetic-search",
+    "description": "SYNTHETIC - from the documented response shape (docs.reversecontact.com/openapi.json, 2026-12-25): a search page of two profiles.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "success": true,
+                    "data": {
+                        "data": [
+                            {
+                                "id": "prs_01jbd5vewyenebxgaz869ffe5t",
+                                "publicId": "jane-doe",
+                                "linkedinUrl": "https://www.linkedin.com/in/jane-doe",
+                                "firstName": "Jane",
+                                "lastName": "Doe",
+                                "headline": "VP of Marketing @ Acme Corp"
+                            },
+                            {
+                                "id": "prs_01jbd5vewyenebxgaz869ffe6t",
+                                "publicId": "john-roe",
+                                "linkedinUrl": "https://www.linkedin.com/in/jane-doe",
+                                "firstName": "Jane",
+                                "lastName": "Doe",
+                                "headline": "VP of Marketing @ Acme Corp"
+                            }
+                        ],
+                        "metadata": {
+                            "perPage": 25,
+                            "count": 2,
+                            "nextCursor": null
+                        }
+                    },
+                    "error": null,
+                    "quotas": {
+                        "creditsConsumed": 2,
+                        "workspace": {
+                            "id": "ws_abc123",
+                            "credits": {
+                                "total": 60000,
+                                "used": 4539,
+                                "left": 55461
+                            },
+                            "hasUnlimitedCredits": false,
+                            "allowDailyOvercost": false,
+                            "minuteRateLimit": {
+                                "limit": 100,
+                                "used": 1,
+                                "left": 99,
+                                "nextReset": "2026-12-25T14:16:00.000Z"
+                            },
+                            "bulkShare": null
+                        },
+                        "key": null
+                    },
+                    "metadata": {
+                        "requestId": "a9a842f2-ac02-4f37-aa4f-b8c738dd74af",
+                        "executionTimeMs": 95
+                    }
+                }
+            }
+        }
+    ]
+}

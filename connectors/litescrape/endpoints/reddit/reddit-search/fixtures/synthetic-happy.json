@@ -1,0 +1,47 @@
+{
+    "name": "synthetic-happy",
+    "description": "SYNTHETIC - not recorded (no Litescrape key held, 2026-12-25): the shape follows the OpenAPI response of https://litescrape.com/docs/reddit-search; values are placeholders. Replace via `deno task record`. A 200 carrying a result group (posts, comments): 1 Litescrape credit, RESULT 1.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.litescrape.com/api/reddit/search?q=python&limit=1"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "search_metadata": {
+                        "status": "Success"
+                    },
+                    "search_parameters": {
+                        "q": "python",
+                        "limit": 1
+                    },
+                    "posts": [
+                        {
+                            "id": "example id",
+                            "title": "example title",
+                            "link": "https://example.com/link",
+                            "author": "example author",
+                            "published_at": "example published at",
+                            "updated_at": null,
+                            "content_html": null,
+                            "subreddit": "example subreddit",
+                            "subreddit_id": "example subreddit id",
+                            "author_id": "example author id",
+                            "score": 1,
+                            "num_comments": 1
+                        }
+                    ],
+                    "comments": [
+                        {
+                            "title": "example item"
+                        }
+                    ],
+                    "billed": true,
+                    "submit_feedback_for_this_response_here": "https://api.litescrape.com/api/feedback/example-not-a-valid-token"
+                }
+            }
+        }
+    ]
+}

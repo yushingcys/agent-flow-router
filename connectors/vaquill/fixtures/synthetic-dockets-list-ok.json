@@ -1,0 +1,43 @@
+{
+    "name": "synthetic-dockets-list-ok",
+    "description": "SYNTHETIC - not recorded. Shape from the vendor OpenAPI (api.vaquill.ai/external/openapi.json, 2026-12-25), trimmed; people, parties and texts are placeholders. GET /us/dockets/list.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.vaquill.ai/api/v1/us/dockets/list?courtId=US_FED_SCOTUS&terminated=false&limit=1"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "count": 1,
+                    "limit": 1,
+                    "offset": 0,
+                    "hasMore": true,
+                    "creditsConsumed": 2,
+                    "processingTimeMs": 12.5,
+                    "results": [
+                        {
+                            "docketId": "USDKT_B265930582E0349C601B",
+                            "court": {
+                                "courtId": "US_FED_SCOTUS",
+                                "name": "Supreme Court of the United States",
+                                "shortName": "SCOTUS",
+                                "level": "supreme",
+                                "stateCode": null
+                            },
+                            "docketNumber": "70-18",
+                            "caseName": "Sample v. Example",
+                            "dateFiled": "1970-10-06",
+                            "dateTerminated": null,
+                            "assignedJudgeId": null,
+                            "assignedJudgeName": null,
+                            "natureOfSuit": null
+                        }
+                    ],
+                    "nextCursor": "b3BhcXVl"
+                }
+            }
+        }
+    ]
+}

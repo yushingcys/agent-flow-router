@@ -45,6 +45,16 @@ export const zPersonEnrichBody = z.object({
     ...zEnrichOptions,
 }).strict();
 
+/** The contact lookups (/person/work-email and siblings): the identifiers
+ *  above plus min_confidence. They pin required_fields and include_fields
+ *  themselves. */
+export const zPersonLookupBody = zPersonEnrichBody.omit({
+    titlecase: true,
+    required_fields: true,
+    include_fields: true,
+    exclude_fields: true,
+});
+
 export const personNotes = [
     "Send a primary identifier (email, email_hash, phone, social_url, " +
     "linkedin_id, legion_id) or a name (first_name, last_name or " +

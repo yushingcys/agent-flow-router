@@ -1,0 +1,54 @@
+{
+    "name": "synthetic-happy",
+    "description": "SYNTHETIC - not recorded (no Litescrape key held, 2026-12-25): the shape follows the OpenAPI response of https://litescrape.com/docs/x-community-posts; values are placeholders. Replace via `deno task record`. A 200 carrying a result group (posts): 1 Litescrape credit, RESULT 1.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.litescrape.com/api/x/community-posts?url=https%3A%2F%2Fx.com%2Fi%2Fcommunities%2F1493446837214187523"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "search_metadata": {
+                        "status": "Success"
+                    },
+                    "search_parameters": {
+                        "url": "https://x.com/i/communities/1493446837214187523"
+                    },
+                    "posts": [
+                        {
+                            "id": "example id",
+                            "url": "https://example.com/url",
+                            "text": "example text",
+                            "author": {
+                                "id": "example id",
+                                "username": "example username",
+                                "name": "example name",
+                                "url": "https://example.com/url",
+                                "description": "example description",
+                                "created_at": "example created at",
+                                "location": "example location",
+                                "website": "https://example.com/website",
+                                "profile_image_url": "https://example.com/profile_image_url",
+                                "profile_banner_url": "https://example.com/profile_banner_url",
+                                "verified": true,
+                                "is_blue_verified": true
+                            },
+                            "created_at": "example created at",
+                            "lang": "example lang",
+                            "conversation_id": "example conversation id",
+                            "like_count": 1,
+                            "reply_count": 1,
+                            "repost_count": 1,
+                            "quote_count": 1,
+                            "bookmark_count": 1
+                        }
+                    ],
+                    "billed": true,
+                    "submit_feedback_for_this_response_here": "https://api.litescrape.com/api/feedback/example-not-a-valid-token"
+                }
+            }
+        }
+    ]
+}

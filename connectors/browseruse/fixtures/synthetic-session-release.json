@@ -1,0 +1,114 @@
+{
+    "name": "synthetic-session-release",
+    "description": "SYNTHETIC session release: an open browser is stopped and the release retried; once its traffic is known the session is deleted.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.browser-use.com/api/v4/browsers?agentSessionId=ses1&pageSize=100"
+            },
+            "res": {
+                "status": 200,
+                "headers": {
+                    "date": "Sat, 26 Dec 2026 12:10:00 GMT"
+                },
+                "body": {
+                    "items": [
+                        {
+                            "id": "b2",
+                            "status": "active",
+                            "liveUrl": "https://live.browser-use.com/x",
+                            "cdpUrl": "https://cdp.browser-use.com/x",
+                            "timeoutAt": "2026-12-25T11:00:00Z",
+                            "startedAt": "2026-12-26T12:00:00Z",
+                            "finishedAt": null,
+                            "proxyUsedMb": "40",
+                            "proxyCost": "0.20",
+                            "browserCost": "0.01",
+                            "agentSessionId": "ses1",
+                            "recordingUrl": null,
+                            "metadata": {},
+                            "extensions": []
+                        }
+                    ],
+                    "totalItems": 1,
+                    "pageNumber": 1,
+                    "pageSize": 100
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "PATCH",
+                "url": "https://api.browser-use.com/api/v4/browsers/b2",
+                "body": {
+                    "action": "stop"
+                }
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "id": "b2",
+                    "status": "stopped",
+                    "liveUrl": "https://live.browser-use.com/x",
+                    "cdpUrl": "https://cdp.browser-use.com/x",
+                    "timeoutAt": "2026-12-25T11:00:00Z",
+                    "startedAt": "2026-12-26T12:00:00Z",
+                    "finishedAt": "2026-12-26T12:10:00Z",
+                    "proxyUsedMb": "40",
+                    "proxyCost": "0.20",
+                    "browserCost": "0.01",
+                    "agentSessionId": "ses1",
+                    "recordingUrl": null,
+                    "metadata": {},
+                    "extensions": []
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.browser-use.com/api/v4/browsers?agentSessionId=ses1&pageSize=100"
+            },
+            "res": {
+                "status": 200,
+                "headers": {
+                    "date": "Sat, 26 Dec 2026 12:11:00 GMT"
+                },
+                "body": {
+                    "items": [
+                        {
+                            "id": "b2",
+                            "status": "stopped",
+                            "liveUrl": "https://live.browser-use.com/x",
+                            "cdpUrl": "https://cdp.browser-use.com/x",
+                            "timeoutAt": "2026-12-25T11:00:00Z",
+                            "startedAt": "2026-12-26T12:00:00Z",
+                            "finishedAt": "2026-12-26T12:10:00Z",
+                            "proxyUsedMb": "40",
+                            "proxyCost": "0.20",
+                            "browserCost": "0.01",
+                            "agentSessionId": "ses1",
+                            "recordingUrl": null,
+                            "metadata": {},
+                            "extensions": []
+                        }
+                    ],
+                    "totalItems": 1,
+                    "pageNumber": 1,
+                    "pageSize": 100
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "DELETE",
+                "url": "https://api.browser-use.com/api/v4/sessions/ses1"
+            },
+            "res": {
+                "status": 204,
+                "body": null
+            }
+        }
+    ]
+}

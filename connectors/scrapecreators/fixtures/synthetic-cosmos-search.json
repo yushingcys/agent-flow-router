@@ -1,0 +1,38 @@
+{
+    "name": "synthetic-cosmos-search",
+    "description": "SYNTHETIC happy chain for scrapecreators#v1/cosmos/search (1 credit): the documented example, scrubbed and trimmed.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.url}}?query=example"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "success": true,
+                    "credits_remaining": 24000,
+                    "credits_charged": 1,
+                    "items": [
+                        {
+                            "id": 100,
+                            "url": "https://example.com/url",
+                            "created_at": "2026-01-02T03:04:05.000Z",
+                            "caption": "example caption",
+                            "text": null,
+                            "title": null,
+                            "description": null,
+                            "owner": {
+                                "id": 100,
+                                "username": "example username"
+                            }
+                        }
+                    ],
+                    "cursor": "example cursor",
+                    "has_more": true,
+                    "result_count": 100
+                }
+            }
+        }
+    ]
+}

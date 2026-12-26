@@ -1,0 +1,70 @@
+{
+    "name": "synthetic-happy",
+    "description": "SYNTHETIC - not recorded (no Litescrape key held, 2026-12-25): the shape follows the OpenAPI response of https://litescrape.com/docs/airbnb-search; values are placeholders. Replace via `deno task record`. A 200 carrying a result group (organic_results): 1 Litescrape credit, RESULT 1.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.litescrape.com/api/airbnb/search?q=Austin%2C+TX&adults=2&amenities=wifi&page=1"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "search_metadata": {
+                        "status": "Success"
+                    },
+                    "search_parameters": {
+                        "q": "Austin, TX",
+                        "adults": 2,
+                        "amenities": "wifi",
+                        "page": 1
+                    },
+                    "organic_results": [
+                        {
+                            "position": 1,
+                            "property_id": "example property id",
+                            "name": "example name",
+                            "type": "example type",
+                            "description": "example description",
+                            "link": "https://example.com/link",
+                            "check_in_date": "example check in date",
+                            "check_out_date": "example check out date",
+                            "badges": [
+                                "example badges"
+                            ],
+                            "images": [
+                                "https://example.com/images"
+                            ],
+                            "price": {
+                                "accessibilityLabel": "example accessibilityLabel",
+                                "price": "example price",
+                                "qualifier": "example qualifier",
+                                "concatQualifierLeft": false,
+                                "trailing": null
+                            },
+                            "price_breakdown": {
+                                "title": "example title",
+                                "subtitle": null,
+                                "priceDetails": [
+                                    {
+                                        "items": [
+                                            {
+                                                "description": "example description",
+                                                "priceString": "example priceString",
+                                                "explanationData": null
+                                            }
+                                        ],
+                                        "renderBorderTop": false,
+                                        "collapsable": null
+                                    }
+                                ]
+                            }
+                        }
+                    ],
+                    "billed": true,
+                    "submit_feedback_for_this_response_here": "https://api.litescrape.com/api/feedback/example-not-a-valid-token"
+                }
+            }
+        }
+    ]
+}

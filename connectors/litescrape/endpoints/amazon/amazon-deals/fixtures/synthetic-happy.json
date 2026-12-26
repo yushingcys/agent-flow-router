@@ -1,0 +1,41 @@
+{
+    "name": "synthetic-happy",
+    "description": "SYNTHETIC - not recorded (no Litescrape key held, 2026-12-25): the shape follows the OpenAPI response of https://litescrape.com/docs/amazon-deals; values are placeholders. Replace via `deno task record`. A 200 carrying a result group (deals): 1 Litescrape credit, RESULT 1.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.litescrape.com/api/amazon/deals?limit=2"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "search_metadata": {
+                        "status": "Success"
+                    },
+                    "search_parameters": {
+                        "limit": 2
+                    },
+                    "deals": [
+                        {
+                            "asin": "example asin",
+                            "url": "https://example.com/url",
+                            "title": "example title",
+                            "image_url": "https://example.com/image_url",
+                            "rank": null,
+                            "price": "example price",
+                            "price_usd": "example price usd",
+                            "list_price": "example list price",
+                            "rating": 1.5,
+                            "review_count": 1,
+                            "discount": "example discount",
+                            "deal_id": "example deal id"
+                        }
+                    ],
+                    "billed": true,
+                    "submit_feedback_for_this_response_here": "https://api.litescrape.com/api/feedback/example-not-a-valid-token"
+                }
+            }
+        }
+    ]
+}

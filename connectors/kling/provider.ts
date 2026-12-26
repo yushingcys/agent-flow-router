@@ -1,8 +1,9 @@
 import { defineProvider, presets } from "@shared/core";
 
 /**
- * Kling (klingai.com, global region) — AI video generation, ported from
- * the hosted gateway `adaptors/kling/*`.
+ * Kling (klingai.com, global region): AI video and image generation; the
+ * 2.5-3.0 video models are ported from the hosted gateway
+ * `adaptors/kling/*`.
  *
  * Kling is "one path per model": every endpoint submits to its own
  * `POST /<family>/<model>` and polls the SHARED `GET /tasks?task_ids=`, so
@@ -18,7 +19,7 @@ import { defineProvider, presets } from "@shared/core";
  *     bytedance posture) — the task is very likely still running, and Kling
  *     bills the generation whether or not we keep asking. Terminal task
  *     failures DO settle: `failed` synthesizes 500, `succeeded` without a
- *     video url synthesizes 502, both zero-billed. Any other status is still
+ *     video or image url synthesizes 502, both zero-billed. Any other status is still
  *     in flight (`runMs` bounds it).
  *   - no stop: Kling exposes no cancel (v1 `stoppable: false`). We do not
  *     advertise what we cannot honor.
@@ -37,34 +38,37 @@ export default defineProvider({
     meta: {
         displayName: "Kling",
         summary:
-            "AI video generation with the Kling model family — text-to-video, image-to-video, multimodal editing, and motion transfer.",
-        description: "AI video generation with the Kling model family — " +
-            "text-to-video and image-to-video (Kling 3.0, 3.0 Turbo, 2.6, " +
-            "2.5 Turbo), multimodal generation and editing from reference " +
-            "images and videos (3.0 Omni, O1), and motion transfer from a " +
-            "reference clip. Strengths: native synchronized audio, native " +
-            "4K, six-shot storyboards in one clip, free-form 3-15 s " +
-            "durations, motion control. Limits: per-second pricing that " +
-            "climbs steeply at 4K (3 units/s), output links expire after " +
-            "30 days, generation is asynchronous (1-5 minutes) with no " +
-            "cancel, and content-policy rejections fail the run.",
+            "AI video and image generation with the Kling model family: text-to-video, image-to-video, multimodal editing, motion transfer, and images up to 8K.",
+        description: "AI video and image generation with the Kling model " +
+            "family: text-to-video and image-to-video (Kling 4.5 " +
+            "Preview, 4.0, 4.0 Flash, 3.0, 3.0 Turbo, 2.6, 2.5 Turbo), " +
+            "multimodal generation and editing from reference images and " +
+            "videos (4.0 Omni, 3.0 Omni, O1), motion transfer from a " +
+            "reference clip, and Kling Image 4.0 for stills, image series " +
+            "and long pages. Strengths: native synchronized audio, native " +
+            "4K and HDR, single takes up to 45 s, motion control. Limits: " +
+            "per-second pricing that climbs steeply at 4K, output links " +
+            "expire after 30 days, generation is asynchronous (1-5 " +
+            "minutes) with no cancel, and content-policy rejections fail " +
+            "the run.",
         homepageUrl: "https://kling.ai",
         docsUrl: "https://kling.ai/document-api",
         categories: ["video-generation"],
-        /** Caveats true of EVERY Kling video endpoint (v1's shared `notes`).
+        /** Caveats true of EVERY Kling endpoint (v1's shared `notes`).
          *  Endpoint notes concatenate after these, so a model only states
          *  what diverges. */
         notes: [
             "Generation is asynchronous and typically takes 1-5 minutes " +
             "(4K and 15-second clips take longer) — poll the run rather " +
             "than blocking on it.",
-            "The completed run returns outputs[].url (MP4) — the link " +
-            "EXPIRES after 30 days, download promptly.",
+            "The completed run returns outputs[].url; the link EXPIRES " +
+            "after 30 days, download promptly.",
             "Media URLs must be public https:// URLs that Kling can fetch " +
             "server-side; inline base64 is not accepted.",
-            "Billing is per whole second at the rate the request selects " +
-            "(resolution, native audio, video input) — a 3.041 s output " +
-            "bills 3 s. Rejected requests and failed tasks cost nothing.",
+            "Video bills per whole second at the rate the request selects " +
+            "(resolution, native audio, video input): a 3.041 s output " +
+            "bills 3 s; images bill per image. Rejected requests and " +
+            "failed tasks cost nothing.",
             "There is no cancel: a submitted task runs to completion and " +
             "is billed even if the run is abandoned.",
         ],
@@ -193,16 +197,17 @@ export default defineProvider({
                     },
                 };
             }
-            // succeeded → the result rides on outputs[].url of type video
+            // succeeded → the result rides on outputs[].url, of type video
+            // or (Kling Image) image
             const outputs = utils.json.optionalGet(task, "$.outputs");
-            const hasVideoUrl = Array.isArray(outputs) &&
+            const hasMediaUrl = Array.isArray(outputs) &&
                 outputs.some((o) =>
                     o !== null && typeof o === "object" && !Array.isArray(o) &&
-                    o.type === "video" && typeof o.url === "string" &&
-                    o.url !== ""
+                    (o.type === "video" || o.type === "image") &&
+                    typeof o.url === "string" && o.url !== ""
                 );
-            if (!hasVideoUrl) {
-                logger.warn("kling task succeeded without a video url", {
+            if (!hasMediaUrl) {
+                logger.warn("kling task succeeded without a media url", {
                     runId,
                 });
                 return {
@@ -222,10 +227,14 @@ export default defineProvider({
         // no stop — Kling exposes no cancel (v1 `stoppable: false`)
     },
     usage: {
-        /** THE credit system (design D3): Kling meters resource-package
-         *  UNITS — the price list is in units (1 unit = $0.14 list) and the
-         *  task receipt reports units — so the pool IS units. Every
-         *  endpoint's model pins its published units-per-second lines; the
+        /** THE credit systems (design D3): Kling meters resource-package
+         *  UNITS (the price list is in units and the task receipt reports
+         *  units), so the pools ARE units. Kling sells separate packages
+         *  that do not cover each other (kling.ai/dev/pricing, read
+         *  2026-12-25), each with its own dollar price per unit: `default`
+         *  is the Advanced video package (Kling 3.0 and older), and the
+         *  Flagship packages cover the 4.x models only, video and image
+         *  apart. Every endpoint's model pins its published lines; the
          *  $/unit conversion and any markup are the broker card's job, not
          *  the connector's (owner rule: the pool follows what the vendor
          *  meters). */
@@ -234,6 +243,17 @@ export default defineProvider({
                 label: "Kling units",
                 description:
                     "Resource-package units; Kling lists 1 unit = US$0.14.",
+            },
+            flagship_video: {
+                label: "Kling Flagship video units",
+                description: "Flagship video package units (Kling 4.5 " +
+                    "Preview, 4.0, 4.0 Flash); Kling lists 1 unit = " +
+                    "US$0.157.",
+            },
+            flagship_image: {
+                label: "Kling Flagship image units",
+                description: "Flagship image package units (Kling Image " +
+                    "4.0); Kling lists 16 units = US$0.063.",
             },
         },
         /** The VENDOR's meter (design D4, D27): the completed task carries
@@ -245,7 +265,9 @@ export default defineProvider({
          *  fold settles. `pluck` does the D27 strip in the same motion: the
          *  receipt names our account type and package, and never rides the
          *  payload. Absent or empty `billing` claims nothing (never `?? 0`).
-         *  `amount` is a decimal STRING ("1.8"). */
+         *  `amount` is a decimal STRING ("1.8"). The claim lands on the one
+         *  pool the doc's own lines drain: a Kling model spends from exactly
+         *  one package. */
         consolidate: ({ data, utils, logger }) => {
             const { value, rest } = utils.json.pluck(data.output, "$.billing");
             const rows = Array.isArray(value) ? value : [];
@@ -266,8 +288,13 @@ export default defineProvider({
                     "kling billing[] carries rows this doc cannot claim — the derived fold settles",
                 );
             }
+            const model = data.usage.model;
+            const line = model.kind === "COMPOSITE"
+                ? Object.values(model.components)[0]
+                : model;
+            const pool = "consumes" in line ? line.consumes.credit : "default";
             const credits: Record<string, number> =
-                claimable && Number.isFinite(units) ? { default: units } : {};
+                claimable && Number.isFinite(units) ? { [pool]: units } : {};
             return { credits, output: rest };
         },
         // No provider-level model/estimate/evidence: every endpoint has ≥2

@@ -24,6 +24,21 @@ import {
  * quickstarts/Get_started_Omni.ipynb), read 2026-10-29.
  */
 
+/** Caveats true of every Omni endpoint; each adds what diverges. */
+export const omniNotes = [
+    "Generation is asynchronous (about 20 s to 2 min); the run " +
+    "polls until the interaction settles and cannot be cancelled.",
+    "By default the video is delivered by uri: the result's " +
+    "`video.file` is the Files API id to pass to " +
+    "`gemini#v1beta/files/{file}/download`. Files expire after 48 " +
+    "hours.",
+    "Billed per token on the interaction's usage: $1.50 / 1M input, " +
+    "$9 / 1M text and thinking output, $17.50 / 1M video output " +
+    "(720p is 5,792 tokens per second, about $0.10/s). The hold " +
+    "estimates the video tokens from resolution and duration.",
+    "Safety-filter rejections fail the run unbilled.",
+];
+
 export const zModel = z
     .enum(["gemini-omni-1.1-flash"])
     .describe("Gemini Omni Flash 1.1, the GA Omni model.");

@@ -1,0 +1,163 @@
+{
+    "name": "synthetic-monitor-ops",
+    "description": "SYNTHETIC resource-op chain: alive, renamed on refresh, then a pause while run_9 is still in flight (release must be retried) and one after it finished.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.origin}}/v1/monitors/mon_1"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "id": "mon_1",
+                    "object": "monitor",
+                    "name": "AI news",
+                    "goal": "",
+                    "targets": [
+                        {
+                            "type": "search",
+                            "query": "AI news",
+                            "max_results": 20,
+                            "filters": {
+                                "freshness": [
+                                    "published",
+                                    "updated"
+                                ],
+                                "include_domains": [],
+                                "exclude_domains": []
+                            }
+                        }
+                    ],
+                    "schedule": {
+                        "type": "interval",
+                        "interval": "1d"
+                    },
+                    "metadata": {},
+                    "status": "active",
+                    "created_at": "2026-12-01T10:00:00Z",
+                    "updated_at": "2026-12-01T10:00:00Z",
+                    "next_run_at": "2026-12-01T10:00:00Z"
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.origin}}/v1/monitors/mon_1"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "id": "mon_1",
+                    "object": "monitor",
+                    "name": "AI launches",
+                    "goal": "",
+                    "targets": [
+                        {
+                            "type": "search",
+                            "query": "AI news",
+                            "max_results": 20,
+                            "filters": {
+                                "freshness": [
+                                    "published",
+                                    "updated"
+                                ],
+                                "include_domains": [],
+                                "exclude_domains": []
+                            }
+                        }
+                    ],
+                    "schedule": {
+                        "type": "interval",
+                        "interval": "1d"
+                    },
+                    "metadata": {},
+                    "status": "active",
+                    "created_at": "2026-12-01T10:00:00Z",
+                    "updated_at": "2026-12-01T10:00:00Z",
+                    "next_run_at": "2026-12-01T10:00:00Z"
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.origin}}/v1/monitors/mon_1/pause"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "id": "mon_1",
+                    "object": "monitor",
+                    "name": "AI news",
+                    "goal": "",
+                    "targets": [
+                        {
+                            "type": "search",
+                            "query": "AI news",
+                            "max_results": 20,
+                            "filters": {
+                                "freshness": [
+                                    "published",
+                                    "updated"
+                                ],
+                                "include_domains": [],
+                                "exclude_domains": []
+                            }
+                        }
+                    ],
+                    "schedule": {
+                        "type": "interval",
+                        "interval": "1d"
+                    },
+                    "metadata": {},
+                    "status": "paused",
+                    "created_at": "2026-12-01T10:00:00Z",
+                    "updated_at": "2026-12-01T10:00:00Z",
+                    "pause_reason": "user",
+                    "current_run_id": "run_9"
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.origin}}/v1/monitors/mon_1/pause"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "id": "mon_1",
+                    "object": "monitor",
+                    "name": "AI news",
+                    "goal": "",
+                    "targets": [
+                        {
+                            "type": "search",
+                            "query": "AI news",
+                            "max_results": 20,
+                            "filters": {
+                                "freshness": [
+                                    "published",
+                                    "updated"
+                                ],
+                                "include_domains": [],
+                                "exclude_domains": []
+                            }
+                        }
+                    ],
+                    "schedule": {
+                        "type": "interval",
+                        "interval": "1d"
+                    },
+                    "metadata": {},
+                    "status": "paused",
+                    "created_at": "2026-12-01T10:00:00Z",
+                    "updated_at": "2026-12-01T10:00:00Z",
+                    "pause_reason": "user"
+                }
+            }
+        }
+    ]
+}

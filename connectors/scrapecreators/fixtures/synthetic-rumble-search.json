@@ -1,0 +1,49 @@
+{
+    "name": "synthetic-rumble-search",
+    "description": "SYNTHETIC happy chain for scrapecreators#v1/rumble/search (1 credit): the documented example, scrubbed and trimmed.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.url}}?query=example"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "success": true,
+                    "credits_remaining": 24000,
+                    "credits_charged": 1,
+                    "query": "example query",
+                    "videos": [
+                        {
+                            "id": "example id",
+                            "url": "https://example.com/url",
+                            "title": "example title",
+                            "thumbnail": "https://example.com/thumbnail",
+                            "duration": "example duration",
+                            "publishedAt": "2026-01-02T03:04:05.000Z",
+                            "publishedText": "example publishedText",
+                            "viewCountText": "example viewCountText"
+                        }
+                    ],
+                    "channels": [],
+                    "playlists": [],
+                    "shorts": [
+                        {
+                            "id": "example id",
+                            "url": "https://example.com/url",
+                            "title": "example title",
+                            "thumbnail": "https://example.com/thumbnail",
+                            "duration": null,
+                            "publishedAt": "2026-01-02T03:04:05.000Z",
+                            "publishedText": "example publishedText",
+                            "viewCountText": "example viewCountText"
+                        }
+                    ],
+                    "lives": [],
+                    "cursor": 100
+                }
+            }
+        }
+    ]
+}

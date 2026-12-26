@@ -1,0 +1,43 @@
+{
+    "name": "synthetic-happy",
+    "description": "SYNTHETIC - not recorded (no Litescrape key held, 2026-12-25): the shape follows the OpenAPI response of https://litescrape.com/docs/bing-product; values are placeholders. Replace via `deno task record`. A 200 carrying a result group (product_results, buying_options): 1 Litescrape credit, RESULT 1.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.litescrape.com/api/bing/product?product_token=example-product-token"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "search_metadata": {
+                        "status": "Success"
+                    },
+                    "search_parameters": {
+                        "product_token": "example-product-token"
+                    },
+                    "product_results": {
+                        "title": "example title",
+                        "description": "example description",
+                        "rating": 1.5,
+                        "reviews": "example reviews",
+                        "images": [
+                            "https://example.com/images"
+                        ]
+                    },
+                    "buying_options": [
+                        {
+                            "seller_name": "example seller name",
+                            "price": "example price",
+                            "extracted_price": 1.5,
+                            "link": "https://example.com/link",
+                            "free_shipping": false
+                        }
+                    ],
+                    "billed": true,
+                    "submit_feedback_for_this_response_here": "https://api.litescrape.com/api/feedback/example-not-a-valid-token"
+                }
+            }
+        }
+    ]
+}

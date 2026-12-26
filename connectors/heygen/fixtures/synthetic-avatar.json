@@ -1,0 +1,43 @@
+{
+    "name": "synthetic-avatar",
+    "description": "SYNTHETIC Avatar 6 chain from the documented shapes: POST /v3/models/avatars answers 202, then the shared GET /v3/models/videos/{id} completes with a 12.6 s video.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "https://api.heygen.com/v3/models/avatars"
+            },
+            "res": {
+                "status": 202,
+                "body": {
+                    "data": {
+                        "video_id": "vid-6",
+                        "status": "pending"
+                    }
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.heygen.com/v3/models/videos/vid-6"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "data": {
+                        "video_id": "vid-6",
+                        "status": "completed",
+                        "model": "heygen-avatar-6",
+                        "created_at": 1793750400,
+                        "video_url": "https://resource2.heygen.ai/videos/vid-6.mp4",
+                        "duration": 12.6,
+                        "width": 1080,
+                        "height": 1920,
+                        "aspect_ratio": "9:16"
+                    }
+                }
+            }
+        }
+    ]
+}

@@ -1,4 +1,9 @@
-import { assert, assertAlmostEquals, assertEquals } from "@std/assert";
+import {
+    assert,
+    assertAlmostEquals,
+    assertEquals,
+    assertRejects,
+} from "@std/assert";
 import { fromFileUrl } from "@std/path";
 import type { Json } from "@shared/core";
 import {
@@ -26,11 +31,17 @@ const BODIES: Record<string, Json> = {
     "gemini#v1/video/omni-flash-extend": { input: [VIDEO, TEXT] },
 };
 
-Deno.test("gemini: five Omni endpoints plus the file reader, shared fns", async () => {
+Deno.test("gemini: five Omni endpoints, six Nano Banana ones and the file reader, shared fns", async () => {
     const bundle = await testBundle();
     const ids = Object.keys(bundle.endpoints)
         .filter((id) => id.startsWith("gemini#")).sort();
     assertEquals(ids, [
+        "gemini#v1/image/nano-banana-2-lite",
+        "gemini#v1/image/nano-banana-2-lite-edit",
+        "gemini#v1/image/nano-banana-2.1",
+        "gemini#v1/image/nano-banana-2.1-edit",
+        "gemini#v1/image/nano-banana-pro",
+        "gemini#v1/image/nano-banana-pro-edit",
         "gemini#v1/video/omni-flash-edit",
         "gemini#v1/video/omni-flash-extend",
         "gemini#v1/video/omni-flash-i2v",
@@ -183,4 +194,98 @@ Deno.test("gemini#v1beta/files/{file}/download: a redirect is a url, bytes are b
         contentType: "video/mp4",
         base64: "AAAAIGZ0eXBpc29t",
     });
+});
+
+const NANO = "gemini#v1/image/nano-banana-";
+const PHOTO = [IMAGE, { type: "text", text: "make the sky pink" }];
+
+/** Dollars per 1M input, text and image tokens (docs/pricing). */
+const NANO_RATES: Record<string, [number, number, number]> = {
+    "2-lite": [0.25, 1.5, 30],
+    "2.1": [1.5, 7.5, 30],
+    "pro": [2, 12, 120],
+};
+
+/** The completed chain; Nano Banana 2 Lite cannot search. */
+const completed = async (searched: boolean) => {
+    const f = await fixture("synthetic-image-completed");
+    const body = f.calls[0].res.body as { usage: Record<string, Json> };
+    if (!searched) delete body.usage.grounding_tool_count;
+    return f;
+};
+
+Deno.test("gemini images: each model settles on Google's token counts and searches", async () => {
+    for (const [slug, [input, text, image]] of Object.entries(NANO_RATES)) {
+        for (const edit of ["", "-edit"]) {
+            const id = NANO + slug + edit;
+            const result = await runEndpoint({
+                unit: await testSealedUnit(id),
+                input: { body: { input: edit ? PHOTO : "a marble run" } },
+                mode: "replay",
+                fixture: await completed(slug !== "2-lite"),
+            });
+            assertEquals(result.httpStatus, 200, id);
+            assertAlmostEquals(
+                result.usage.credits.default,
+                (600 * input + 400 * text + 1120 * image) / 1e6 +
+                    (slug === "2-lite" ? 0 : 2 * 0.014),
+                CENT,
+                id,
+            );
+        }
+    }
+});
+
+Deno.test("gemini images: an answer in words is a failed, unbilled run", async () => {
+    const result = await runEndpoint({
+        unit: await testSealedUnit(NANO + "pro"),
+        input: { body: { input: "something it refuses" } },
+        mode: "replay",
+        fixture: await fixture("synthetic-image-refused"),
+    });
+    assertEquals(result.httpStatus, 502);
+    assertEquals(result.usage.credits, {});
+});
+
+Deno.test("gemini images: the hold follows model, size, media and grounding", async () => {
+    const held = async (slug: string, body: Record<string, Json>) =>
+        (await estimateEndpoint(await testSealedUnit(NANO + slug), {
+            body: { input: "a fox", ...body },
+        })).evidence;
+    const size = (image_size: string) => ({ response_format: { image_size } });
+    assertEquals(await held("2.1", size("4K")), {
+        input_token: 15,
+        text_output_token: 0,
+        image_output_token: 3780,
+    });
+    assertEquals((await held("pro", size("4K"))).image_output_token, 2000);
+    assertEquals((await held("2-lite", {})).image_output_token, 1120);
+    const grounded = await held("2.1-edit", {
+        input: PHOTO,
+        tools: [{ type: "google_search", search_types: ["image_search"] }],
+    });
+    assertEquals(grounded.input_token, 131_072);
+    assertEquals(grounded.search_query, 1);
+});
+
+Deno.test("gemini images: what a model does not support is refused before the wire", async () => {
+    const refused: [string, Record<string, Json>][] = [
+        ["2-lite", { response_format: { image_size: "2K" } }],
+        ["2-lite", { tools: [{ type: "google_search" }] }],
+        ["pro", { response_format: { aspect_ratio: "8:1" } }],
+        ["pro", { generation_config: { thinking_level: "high" } }],
+        ["pro-edit", { input: [VIDEO, TEXT] }],
+        ["2.1", { model: "gemini-3-pro-image" }],
+    ];
+    for (const [slug, body] of refused) {
+        await assertRejects(
+            async () =>
+                await estimateEndpoint(await testSealedUnit(NANO + slug), {
+                    body: { input: "a fox", ...body },
+                }),
+            Error,
+            "INVALID_INPUT",
+            `${slug} ${JSON.stringify(body)}`,
+        );
+    }
 });

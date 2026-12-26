@@ -1,0 +1,23 @@
+{
+    "name": "synthetic-out-of-credits",
+    "description": "SYNTHETIC - from the documented response shape (api.fiber.ai/openapi.json 1.52.0, 2026-12-25): a 402 with our top-up link.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 402,
+                "body": {
+                    "message": "Out of credits",
+                    "outOfCreditsAlert": {
+                        "getMoreCreditsUrl": "https://fiber.ai/app/billing",
+                        "message": "Low credits",
+                        "availableCredits": 12
+                    }
+                }
+            }
+        }
+    ]
+}

@@ -1,0 +1,79 @@
+{
+    "name": "synthetic-agent-stopped",
+    "description": "SYNTHETIC stop: cancel, then the settled run read.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "https://api.browser-use.com/api/v4/runs"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "id": "run3",
+                    "status": "queued",
+                    "model": "bu-4.0",
+                    "sessionId": "ses1",
+                    "workspaceId": "wsp1",
+                    "eventsUrl": "https://api.browser-use.com/api/v4/runs/run3/events"
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "POST",
+                "url": "https://api.browser-use.com/api/v4/runs/run3/cancel"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "id": "run3",
+                    "task": "Get the title",
+                    "title": null,
+                    "model": "bu-4.0",
+                    "contextLimit": 200000,
+                    "status": "cancelled",
+                    "result": "Example Domain",
+                    "output": {
+                        "title": "Example Domain"
+                    },
+                    "error": null,
+                    "sessionId": "ses1",
+                    "workspaceId": "wsp1",
+                    "totalInputTokens": 100,
+                    "totalOutputTokens": 20,
+                    "totalCostUsd": "0.001000",
+                    "createdAt": "2026-12-25T10:00:00Z",
+                    "updatedAt": "2026-12-25T10:02:00Z"
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.browser-use.com/api/v4/runs/run3"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "id": "run3",
+                    "task": "Get the title",
+                    "title": null,
+                    "model": "bu-4.0",
+                    "contextLimit": 200000,
+                    "status": "cancelled",
+                    "result": null,
+                    "output": null,
+                    "error": null,
+                    "sessionId": "ses1",
+                    "workspaceId": "wsp1",
+                    "totalInputTokens": 100,
+                    "totalOutputTokens": 20,
+                    "totalCostUsd": "0.020000",
+                    "createdAt": "2026-12-25T10:00:00Z",
+                    "updatedAt": "2026-12-25T10:02:00Z"
+                }
+            }
+        }
+    ]
+}

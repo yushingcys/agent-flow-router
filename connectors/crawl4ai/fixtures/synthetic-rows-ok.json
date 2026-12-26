@@ -1,0 +1,39 @@
+{
+    "name": "synthetic-rows-ok",
+    "description": "SYNTHETIC site tool reply from the documented envelope and the amazon-product example: rows plus the usage meter.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "tool": "amazon-product",
+                    "request_id": "req_1",
+                    "took_ms": 3242,
+                    "usage": {
+                        "credits": 1.61
+                    },
+                    "rows": [
+                        {
+                            "asin": "B0F5HSNDXF",
+                            "title": "Acer 10 Gbps USB C Hub",
+                            "price": "$24.68",
+                            "rating": 4.3,
+                            "reviews": 910,
+                            "availability": "In Stock",
+                            "brand": null,
+                            "bullets": [
+                                "Ultra-Fast 10Gbps"
+                            ],
+                            "image": "https://m.media-amazon.com/images/I/x.jpg",
+                            "url": "https://www.amazon.com/dp/B0F5HSNDXF"
+                        }
+                    ]
+                }
+            }
+        }
+    ]
+}

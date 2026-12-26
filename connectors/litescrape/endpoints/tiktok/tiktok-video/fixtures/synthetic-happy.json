@@ -1,0 +1,49 @@
+{
+    "name": "synthetic-happy",
+    "description": "SYNTHETIC - not recorded (no Litescrape key held, 2026-12-25): the shape follows the OpenAPI response of https://litescrape.com/docs/tiktok-video; values are placeholders. Replace via `deno task record`. A 200 carrying a result group (item): 1 Litescrape credit, RESULT 1.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.litescrape.com/api/tiktok/video?url=https%3A%2F%2Fwww.tiktok.com%2F%40tiktok%2Fvideo%2F7106686413101468970"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "search_metadata": {
+                        "status": "Success"
+                    },
+                    "search_parameters": {
+                        "url": "https://www.tiktok.com/@tiktok/video/7106686413101468970"
+                    },
+                    "item": {
+                        "id": "example id",
+                        "desc": "example desc",
+                        "createTime": "example createTime",
+                        "video": {
+                            "id": "example id",
+                            "height": 1,
+                            "width": 1,
+                            "duration": 1,
+                            "ratio": "example ratio"
+                        },
+                        "author": {
+                            "id": "example id",
+                            "uniqueId": "example uniqueId",
+                            "nickname": "example nickname"
+                        },
+                        "stats": {
+                            "diggCount": 1,
+                            "shareCount": 1,
+                            "commentCount": 1,
+                            "playCount": 1,
+                            "collectCount": "example collectCount"
+                        }
+                    },
+                    "billed": true,
+                    "submit_feedback_for_this_response_here": "https://api.litescrape.com/api/feedback/example-not-a-valid-token"
+                }
+            }
+        }
+    ]
+}

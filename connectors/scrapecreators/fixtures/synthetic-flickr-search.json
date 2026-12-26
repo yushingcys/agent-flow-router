@@ -1,0 +1,39 @@
+{
+    "name": "synthetic-flickr-search",
+    "description": "SYNTHETIC happy chain for scrapecreators#v1/flickr/search (1 credit): the documented example, scrubbed and trimmed.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.url}}?query=example"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "success": true,
+                    "credits_remaining": 24000,
+                    "credits_charged": 1,
+                    "posts": [
+                        {
+                            "id": "1234567890",
+                            "url": "https://example.com/url",
+                            "title": "example title",
+                            "description": "example description",
+                            "media_type": "example media_type",
+                            "author": {
+                                "id": "example id",
+                                "handle": "example handle",
+                                "name": "example name",
+                                "url": "https://example.com/url"
+                            },
+                            "license_id": 100,
+                            "date_posted": null
+                        }
+                    ],
+                    "cursor": "1234567890",
+                    "has_more": true
+                }
+            }
+        }
+    ]
+}

@@ -1,0 +1,174 @@
+{
+    "v2/text-to-3d": {
+        "prompt": "a monster mask",
+        "texture_model": "meshy-7"
+    },
+    "v2/image-to-3d": {
+        "image_url": "https://example.test/photo.jpg",
+        "texture_model": "meshy-7"
+    },
+    "v2/multi-image-to-3d": {
+        "image_urls": [
+            "https://example.test/photo.jpg",
+            "https://example.test/side.jpg"
+        ],
+        "texture_model": "meshy-7"
+    },
+    "v2/retexture": {
+        "input_task_id": "018a210d-8ba4-705c-b111-1f1776f7f578",
+        "texture_model": "meshy-7",
+        "texture_prompt": "weathered bronze"
+    },
+    "v2/remesh": {
+        "input_task_id": "018a210d-8ba4-705c-b111-1f1776f7f578",
+        "topology": "quad",
+        "target_polycount": 10000,
+        "target_formats": [
+            "glb",
+            "fbx"
+        ]
+    },
+    "v2/convert": {
+        "input_task_id": "018a210d-8ba4-705c-b111-1f1776f7f578",
+        "target_formats": [
+            "stl",
+            "blend"
+        ]
+    },
+    "v2/resize": {
+        "input_task_id": "018a210d-8ba4-705c-b111-1f1776f7f578",
+        "resize_height": 0.1
+    },
+    "v2/uv-unwrap": {
+        "model_url": "https://example.test/model.glb"
+    },
+    "v2/model-edit": {
+        "input_task_id": "018a210d-8ba4-705c-b111-1f1776f7f578",
+        "prompt": "make the ears twice as long"
+    },
+    "v2/rigging": {
+        "input_task_id": "018a210d-8ba4-705c-b111-1f1776f7f578",
+        "height_meters": 1.7
+    },
+    "v2/rigging/check": {
+        "input_task_id": "018a210d-8ba4-705c-b111-1f1776f7f578"
+    },
+    "v2/animations": {
+        "rig_task_id": "018a210d-8ba4-705c-b111-1f1776f7f578",
+        "action_ids": [
+            28,
+            92
+        ]
+    },
+    "v2/text-to-motion": {
+        "prompt": "A person waves with the right hand",
+        "duration": 3
+    },
+    "v2/video-to-motion": {
+        "video_url": "https://example.test/dance.mp4"
+    },
+    "v2/text-to-image": {
+        "ai_model": "nano-banana-pro",
+        "prompt": "a wooden robot",
+        "generate_multi_view": true
+    },
+    "v2/image-to-image": {
+        "ai_model": "gpt-image-2",
+        "prompt": "turn it into a clay figurine",
+        "reference_image_urls": [
+            "https://example.test/photo.jpg"
+        ]
+    },
+    "v2/print/multi-color": {
+        "input_task_id": "018a210d-8ba4-705c-b111-1f1776f7f578",
+        "max_colors": 6
+    },
+    "v2/print/analyze": {
+        "input_task_id": "018a210d-8ba4-705c-b111-1f1776f7f578",
+        "intended_print_height_mm": 80
+    },
+    "v2/print/repair": {
+        "input_task_id": "018a210d-8ba4-705c-b111-1f1776f7f578",
+        "printer_type": "sla"
+    },
+    "v2/print/split": {
+        "input_task_id": "018a210d-8ba4-705c-b111-1f1776f7f578",
+        "mode": "by_parts",
+        "prompt": "head, torso, legs"
+    },
+    "v2/relief": {
+        "image_url": "https://example.test/photo.jpg",
+        "variant": "high"
+    },
+    "creative-lab/fridge-magnet/v1/prototype": {
+        "image_url": "https://example.test/photo.jpg"
+    },
+    "creative-lab/figure/v1/prototype": {
+        "image_url": "https://example.test/photo.jpg"
+    },
+    "creative-lab/vinyl-figure/v1/prototype": {
+        "image_url": "https://example.test/photo.jpg"
+    },
+    "creative-lab/brick-figure/v1/prototype": {
+        "image_url": "https://example.test/photo.jpg"
+    },
+    "creative-lab/keycap/v1/prototype": {
+        "image_url": "https://example.test/photo.jpg"
+    },
+    "creative-lab/keychain/v1/prototype": {
+        "image_url": "https://example.test/photo.jpg",
+        "name_text": "Luna"
+    },
+    "creative-lab/lamp/v1/prototype": {
+        "image_url": "https://example.test/photo.jpg",
+        "image_subject": "landscape"
+    },
+    "creative-lab/fidget-pixel/v1/prototype": {
+        "image_url": "https://example.test/photo.jpg",
+        "type": "other"
+    },
+    "creative-lab/figure/v1/build": {
+        "input_task_id": "018a210d-8ba4-705c-b111-1f1776f7f578"
+    },
+    "creative-lab/vinyl-figure/v1/build": {
+        "input_task_id": "018a210d-8ba4-705c-b111-1f1776f7f578"
+    },
+    "creative-lab/brick-figure/v1/build": {
+        "input_task_id": "018a210d-8ba4-705c-b111-1f1776f7f578"
+    },
+    "creative-lab/keychain/v1/build": {
+        "input_task_id": "018a210d-8ba4-705c-b111-1f1776f7f578",
+        "options": {
+            "badge_shape": "star"
+        },
+        "output": {
+            "format": "obj"
+        }
+    },
+    "creative-lab/fridge-magnet/v1/build": {
+        "input_task_id": "018a210d-8ba4-705c-b111-1f1776f7f578",
+        "options": {
+            "size_mm": 80
+        }
+    },
+    "creative-lab/fidget-pixel/v1/build": {
+        "input_task_id": "018a210d-8ba4-705c-b111-1f1776f7f578",
+        "options": {
+            "shape": "hex",
+            "piece_size_mm": 6
+        }
+    },
+    "creative-lab/keycap/v1/build": {
+        "input_task_id": "018a210d-8ba4-705c-b111-1f1776f7f578",
+        "candidate_id": "candidate-1"
+    },
+    "creative-lab/lamp/v1/build": {
+        "input_task_id": "018a210d-8ba4-705c-b111-1f1776f7f578",
+        "options": {
+            "light_source_preset": "none"
+        }
+    },
+    "creative-lab/fidget-collapsible/v1": {
+        "image_url": "https://example.test/photo.jpg"
+    }
+}

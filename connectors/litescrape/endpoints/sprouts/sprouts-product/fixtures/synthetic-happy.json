@@ -1,0 +1,43 @@
+{
+    "name": "synthetic-happy",
+    "description": "SYNTHETIC - not recorded (no Litescrape key held, 2026-12-25): the shape follows the OpenAPI response of https://litescrape.com/docs/sprouts-product; values are placeholders. Replace via `deno task record`. A 200 carrying a result group (product): 1 Litescrape credit, RESULT 1.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.litescrape.com/api/sprouts/product?url=https%3A%2F%2Fshop.sprouts.com%2Fstore%2Fsprouts%2Fproducts%2F79995164-medium-roast-coffee-44oz&store_id=17650"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "search_metadata": {
+                        "status": "Success"
+                    },
+                    "search_parameters": {
+                        "url": "https://shop.sprouts.com/store/sprouts/products/79995164-medium-roast-coffee-44oz",
+                        "store_id": "17650"
+                    },
+                    "product": {
+                        "product_id": "example product id",
+                        "title": "example title",
+                        "url": "https://example.com/url",
+                        "brand": "example brand",
+                        "image": "https://example.com/image",
+                        "price": {
+                            "amount": 1.5,
+                            "currency": "example currency",
+                            "text": "example text"
+                        },
+                        "availability": "example availability",
+                        "rating": 1.5,
+                        "review_count": 1,
+                        "sku": "example sku",
+                        "size": "example size"
+                    },
+                    "billed": true,
+                    "submit_feedback_for_this_response_here": "https://api.litescrape.com/api/feedback/example-not-a-valid-token"
+                }
+            }
+        }
+    ]
+}

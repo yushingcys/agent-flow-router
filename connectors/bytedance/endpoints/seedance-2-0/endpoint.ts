@@ -1,11 +1,12 @@
 import { defineEndpoint, Unit, UsageModelKind } from "@shared/core";
+import { taskPoll, taskStart, videoNotes } from "../../schema/task.ts";
 import { zSeedance20Body } from "./schema/inputs.ts";
 
 /**
  * Seedance 2.0 — the highest-quality tier (up to 4K, 10-bit HDR-grade colour)
- * with audio-visual sync. The async machinery (lifecycle, fromError,
- * consolidate, credit pool) is inherited from the provider; what lives here is
- * this model's identity, capability surface and rate card.
+ * with audio-visual sync. The async lifecycle is schema/task.ts; fromError,
+ * consolidate and the credit pool are inherited from the provider; what lives
+ * here is this model's identity, capability surface and rate card.
  *
  * 2.0 is the only Seedance model whose published rate varies across
  * resolutions, which is why its composite carries eight lines rather than
@@ -29,6 +30,7 @@ export default defineEndpoint({
             "demos, storyboarding and previz, animating stills, music videos.",
         categories: ["video-generation"],
         notes: [
+            ...videoNotes,
             "A lower per-token rate does NOT mean a cheaper video. 4K bills " +
             "$4.00 per 1M tokens against 720p's $7.00, but uses nine times " +
             "as many tokens — so a 4K run costs about five times a 720p " +
@@ -64,6 +66,7 @@ export default defineEndpoint({
             }),
         }),
     },
+    lifecycle: { start: taskStart, poll: taskPoll },
     usage: {
         /** The VENDOR's rate card, both published columns (design D2/D3):
          *  BytePlus prices per resolution AND per whether the input carried a
