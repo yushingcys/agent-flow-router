@@ -1,0 +1,45 @@
+{
+    "name": "synthetic-threads-user-posts",
+    "description": "SYNTHETIC happy chain for scrapecreators#v1/threads/user/posts (1 credit): the documented example, scrubbed and trimmed.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.url}}?handle=example"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "success": true,
+                    "credits_remaining": 24000,
+                    "credits_charged": 1,
+                    "posts": [
+                        {
+                            "id": "example id",
+                            "pk": "1234567890",
+                            "caption": {
+                                "text": "example text",
+                                "pk": "1234567890",
+                                "has_translation": null
+                            },
+                            "code": "example code",
+                            "like_count": 100,
+                            "taken_at": 100,
+                            "user": {
+                                "friendship_status": null,
+                                "pk": "1234567890",
+                                "profile_pic_url": "https://example.com/profile_pic_url",
+                                "username": "example username",
+                                "id": "1234567890",
+                                "transparency_label": null,
+                                "transparency_product": null,
+                                "transparency_product_enabled": false
+                            },
+                            "url": "https://example.com/url"
+                        }
+                    ]
+                }
+            }
+        }
+    ]
+}

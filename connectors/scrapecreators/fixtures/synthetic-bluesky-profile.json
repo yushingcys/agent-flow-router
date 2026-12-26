@@ -1,0 +1,45 @@
+{
+    "name": "synthetic-bluesky-profile",
+    "description": "SYNTHETIC happy chain for scrapecreators#v1/bluesky/profile (1 credit): the documented example, scrubbed and trimmed.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.url}}?handle=example.bsky.social"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "success": true,
+                    "credits_remaining": 24000,
+                    "credits_charged": 1,
+                    "did": "example did",
+                    "handle": "example handle",
+                    "displayName": "example displayName",
+                    "avatar": "https://example.com/avatar",
+                    "associated": {
+                        "lists": 100,
+                        "feedgens": 100,
+                        "starterPacks": 100,
+                        "labeler": false
+                    },
+                    "labels": [],
+                    "createdAt": "2026-01-02T03:04:05.000Z",
+                    "verification": {
+                        "verifications": [
+                            {
+                                "issuer": "example issuer",
+                                "uri": "example uri",
+                                "isValid": true,
+                                "createdAt": "2026-01-02T03:04:05.000Z"
+                            }
+                        ],
+                        "verifiedStatus": "example verifiedStatus",
+                        "trustedVerifierStatus": "example trustedVerifierStatus"
+                    },
+                    "description": "example description"
+                }
+            }
+        }
+    ]
+}
