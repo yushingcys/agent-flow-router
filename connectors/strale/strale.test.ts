@@ -12,12 +12,12 @@ const fixtures = fromFileUrl(new URL("./fixtures/", import.meta.url));
 const fixture = (name: string) => loadFixture(`${fixtures}${name}.json`);
 type Body = Record<string, unknown> & { result: Record<string, unknown> };
 
-Deno.test("strale: 397 catalog paths, capabilities via /v1/do with their slug fixed, solutions via execute", async () => {
+Deno.test("strale: 388 catalog paths, capabilities via /v1/do with their slug fixed, solutions via execute", async () => {
     const bundle = await testBundle();
     const docs = Object.values(bundle.endpoints).filter((d) =>
         d.provider === "strale"
     );
-    assertEquals(docs.length, 397);
+    assertEquals(docs.length, 388);
     const solutions = docs.filter((d) => d.id.includes("/solutions/"));
     assertEquals(solutions.length, 84);
     for (const doc of docs) {
@@ -46,6 +46,17 @@ Deno.test("strale: 397 catalog paths, capabilities via /v1/do with their slug fi
     const v2 = bundle.endpoints["strale#x402/v2/whois-lookup"];
     assertEquals(v1.input.toRequest, v2.input.toRequest);
     assertEquals(v1.usage.model, v2.usage.model);
+});
+
+Deno.test("strale: the price cap sent upstream is the price the caller is quoted", async () => {
+    const bundle = await testBundle();
+    for (const doc of Object.values(bundle.endpoints)) {
+        const model = doc.usage.model;
+        if (doc.provider !== "strale" || model.kind !== "PER_UNIT") continue;
+        const src = bundle.fnTable[doc.input.toRequest!.$fn.key].src;
+        const cap = Number(/max_price_cents:\s*(\d+)/.exec(src)?.[1]);
+        assertEquals(cap, Math.round(model.consumes.amount * 100), doc.id);
+    }
 });
 
 Deno.test("strale#x402/v2/whois-lookup (synthetic sync): the reported charge settles in euros, our balance stripped", async () => {
