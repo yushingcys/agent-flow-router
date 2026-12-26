@@ -1,0 +1,42 @@
+{
+    "name": "synthetic-products",
+    "description": "SYNTHETIC - from the documented example (data.g2.com/openapi/v2.yaml, 2026-12-25): a product search with a repeated bracketed filter and paging.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.origin}}/api/v2/products?filter%5Bslug%5D%5B%5D=product-one&filter%5Bslug%5D%5B%5D=product-two&page%5Bsize%5D=2"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "data": [
+                        {
+                            "id": "c18638bd-f0fa-48e3-89a1-000000000005",
+                            "type": "products",
+                            "attributes": {
+                                "name": "Product One",
+                                "slug": "product-one",
+                                "domain": "example.com",
+                                "star_rating": 4.5,
+                                "review_count": 120,
+                                "pricing_tiers": [
+                                    "Free",
+                                    "Pro ($7.25 per user Per Month)"
+                                ]
+                            }
+                        }
+                    ],
+                    "links": {
+                        "self": "https://data.g2.com/api/v2/products",
+                        "next": null,
+                        "prev": null
+                    },
+                    "meta": {
+                        "record_count": 1
+                    }
+                }
+            }
+        }
+    ]
+}

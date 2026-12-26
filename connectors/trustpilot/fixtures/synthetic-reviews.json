@@ -1,0 +1,30 @@
+{
+    "name": "synthetic-reviews",
+    "description": "SYNTHETIC - from the documented example (developers.trustpilot.com/data-solutions-api, 2026-12-25): service reviews in a date range.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.origin}}/v1/business-units/507f191e810c19729de860ea/reviews?startDate=2026-01-01"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "reviews": [
+                        {
+                            "id": "507f191e810c19729de860ea",
+                            "stars": 4,
+                            "title": "Great Service!",
+                            "text": "I had a wonderful experience.",
+                            "language": "en",
+                            "isVerified": true,
+                            "createdAt": "2026-01-02T12:00:00Z",
+                            "source": "organic"
+                        }
+                    ],
+                    "nextToken": null
+                }
+            }
+        }
+    ]
+}
