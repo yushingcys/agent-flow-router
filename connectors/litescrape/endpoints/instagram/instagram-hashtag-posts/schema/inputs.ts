@@ -3,7 +3,7 @@ import { z } from "zod";
 /** GET /instagram/hashtag-posts query (https://litescrape.com/docs/instagram-hashtag-posts, OpenAPI read 2026-12-25).
  *  Optionality only; the `timeout` budget is left to the engine. */
 export const zInstagramHashtagPostsQuery = z.object({
-    hashtag: z.string().min(1).max(100).regex(/^#?[\p{L}\p{N}_]+$/).describe(
+    hashtag: z.string().min(1).max(100).regex(/^#?[\p{L}\p{N}_]+$/u).describe(
         "Enter one hashtag with or without the leading #. Matching ignores case and preserves underscores. A topic page may have no exact matches.",
     ),
     sort: z.enum(["top", "recent"]).describe(

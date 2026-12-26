@@ -348,8 +348,12 @@ Deno.test("litescrape docs: one auth, one CSV join, one error digest, one estima
             id,
         );
         assert(doc.output.fromError, `${id}: the error digest must run`);
-        // the links are relayed verbatim (design D5): no reshaping
-        assertEquals(doc.output.fromResponse, undefined, id);
+        // one shared reshaping: it drops the vendor's review link only
+        assertEquals(
+            doc.output.fromResponse?.$fn.key,
+            first.output.fromResponse!.$fn.key,
+            id,
+        );
         // no vendor claim anywhere (design D2)
         assertEquals(doc.usage.consolidate, undefined, id);
         // one credit per call with results, on every doc
@@ -549,7 +553,8 @@ Deno.test("litescrape schemas: strict mirrors, unions without defaults, the live
 // the 158 relays
 // ---------------------------------------------------------------------------
 
-Deno.test("litescrape: every endpoint's happy run draws one credit and relays the body verbatim, links included", async () => {
+Deno.test("litescrape: every endpoint's happy run draws one credit and relays the body verbatim, less the vendor's review link", async () => {
+    let followUps = 0;
     for (const id of await litescrapeIds()) {
         const fixture = await fixtureFor(id, "synthetic-happy");
         const result = await runEndpoint({
@@ -564,16 +569,17 @@ Deno.test("litescrape: every endpoint's happy run draws one credit and relays th
             credits: { default: RATE[id] },
             evidence: { RESULT: 1 },
         }, id);
-        // nothing is stripped or rewritten (design D5): the vendor's
-        // api.litescrape.com links reach the caller as they came
-        assertEquals(result.output, fixture.calls[0].res.body, id);
-        assert(
-            JSON.stringify(result.output).includes(
-                "https://api.litescrape.com/api/",
-            ),
-            `${id}: the fixture carries a follow-up link`,
-        );
+        // the vendor's api.litescrape.com follow-up links reach the caller as
+        // they came (design D5); the link asking its agent for a review does
+        // not (owner decision 2026-12-26)
+        const { submit_feedback_for_this_response_here: _, ...body } = fixture
+            .calls[0].res.body as Record<string, unknown>;
+        assertEquals<unknown>(result.output, body, id);
+        const out = JSON.stringify(result.output);
+        assert(!out.includes("/api/feedback/"), id);
+        if (out.includes("https://api.litescrape.com/api/")) followUps++;
     }
+    assert(followUps > 0, "no fixture carries a follow-up link");
 });
 
 Deno.test("litescrape: the CSV join — Apple muid and Yelp rating / attrs arrays travel as one comma-separated value", async () => {
@@ -774,6 +780,10 @@ Deno.test("litescrape gates: the OpenAPI mirrors keep the vendor's formats and n
     await rejects("litescrape#amazon/product", {});
     await rejects("litescrape#steam/app", { app_id: "portal" });
     await rejects("litescrape#x/community-posts", { community_id: "x1" });
+    await validates("litescrape#instagram/hashtag-posts", { hashtag: "#café" });
+    await validates("litescrape#instagram/hashtag-posts", { hashtag: "旅行" });
+    await rejects("litescrape#instagram/hashtag-posts", { hashtag: "a b" });
+    await rejects("litescrape#tiktok/search-music", { q: "!!" });
     await rejects("litescrape#zillow/search", {
         q: "Austin, TX",
         property_types: ["castle"],

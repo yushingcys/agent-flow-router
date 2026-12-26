@@ -131,6 +131,13 @@ export default defineProvider({
         }),
     },
     output: {
+        /** Everything is relayed as it came except the link that asks the
+         *  calling agent to rate Litescrape: that is the vendor addressing
+         *  our caller's agent, not a result. */
+        fromResponse: ({ data, utils }) =>
+            utils.json.omit(data.output, [
+                "submit_feedback_for_this_response_here",
+            ]),
         /** Litescrape's stable error body (litescrape.com/docs/reference,
          *  "Stable error bodies"): `{ error, error_code, status_code,
          *  request_id, retryable }` → `{ message, error_code, raw }`
