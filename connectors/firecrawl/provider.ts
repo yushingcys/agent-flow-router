@@ -12,6 +12,12 @@ import { defineProvider, presets } from "@shared/core";
  * replace their declarative execution, so the job protocol is authored on the
  * three async endpoints (identical sources intern to one fnTable entry each).
  *
+ * Three kinds of OWNED RESOURCE bill on their own clocks: monitors
+ * (`/monitors/*`), interact browser sessions (`/interact/*`) and browser
+ * profiles (`/browser-profiles/*`, free). Their endpoints are free calls
+ * gated on ownership: one Firecrawl account serves every workspace, so its
+ * account-wide lists are never relayed.
+ *
  * Verified live 2026-09-16 against a real key:
  *   `/scrape`                -> data.metadata.creditsUsed  (1 plain, 5 + json)
  *   `/search`                -> creditsUsed                (top level, 2 @ limit 2)
@@ -59,7 +65,10 @@ export default defineProvider({
             "whole site as a durable job; batch-scrape a list of URLs; " +
             "search the live web with optional per-result scraping; and run " +
             "an autonomous agent that browses until it has the data you " +
-            "described. Anti-bot proxies escalate automatically at no extra " +
+            "described. Monitors re-check pages, sites or searches on a " +
+            "schedule and report what changed, and interact sessions give " +
+            "you a remote browser to drive with code, with saved profiles " +
+            "to stay logged in. Anti-bot proxies escalate automatically at no extra " +
             "cost, PDFs parse natively, and a cache serves recent pages " +
             "back in a fraction of the time.",
         homepageUrl: "https://firecrawl.dev",

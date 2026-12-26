@@ -1,0 +1,47 @@
+{
+    "name": "synthetic-monitor-created",
+    "description": "SYNTHETIC: POST /v2/monitor, the response documented at docs.firecrawl.dev/features/monitoring (read 2026-12-25): the schedule comes back normalized to cron.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "success": true,
+                    "data": {
+                        "id": "019df960-06e7-7383-9d89-82c0113dc31a",
+                        "name": "Blog monitor",
+                        "status": "active",
+                        "schedule": {
+                            "cron": "*/30 * * * *",
+                            "timezone": "UTC"
+                        },
+                        "nextRunAt": "2026-12-25T16:00:00.000Z",
+                        "lastRunAt": null,
+                        "currentCheckId": null,
+                        "goal": "A new post is published",
+                        "judgeEnabled": true,
+                        "targets": [
+                            {
+                                "id": "019df960-09bb-7c11-8001-1f12f50ab1c2",
+                                "type": "scrape",
+                                "urls": [
+                                    "https://example.com/blog"
+                                ]
+                            }
+                        ],
+                        "webhook": null,
+                        "retentionDays": 30,
+                        "estimatedCreditsPerMonth": 2880,
+                        "lastCheckSummary": null,
+                        "createdAt": "2026-12-25T15:30:00.000Z",
+                        "updatedAt": "2026-12-25T15:30:00.000Z"
+                    }
+                }
+            }
+        }
+    ]
+}
