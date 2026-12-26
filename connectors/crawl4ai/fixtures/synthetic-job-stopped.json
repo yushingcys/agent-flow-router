@@ -1,0 +1,67 @@
+{
+    "name": "synthetic-job-stopped",
+    "description": "SYNTHETIC stop: the job is accepted, deleted, and its status then reads paused with what it already charged.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "tool": "site",
+                    "request_id": "req_5",
+                    "took_ms": 80,
+                    "usage": {
+                        "credits": 0.6
+                    },
+                    "data": {
+                        "job_id": "j_eu-2",
+                        "poll": "/tools/jobs/j_eu-2",
+                        "status": "pending"
+                    }
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "DELETE",
+                "url": "https://api.crawl4ai.com/tools/jobs/j_eu-2"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "job_id": "j_eu-2",
+                    "status": "paused"
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.crawl4ai.com/tools/jobs/j_eu-2?include=results"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "job_id": "j_eu-2",
+                    "status": "paused",
+                    "paused_reason": "cancelled",
+                    "usage": {
+                        "cost": 0.7
+                    },
+                    "results": [
+                        {
+                            "seq": 0,
+                            "url": "https://example.com/0",
+                            "status": 200,
+                            "title": "Page 0",
+                            "markdown": "# Page 0"
+                        }
+                    ]
+                }
+            }
+        }
+    ]
+}
