@@ -1,0 +1,24 @@
+{
+    "name": "synthetic-utility",
+    "description": "SYNTHETIC free utility chain (POST /utility/hash/email), from the documented response: the normalized address with its hashes. No credit is drawn.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "email": "Jane.Doe+tag@gmail.com",
+                    "normalized_email": "janedoe@gmail.com",
+                    "hashes": {
+                        "sha256": "placeholder",
+                        "sha1": "placeholder",
+                        "md5": "placeholder"
+                    }
+                }
+            }
+        }
+    ]
+}

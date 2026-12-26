@@ -1,0 +1,40 @@
+{
+    "name": "synthetic-judges-list-ok",
+    "description": "SYNTHETIC - not recorded. Shape from the vendor OpenAPI (api.vaquill.ai/external/openapi.json, 2026-12-25), trimmed; people, parties and texts are placeholders. GET /us/judges.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.vaquill.ai/api/v1/us/judges?name=Sample&limit=1"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "count": 1,
+                    "limit": 1,
+                    "offset": 0,
+                    "hasMore": true,
+                    "creditsConsumed": 1,
+                    "processingTimeMs": 12.5,
+                    "results": [
+                        {
+                            "judgeId": "USJDG_A0030F562815D4D21F18",
+                            "name": "Sample A. Judge",
+                            "nameFirst": "Sample",
+                            "nameMiddle": "A.",
+                            "nameLast": "Judge",
+                            "nameSuffix": null,
+                            "dateOfBirth": "1950-01-01",
+                            "dateOfBirthPrecision": "year",
+                            "isActive": true,
+                            "courtIds": [
+                                "US_FED_SCOTUS"
+                            ]
+                        }
+                    ],
+                    "nextCursor": null
+                }
+            }
+        }
+    ]
+}

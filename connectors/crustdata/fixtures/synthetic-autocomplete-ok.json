@@ -1,0 +1,30 @@
+{
+    "name": "synthetic-autocomplete-ok",
+    "description": "SYNTHETIC — not recorded. Shared Crustdata v2 autocomplete response (0 credits, FREE).",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 200,
+                "headers": {
+                    "x-credits-used": "0"
+                },
+                "body": {
+                    "suggestions": [
+                        {
+                            "value": "Software Development",
+                            "doc_count": 142500
+                        },
+                        {
+                            "value": "Financial Services",
+                            "doc_count": 88400
+                        }
+                    ]
+                }
+            }
+        }
+    ]
+}

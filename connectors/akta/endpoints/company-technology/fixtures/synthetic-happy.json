@@ -1,0 +1,51 @@
+{
+    "name": "synthetic-happy",
+    "description": "SYNTHETIC - not recorded. Shape from the Company technology reference (agent-docs.akta.pro, 2026-12-25), trimmed; people, companies, ids and URLs are placeholders.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.akta.pro/api/v1/company/enrichment/technology/canva.com"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "data": {
+                        "uuid": "00000l1",
+                        "technology": {
+                            "is_technology_focussed": true,
+                            "api_detail": {
+                                "has_api": true,
+                                "has_mcp": true,
+                                "docs_url": "https://example.com/docs"
+                            },
+                            "integration": [
+                                {
+                                    "type": {
+                                        "code": "bi_analytics",
+                                        "label": "Bi Analytics"
+                                    },
+                                    "title": "Google Analytics",
+                                    "source": [
+                                        "https://example.com/a"
+                                    ]
+                                }
+                            ],
+                            "ai_capability": [],
+                            "ai_maturity": {
+                                "label": "Unknown"
+                            },
+                            "app_detail": {
+                                "has_app": true,
+                                "app_url": []
+                            },
+                            "feature": [],
+                            "core_technology": "Cloud-based design platform."
+                        }
+                    },
+                    "credits_consumed": 2
+                }
+            }
+        }
+    ]
+}

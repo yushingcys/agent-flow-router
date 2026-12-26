@@ -22,8 +22,8 @@ export default defineEndpoint({
             "https://cloro.dev/docs/api-reference/endpoint/monitor-google-news",
         categories: ["news-search"],
         notes: [
-            "Billing: 5 credits per request (3 base + 2 sync surcharge), " +
-            "plus 2 credits per page after the first.",
+            "Billing: 3 credits per request, plus 2 credits per page after " +
+            "the first.",
         ],
     },
     request: { method: "POST", path: "/monitor/google/news" },
@@ -43,9 +43,8 @@ export default defineEndpoint({
                 call: {
                     kind: UsageModelKind.PER_CALL,
                     label: "base fee",
-                    description: "3 base credits + 2 sync surcharge; " +
-                        "includes the first page",
-                    consumes: { credit: "default", amount: 5 },
+                    description: "3 base credits; includes the first page",
+                    consumes: { credit: "default", amount: 3 },
                 },
                 extra_page: {
                     kind: UsageModelKind.PER_UNIT,

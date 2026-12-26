@@ -1,0 +1,24 @@
+{
+    "name": "synthetic-provider-error",
+    "description": "SYNTHETIC — not recorded. Context.dev 415 UNSUPPORTED_CONTENT error with key_metadata envelope.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "https://api.context.dev/v1/web/scrape"
+            },
+            "res": {
+                "status": 415,
+                "body": {
+                    "message": "Unsupported file type",
+                    "error_code": "UNSUPPORTED_CONTENT",
+                    "key_metadata": {
+                        "credits_consumed": 0,
+                        "credits_remaining": 9999
+                    },
+                    "request_id": "REQ_PARSE_ERR"
+                }
+            }
+        }
+    ]
+}

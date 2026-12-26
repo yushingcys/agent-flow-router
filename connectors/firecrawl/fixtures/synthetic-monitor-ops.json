@@ -1,0 +1,248 @@
+{
+    "name": "synthetic-monitor-ops",
+    "description": "SYNTHETIC: the monitor resource's ops in order. verify, then a day's meter over a newest-first check list with neighbours on both sides of the UTC day, then a release on Dec 26: pause (the test adds its Date header, which names the day), the same list, delete.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.origin}}/v2/monitor/019df960-06e7-7383-9d89-82c0113dc31a"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "success": true,
+                    "data": {
+                        "id": "019df960-06e7-7383-9d89-82c0113dc31a",
+                        "name": "Blog monitor",
+                        "status": "active",
+                        "schedule": {
+                            "cron": "*/30 * * * *",
+                            "timezone": "UTC"
+                        },
+                        "nextRunAt": "2026-12-25T16:00:00.000Z",
+                        "lastRunAt": null,
+                        "currentCheckId": null,
+                        "goal": "A new post is published",
+                        "judgeEnabled": true,
+                        "targets": [
+                            {
+                                "id": "019df960-09bb-7c11-8001-1f12f50ab1c2",
+                                "type": "scrape",
+                                "urls": [
+                                    "https://example.com/blog"
+                                ]
+                            }
+                        ],
+                        "webhook": null,
+                        "retentionDays": 30,
+                        "estimatedCreditsPerMonth": 2880,
+                        "lastCheckSummary": null,
+                        "createdAt": "2026-12-25T15:30:00.000Z",
+                        "updatedAt": "2026-12-25T15:30:00.000Z"
+                    }
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.origin}}/v2/monitor/019df960-06e7-7383-9d89-82c0113dc31a/checks?limit=100&offset=0"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "success": true,
+                    "data": [
+                        {
+                            "id": "019df960-0000-7000-8000-000000000006",
+                            "monitorId": "019df960-06e7-7383-9d89-82c0113dc31a",
+                            "status": "completed",
+                            "trigger": "scheduled",
+                            "startedAt": "2026-12-26T00:10:01.000Z",
+                            "finishedAt": "2026-12-26T00:10:01.000Z",
+                            "estimatedCredits": 2,
+                            "actualCredits": 7
+                        },
+                        {
+                            "id": "019df960-0000-7000-8000-000000000005",
+                            "monitorId": "019df960-06e7-7383-9d89-82c0113dc31a",
+                            "status": "skipped_overlap",
+                            "trigger": "scheduled",
+                            "startedAt": null,
+                            "finishedAt": null,
+                            "estimatedCredits": 2,
+                            "actualCredits": null
+                        },
+                        {
+                            "id": "019df960-0000-7000-8000-000000000004",
+                            "monitorId": "019df960-06e7-7383-9d89-82c0113dc31a",
+                            "status": "completed",
+                            "trigger": "scheduled",
+                            "startedAt": "2026-12-25T23:59:59.900Z",
+                            "finishedAt": "2026-12-25T23:59:59.900Z",
+                            "estimatedCredits": 2,
+                            "actualCredits": 2
+                        },
+                        {
+                            "id": "019df960-0000-7000-8000-000000000003",
+                            "monitorId": "019df960-06e7-7383-9d89-82c0113dc31a",
+                            "status": "failed",
+                            "trigger": "scheduled",
+                            "startedAt": "2026-12-25T09:00:00.000Z",
+                            "finishedAt": "2026-12-25T09:00:00.000Z",
+                            "estimatedCredits": 2,
+                            "actualCredits": 0
+                        },
+                        {
+                            "id": "019df960-0000-7000-8000-000000000002",
+                            "monitorId": "019df960-06e7-7383-9d89-82c0113dc31a",
+                            "status": "completed",
+                            "trigger": "scheduled",
+                            "startedAt": "2026-12-25T00:00:00.000Z",
+                            "finishedAt": "2026-12-25T00:00:00.000Z",
+                            "estimatedCredits": 2,
+                            "actualCredits": 1
+                        },
+                        {
+                            "id": "019df960-0000-7000-8000-000000000001",
+                            "monitorId": "019df960-06e7-7383-9d89-82c0113dc31a",
+                            "status": "completed",
+                            "trigger": "scheduled",
+                            "startedAt": "2026-12-24T23:59:59.000Z",
+                            "finishedAt": "2026-12-24T23:59:59.000Z",
+                            "estimatedCredits": 2,
+                            "actualCredits": 50
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "PATCH",
+                "url": "{{request.origin}}/v2/monitor/019df960-06e7-7383-9d89-82c0113dc31a"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "success": true,
+                    "data": {
+                        "id": "019df960-06e7-7383-9d89-82c0113dc31a",
+                        "name": "Blog monitor",
+                        "status": "paused",
+                        "schedule": {
+                            "cron": "*/30 * * * *",
+                            "timezone": "UTC"
+                        },
+                        "nextRunAt": "2026-12-25T16:00:00.000Z",
+                        "lastRunAt": null,
+                        "currentCheckId": null,
+                        "goal": "A new post is published",
+                        "judgeEnabled": true,
+                        "targets": [
+                            {
+                                "id": "019df960-09bb-7c11-8001-1f12f50ab1c2",
+                                "type": "scrape",
+                                "urls": [
+                                    "https://example.com/blog"
+                                ]
+                            }
+                        ],
+                        "webhook": null,
+                        "retentionDays": 30,
+                        "estimatedCreditsPerMonth": 2880,
+                        "lastCheckSummary": null,
+                        "createdAt": "2026-12-25T15:30:00.000Z",
+                        "updatedAt": "2026-12-25T15:30:00.000Z"
+                    }
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.origin}}/v2/monitor/019df960-06e7-7383-9d89-82c0113dc31a/checks?limit=100&offset=0"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "success": true,
+                    "data": [
+                        {
+                            "id": "019df960-0000-7000-8000-000000000006",
+                            "monitorId": "019df960-06e7-7383-9d89-82c0113dc31a",
+                            "status": "completed",
+                            "trigger": "scheduled",
+                            "startedAt": "2026-12-26T00:10:01.000Z",
+                            "finishedAt": "2026-12-26T00:10:01.000Z",
+                            "estimatedCredits": 2,
+                            "actualCredits": 7
+                        },
+                        {
+                            "id": "019df960-0000-7000-8000-000000000005",
+                            "monitorId": "019df960-06e7-7383-9d89-82c0113dc31a",
+                            "status": "skipped_overlap",
+                            "trigger": "scheduled",
+                            "startedAt": null,
+                            "finishedAt": null,
+                            "estimatedCredits": 2,
+                            "actualCredits": null
+                        },
+                        {
+                            "id": "019df960-0000-7000-8000-000000000004",
+                            "monitorId": "019df960-06e7-7383-9d89-82c0113dc31a",
+                            "status": "completed",
+                            "trigger": "scheduled",
+                            "startedAt": "2026-12-25T23:59:59.900Z",
+                            "finishedAt": "2026-12-25T23:59:59.900Z",
+                            "estimatedCredits": 2,
+                            "actualCredits": 2
+                        },
+                        {
+                            "id": "019df960-0000-7000-8000-000000000003",
+                            "monitorId": "019df960-06e7-7383-9d89-82c0113dc31a",
+                            "status": "failed",
+                            "trigger": "scheduled",
+                            "startedAt": "2026-12-25T09:00:00.000Z",
+                            "finishedAt": "2026-12-25T09:00:00.000Z",
+                            "estimatedCredits": 2,
+                            "actualCredits": 0
+                        },
+                        {
+                            "id": "019df960-0000-7000-8000-000000000002",
+                            "monitorId": "019df960-06e7-7383-9d89-82c0113dc31a",
+                            "status": "completed",
+                            "trigger": "scheduled",
+                            "startedAt": "2026-12-25T00:00:00.000Z",
+                            "finishedAt": "2026-12-25T00:00:00.000Z",
+                            "estimatedCredits": 2,
+                            "actualCredits": 1
+                        },
+                        {
+                            "id": "019df960-0000-7000-8000-000000000001",
+                            "monitorId": "019df960-06e7-7383-9d89-82c0113dc31a",
+                            "status": "completed",
+                            "trigger": "scheduled",
+                            "startedAt": "2026-12-24T23:59:59.000Z",
+                            "finishedAt": "2026-12-24T23:59:59.000Z",
+                            "estimatedCredits": 2,
+                            "actualCredits": 50
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "DELETE",
+                "url": "{{request.origin}}/v2/monitor/019df960-06e7-7383-9d89-82c0113dc31a"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "success": true
+                }
+            }
+        }
+    ]
+}

@@ -1,0 +1,36 @@
+{
+    "name": "synthetic-partial-match",
+    "description": "SYNTHETIC — not recorded. Bulk People Enrichment with one high-confidence match, one null entry, and one confidence-none entry without email.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "https://api.apollo.io/api/v1/people/bulk_match"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "status": "success",
+                    "error_code": null,
+                    "error_message": null,
+                    "total_requested_enrichments": 3,
+                    "unique_enriched_records": 1,
+                    "missing_records": 2,
+                    "matches": [
+                        {
+                            "id": "PERSON1",
+                            "name": "Jordan Blake",
+                            "email": "jordan.blake@example.com",
+                            "match_confidence": "high"
+                        },
+                        null,
+                        {
+                            "email": null,
+                            "match_confidence": "none"
+                        }
+                    ]
+                }
+            }
+        }
+    ]
+}

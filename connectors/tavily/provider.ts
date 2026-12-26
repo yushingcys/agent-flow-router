@@ -1,22 +1,25 @@
 import { defineProvider, presets } from "@shared/core";
 
 /**
- * Tavily (tavily.com) - web search, extraction, crawling and site mapping
- * built for AI agents. Four synchronous JSON endpoints against
- * `https://api.tavily.com`, auth `Authorization: Bearer <key>`.
+ * Tavily (tavily.com) - web search, extraction, crawling, site mapping and
+ * cited web research built for AI agents. Four synchronous JSON endpoints
+ * plus one polled async research endpoint (`/research` -> `/research/{id}`)
+ * against `https://api.tavily.com`, auth `Authorization: Bearer <key>`.
  *
  * Billing is in Tavily's own API credits (docs.tavily.com
  * documentation/api-credits, read 2026-10-23): search 1 credit (2 for
  * `advanced`), extract 1 credit per 5 successful URLs (2 for `advanced`),
- * map 1 credit per 10 pages (2 with `instructions`), crawl = map + extract.
- * The per-5 / per-10 rates are modeled as fractional per-unit amounts
- * (0.2 / 0.1 credits) rather than `every` blocks: Tavily documents that a
- * request's reported usage "may be 0" until the account's running total
- * reaches a block, so the vendor accrues across requests and a per-call
- * round-up would overcharge every small call.
+ * map 1 credit per 10 pages (2 with `instructions`), crawl = map + extract,
+ * research 4-110 credits (`mini`) or 15-250 credits (`pro` / `auto`)
+ * settled from the completed task's exact `usage.credits`. The per-5 /
+ * per-10 rates are modeled as fractional per-unit amounts (0.2 / 0.1
+ * credits) rather than `every` blocks: Tavily documents that a request's
+ * reported usage "may be 0" until the account's running total reaches a
+ * block, so the vendor accrues across requests and a per-call round-up
+ * would overcharge every small call.
  *
- * Research (`/research`) is not exposed: it is an async task with a
- * dynamic 4-250 credit range and no per-request formula.
+ * Async lifecycle hooks stay strictly on `endpoints/research/endpoint.ts`
+ * (provider-level hooks fall through to every endpoint).
  */
 export default defineProvider({
     name: "tavily",

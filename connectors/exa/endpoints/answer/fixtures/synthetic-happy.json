@@ -1,0 +1,33 @@
+{
+    "name": "synthetic-happy",
+    "description": "SYNTHETIC — not recorded. Exa /answer response with citations and costDollars receipt ($0.005).",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "https://api.exa.ai/answer"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "requestId": "ans_9f3c1e2a4b8d0123",
+                    "answer": "Solid-state batteries replace liquid electrolytes with solid ceramic or sulfide conductors, enabling higher energy density and improved thermal safety.",
+                    "citations": [
+                        {
+                            "id": "https://example.com/solid-state-2026",
+                            "url": "https://example.com/solid-state-2026",
+                            "title": "Solid-state batteries reach 500 Wh/kg",
+                            "publishedDate": "2026-05-11T00:00:00.000Z",
+                            "author": "J. Chen"
+                        }
+                    ],
+                    "costDollars": {
+                        "total": 0.005,
+                        "search": { "neural": 0.003 },
+                        "summary": 0.002
+                    }
+                }
+            }
+        }
+    ]
+}

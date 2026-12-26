@@ -1,0 +1,37 @@
+{
+    "name": "synthetic-happy",
+    "description": "SYNTHETIC — not recorded. Exa Lite search returning 2 results with costDollars.total $0.004.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "https://api.exa.ai/search"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "requestId": "lite_4a8b1c9d0e2f",
+                    "resolvedSearchType": "lite",
+                    "results": [
+                        {
+                            "id": "https://example.com/deno-workspaces",
+                            "title": "Deno 2 Workspaces Guide",
+                            "url": "https://example.com/deno-workspaces",
+                            "publishedDate": "2026-06-01T00:00:00.000Z"
+                        },
+                        {
+                            "id": "https://example.org/monorepo-setup",
+                            "title": "TypeScript Monorepo Setup",
+                            "url": "https://example.org/monorepo-setup",
+                            "publishedDate": "2026-05-15T00:00:00.000Z"
+                        }
+                    ],
+                    "costDollars": {
+                        "total": 0.004,
+                        "search": { "lite": 0.004 }
+                    }
+                }
+            }
+        }
+    ]
+}

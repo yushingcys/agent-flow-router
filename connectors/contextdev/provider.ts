@@ -3,7 +3,7 @@ import { defineProvider, presets } from "@shared/core";
 /**
  * Context.dev (context.dev) — the web-context API, ported from
  * the hosted gateway `adaptors/contextdev` (v1 slug `context.dev`; a provider
- * name here cannot carry a dot - design D1). Twenty-five synchronous JSON
+ * name here cannot carry a dot - design D1). Twenty-six synchronous JSON
  * endpoints on ONE wire surface, `https://api.context.dev/v1/<path>`,
  * Bearer auth: GETs carry their input as scalar query params, POSTs as a
  * JSON body. Results come back inline; nothing polls.

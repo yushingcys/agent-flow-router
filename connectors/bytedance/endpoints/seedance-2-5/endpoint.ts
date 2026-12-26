@@ -1,11 +1,12 @@
 import { defineEndpoint, Unit, UsageModelKind } from "@shared/core";
+import { taskPoll, taskStart, videoNotes } from "../../schema/task.ts";
 import { zSeedance25Body } from "./schema/inputs.ts";
 
 /**
  * Seedance 2.5 — the flagship tier: up to 30 seconds of coherent story in one
  * request, 50 multimodal reference assets, video editing and extension, and
- * native audio in 11 languages. Async machinery is inherited from the
- * provider; the extra capability surface (auto duration, output container,
+ * native audio in 11 languages. Async machinery is the shared task
+ * lifecycle; the extra capability surface (auto duration, output container,
  * audio-only references, task types) lives here.
  */
 export default defineEndpoint({
@@ -35,6 +36,7 @@ export default defineEndpoint({
          *  does not error, it silently returns a plausible but WRONG video
          *  and bills in full. */
         notes: [
+            ...videoNotes,
             'Editing and extension require ratio "adaptive" (the ' +
             'default) AND duration "auto" (not the default — pass it ' +
             "explicitly for an edit).",
@@ -91,6 +93,7 @@ export default defineEndpoint({
             };
         },
     },
+    lifecycle: { start: taskStart, poll: taskPoll },
     usage: {
         /** The VENDOR's published rate card, both columns (design D2/D3). */
         model: {

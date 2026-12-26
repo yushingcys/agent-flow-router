@@ -1,0 +1,55 @@
+{
+    "name": "synthetic-context",
+    "description": "SYNTHETIC POST /v1/context chain from the documented ContextResponse: one page returned and scored, one failed (free). usage is the vendor guide's own example: 1 URL + 348 scoring tokens = $0.00101, rounded to 5 decimals.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "request_id": "req-1",
+                    "results": [
+                        {
+                            "url": "https://example.com/post",
+                            "markdown": "# Post",
+                            "metadata": {
+                                "title": "Post"
+                            },
+                            "status": {
+                                "type": "ok",
+                                "status_code": 200
+                            },
+                            "criteria": {
+                                "on_topic": {
+                                    "type": "noul",
+                                    "noul": 0.93
+                                }
+                            }
+                        },
+                        {
+                            "url": "https://example.com/gone",
+                            "status": {
+                                "type": "crawl_failed",
+                                "status_code": 404,
+                                "message": "The page could not be fetched."
+                            }
+                        }
+                    ],
+                    "usage": {
+                        "fetched_urls": 1,
+                        "criteria": {
+                            "input_tokens": 348
+                        },
+                        "cost": {
+                            "total_cost": 0.00101,
+                            "currency": "USD"
+                        }
+                    }
+                }
+            }
+        }
+    ]
+}

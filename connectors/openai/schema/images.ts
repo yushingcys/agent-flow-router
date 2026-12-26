@@ -18,11 +18,19 @@ import {
  * The OpenAI Images request fields shared by every `openai#v1/image/*`
  * endpoint, the pre-run estimate, and the edit upload. Mirrored from the
  * official SDK's generated params (openai-python `image_generate_params`,
- * `image_edit_params`, read 2026-10-29). Not mirrored: `stream` and
- * `partial_images` (server-sent events, not one JSON answer),
- * `response_format` and `style` (legacy, unsupported on GPT Image models),
- * `input_fidelity` (OpenAI says to omit it for gpt-image-2 and later), and
- * the deprecated `user` (`safety_identifier` replaces it).
+ * `image_edit_params`, read 2026-10-29, GPT Image 2.6 on 2026-12-25). Not
+ * mirrored: `stream` and `partial_images` (server-sent events, not one JSON
+ * answer), `response_format` and `style` (legacy, unsupported on GPT Image
+ * models), `input_fidelity` (OpenAI says to omit it for gpt-image-2 and
+ * later), and the deprecated `user` (`safety_identifier` replaces it).
+ *
+ * Nor these GPT Image 2.6 additions: `output_format` svg and `svg` (the SVG
+ * author model bills its own tokens at its own rate, reported apart in
+ * `svg_usage`, which this rate card has no line for), `output_format` gif
+ * with `frame_count` / `frame_duration_ms` (a gated preview with no
+ * published token cost), and `store`, `previous_request_id` and
+ * `encrypted_edit_state` (edits kept on the OpenAI project, or for
+ * zero-retention projects only).
  */
 
 export const zQuality2 = z
@@ -38,6 +46,15 @@ export const zQuality25 = z
         "Render quality; higher costs more output tokens (max is about 36x " +
             "low). auto (OpenAI's default) picks the best quality for the " +
             "prompt.",
+    );
+
+/** GPT Image 2.6 only. */
+export const zComplexity = z
+    .enum(["low", "medium", "high"])
+    .describe(
+        "How much the model plans the image before rendering, apart from " +
+            "quality and at no extra fee. high (OpenAI's default) suits " +
+            "dense text and complex layouts; low suits focused edits.",
     );
 
 const zPrompt = z
@@ -156,12 +173,19 @@ export const zEditFields = {
         .optional(),
 };
 
+/** An annotation layer over the first image, on the 2.6 edit endpoints. */
+export const zMarkup = zImageSource.describe(
+    "A transparent PNG the same size as the first image, drawn over it to " +
+        "show where and what to change; describe the change in prompt. " +
+        "Cannot be combined with mask.",
+);
+
 /**
  * The pre-run hold: output image tokens per image at 1024x1024 by quality
- * (OpenAI's published per-image examples at $30 / 1M: GPT Image 2.5 low
- * 196 ... max 7024; gpt-image-2 low/medium/high are the 2.5 low/high/max
- * budgets), scaled by pixel area and n, plus the prompt at ~4 chars per
- * token. ponytail: `auto` is held as high, and input image tokens on
+ * (OpenAI's published table at $30 / 1M: GPT Image 2.5 low 196 ... max
+ * 7024; 2.6 costs more at low and medium; gpt-image-2 low/medium/high are
+ * the 2.5 low/high/max budgets), scaled by pixel area and n, plus the
+ * prompt at ~4 chars per token. ponytail: `auto` is held as high, and input image tokens on
  * edits are not held (their count is unknowable before upload); both
  * settle on the reported usage.
  */
@@ -182,8 +206,10 @@ export const estimateImage = (
 ): FnUsage => {
     const body = data.input.body;
     const PER_MEGAPIXEL: Record<string, number> = body.model.startsWith(
-            "gpt-image-2.5",
+            "gpt-image-2.6",
         )
+        ? { low: 824, medium: 1449, high: 1756, xhigh: 3122, max: 7024 }
+        : body.model.startsWith("gpt-image-2.5")
         ? { low: 196, medium: 439, high: 1756, xhigh: 3122, max: 7024 }
         : { low: 196, medium: 1756, high: 7024 };
     const perImage = PER_MEGAPIXEL[body.quality ?? "auto"] ??
@@ -249,8 +275,10 @@ export const startEdit = async (
     },
 ): Promise<LifecycleOutcome> => {
     const body = data.input.body as Record<string, unknown>;
+    const count = (body.image as unknown[]).length;
+    const layers = ["mask", "markup"].filter((k) => body[k] !== undefined);
     const sources = (body.image as unknown[]).concat(
-        body.mask === undefined ? [] : [body.mask],
+        layers.map((k) => body[k]),
     );
     const parts: BinaryPart[] = [];
     for (const [i, src] of sources.entries()) {
@@ -290,14 +318,13 @@ export const startEdit = async (
         parts.push({
             ...part,
             filename: part.filename ??
-                (i < (body.image as unknown[]).length ? "image-" + i : "mask") +
+                (i < count ? "image-" + i : layers[i - count]) +
                     "." + (ext === "jpeg" ? "jpg" : ext),
         });
     }
-    const images = parts.slice(0, (body.image as unknown[]).length);
+    const images = parts.slice(0, count);
     const form: Record<string, unknown> = { ...body };
-    delete form.image;
-    delete form.mask;
+    for (const k of ["image", "mask", "markup"]) delete form[k];
     const res = await utils.request({
         bodyEncoding: "multipart",
         body: {
@@ -305,7 +332,9 @@ export const startEdit = async (
             ...(images.length === 1
                 ? { image: images[0] }
                 : { "image[]": images }),
-            ...(body.mask === undefined ? {} : { mask: parts[images.length] }),
+            ...Object.fromEntries(
+                layers.map((k, i) => [k, parts[count + i]]),
+            ),
         },
     });
     return { kind: "COMPLETED", httpStatus: res.status, output: res.body };

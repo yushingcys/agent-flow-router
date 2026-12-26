@@ -1,0 +1,40 @@
+{
+    "name": "synthetic-happy",
+    "description": "SYNTHETIC — not recorded. Exa Deep search returning synthesized output and 2 sources with costDollars.total $0.012.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "https://api.exa.ai/search"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "requestId": "deep_7c2e9a1f4b08",
+                    "resolvedSearchType": "deep",
+                    "output": {
+                        "content": {
+                            "summary": "Sulfide-based solid electrolytes lead commercial pilot lines."
+                        }
+                    },
+                    "results": [
+                        {
+                            "id": "https://example.com/solid-state-2026",
+                            "title": "Solid-state batteries reach 500 Wh/kg",
+                            "url": "https://example.com/solid-state-2026"
+                        },
+                        {
+                            "id": "https://example.org/electrolyte-breakthrough",
+                            "title": "Sulfide electrolyte breakthrough",
+                            "url": "https://example.org/electrolyte-breakthrough"
+                        }
+                    ],
+                    "costDollars": {
+                        "total": 0.012,
+                        "search": { "deep": 0.012 }
+                    }
+                }
+            }
+        }
+    ]
+}
