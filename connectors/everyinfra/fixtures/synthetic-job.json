@@ -1,0 +1,102 @@
+{
+    "name": "synthetic-job",
+    "description": "SYNTHETIC EveryInfra async action: 202 with a job_id, one `running` poll, then `succeeded` with the rows. Two prompts on two engines, one row refunded: `billed_units: 3`. Shapes from the vendor's OpenAPI Social202 and GET /api/v1/jobs/{job_id}, values invented.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 202,
+                "body": {
+                    "id": "req_synthetic0001",
+                    "platform": "ai_answers",
+                    "action": "answer",
+                    "status": "running",
+                    "job_id": "job_synthetic1",
+                    "poll_url": "/api/v1/jobs/job_synthetic1",
+                    "billing": {
+                        "charged": true,
+                        "credits": 360,
+                        "cny": 0.033444,
+                        "list_price_credits": 360,
+                        "charged_usd": 0.005,
+                        "balance_after_usd": 9.5,
+                        "units": 4
+                    },
+                    "quota": {
+                        "remaining_cny": 63.5,
+                        "remaining_credits": 684000
+                    }
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.origin}}/api/v1/jobs/job_synthetic1"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "id": "req_synthetic0001",
+                    "job_id": "job_synthetic1",
+                    "status": "running",
+                    "billing_state": "charged",
+                    "refund_state": "unknown"
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.origin}}/api/v1/jobs/job_synthetic1"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "id": "req_synthetic0001",
+                    "job_id": "job_synthetic1",
+                    "status": "succeeded",
+                    "platform": "ai_answers",
+                    "action": "answer",
+                    "count": 2,
+                    "results": [
+                        {
+                            "prompt": "best crm",
+                            "engine": "chatgpt",
+                            "status": "ok",
+                            "answer_text": "A synthetic answer",
+                            "citations": []
+                        },
+                        {
+                            "prompt": "best crm",
+                            "engine": "gemini",
+                            "status": "failed",
+                            "error": {
+                                "reason": "timeout"
+                            }
+                        }
+                    ],
+                    "billing": {
+                        "charged": true,
+                        "credits": 270,
+                        "cny": 0.025083,
+                        "units": 4,
+                        "refunded_credits": 90
+                    },
+                    "billing_state": "charged",
+                    "billed_units": 3,
+                    "requested_units": 4,
+                    "refunded_credits": 90,
+                    "refund": {
+                        "status": "partially_refunded",
+                        "credits": 90
+                    },
+                    "refund_state": "partially_refunded"
+                }
+            }
+        }
+    ]
+}
