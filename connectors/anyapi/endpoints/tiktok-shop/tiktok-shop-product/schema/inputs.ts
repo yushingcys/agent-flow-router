@@ -9,7 +9,7 @@ export const zBody = z.strictObject({
     preferLatencyUnderMs: shared.preferLatencyUnderMs,
     preferQuality: shared.preferQuality,
     region: z.string().describe(
-        "Two-letter country code for the proxy location used to access region-specific products (e.g. US, GB, FR). Defaults to US.",
+        "Two-letter code of the country the product is sold in (e.g. US, GB, FR). Without it we look in the US shop only, and a product sold elsewhere comes back as not found.",
     ).optional(),
     requireFields: z.array(z.enum(["brand", "name", "specifications", "value"]))
         .describe(

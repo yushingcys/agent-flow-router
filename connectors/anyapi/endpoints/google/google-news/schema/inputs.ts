@@ -15,9 +15,6 @@ export const zBody = z.strictObject({
     limit: z.number().int().min(1).max(20).describe(
         "Requested article count (1-20, default 20). Google News returns its latest matching articles and may return more or fewer than requested. Price is flat per request.",
     ).optional(),
-    location: z.string().describe(
-        "Fine-grained location for result localization, given as a canonical Google location string (e.g. 'New York, United States', 'London, United Kingdom'). More specific than the country-level gl.",
-    ).optional(),
     preferLatencyUnderMs: shared.preferLatencyUnderMs,
     preferQuality: shared.preferQuality,
     query: z.string().describe(

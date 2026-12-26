@@ -14,24 +14,18 @@ export const zBody = z.strictObject({
     easyApply: z.boolean().describe(
         "When true, only return jobs offering LinkedIn Easy Apply.",
     ).optional(),
-    employmentType: z.enum([
-        "full-time",
-        "part-time",
-        "contract",
-        "internship",
-        "temporary",
-    ]).describe(
-        "Filter by employment type. LinkedIn no longer offers temporary: no source applies it. For the others, from December 27, 2026, 12:00 UTC, a source that applies this filter serves the request, at $0.0312 a call instead of $0.0195. Until then results can include jobs outside it.",
-    ).optional(),
+    employmentType: z.enum(["full-time", "part-time", "contract", "internship"])
+        .describe(
+            "Filter by employment type. From December 27, 2026, 12:00 UTC, a source that applies this filter serves the request, at up to $0.0312 a call instead of $0.0195. Until then results can include jobs outside it.",
+        ).optional(),
     experienceLevel: z.enum([
         "internship",
         "entry",
-        "associate",
         "mid-senior",
         "director",
         "executive",
     ]).describe(
-        "Filter by required seniority/experience level. LinkedIn no longer offers internship, associate and mid-senior: no source applies them. For the others, from December 27, 2026, 12:00 UTC, a source that applies this filter serves the request, at $0.0312 a call instead of $0.0195. Until then results can include jobs outside it.",
+        "Filter by required seniority/experience level. From December 27, 2026, 12:00 UTC, a source that applies this filter serves the request, at up to $0.0312 a call instead of $0.0195. Until then results can include jobs outside it. From that day on, internship and mid-senior go only to a source that applies them: while none can answer, the request is refused without charge.",
     ).optional(),
     ignoreSources: shared.ignoreSources,
     limit: z.number().int().min(1).max(25).describe(
@@ -49,6 +43,9 @@ export const zBody = z.strictObject({
     query: z.string().describe(
         "Job title or keywords to search. Supports LinkedIn boolean operators.",
     ),
+    requireFields: z.array(z.enum(["applyUrl", "workplaceType"])).describe(
+        "Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `applyUrl` or `workplaceType`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be absent on a listing that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.",
+    ).optional(),
     salary: z.enum([
         "40k+",
         "60k+",
@@ -61,13 +58,13 @@ export const zBody = z.strictObject({
         "200k+",
     ]).describe("Filter by minimum base salary band (US dollars).").optional(),
     sortBy: z.enum(["date", "relevance"]).describe(
-        "Sort order: best match (relevance). The value date will be removed from December 27, 2026: no source applies it, so it changes nothing. A request that still sends it is then refused without charge. For recent jobs, set postedLimit.",
+        "Sort order: best match (relevance). The value date will be removed from December 27, 2026: no source applies it, so it changes nothing. A request that still sends it then runs without it. For recent jobs, set postedLimit.",
     ).optional(),
     source: shared.source,
     under10Applicants: z.boolean().describe(
         "When true, only return jobs with fewer than 10 applicants (lower competition).",
     ).optional(),
     workplaceType: z.enum(["remote", "hybrid", "onsite"]).describe(
-        "Filter by workplace type (remote, hybrid, or onsite). From December 27, 2026, 12:00 UTC, a source that applies this filter serves the request, at $0.0312 a call instead of $0.0195. Until then results can include jobs outside it.",
+        "Filter by workplace type (remote, hybrid, or onsite). From December 27, 2026, 12:00 UTC, a source that applies this filter serves the request, at up to $0.0312 a call instead of $0.0195. Until then results can include jobs outside it.",
     ).optional(),
 });

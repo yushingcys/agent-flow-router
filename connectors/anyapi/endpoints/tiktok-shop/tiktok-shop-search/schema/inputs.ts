@@ -22,7 +22,7 @@ export const zBody = z.strictObject({
         "BR",
         "JP",
     ]).describe(
-        'Country code of the TikTok Shop market to search (e.g. US). Default `"US"`.',
+        'Country code of the TikTok Shop market to search (e.g. US). Without it we search the US shop only. Default `"US"`.',
     ).optional(),
     ignoreSources: shared.ignoreSources,
     limit: z.number().int().min(1).describe(

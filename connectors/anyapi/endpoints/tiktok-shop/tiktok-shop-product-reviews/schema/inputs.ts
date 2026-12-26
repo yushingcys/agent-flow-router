@@ -12,7 +12,7 @@ export const zBody = z.strictObject({
     preferLatencyUnderMs: shared.preferLatencyUnderMs,
     preferQuality: shared.preferQuality,
     region: z.string().describe(
-        "Two-letter country code of the product's shop region (e.g. US). Strongly recommended for correct results.",
+        "Two-letter code of the country the product is sold in (e.g. US, GB, FR). Without it we look in the US shop only, and a product sold elsewhere comes back as not found.",
     ).optional(),
     requireFields: z.array(z.enum(["rating"])).describe(
         "Optional; omit it and routing is unchanged, with the cheapest source serving. Name the output fields this request must be able to return, for example `rating`, and it is served only by a source that returns every one of them. Fields you do not name are still returned whenever the serving source has them. This can raise your price: when the cheapest source cannot return a named field, a dearer source serves, and you are quoted and charged its price. A named field can still be empty on a review that genuinely lacks it. Naming a combination that no single source returns together is refused as invalid input, with no charge.",

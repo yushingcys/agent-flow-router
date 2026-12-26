@@ -15,9 +15,6 @@ export const zBody = z.strictObject({
         .describe(
             "Only return listings sold on or before this date, inclusive, in YYYY-MM-DD format (e.g. 2026-09-15). This bound is applied to each page after it is fetched, so a page can hold fewer than limit listings, or none, while hasMore is still true: keep requesting the next page until hasMore is false.",
         ).optional(),
-    freeShipping: z.boolean().describe(
-        "Not supported by the current sources: only false (no filter) is accepted; true is refused without charge.",
-    ).optional(),
     ignoreSources: shared.ignoreSources,
     limit: z.number().int().min(1).max(60).describe(
         "Maximum number of results to return (1-60, default 60). Default `60`.",
@@ -39,9 +36,6 @@ export const zBody = z.strictObject({
     query: z.string().describe(
         "Search keyword for sold items (e.g. iphone 13 pro).",
     ),
-    returnsAccepted: z.boolean().describe(
-        "Not supported by the current sources: only false (no filter) is accepted; true is refused without charge.",
-    ).optional(),
     seller: z.string().describe(
         "Only this eBay seller's sold listings (eBay username).",
     ).optional(),

@@ -19,18 +19,22 @@ export default defineEndpoint({
     usage: {
         model: {
             kind: UsageModelKind.PER_UNIT,
-            unit: Unit.PAGE,
-            consumes: { credit: "default", amount: 0.00045 },
-            label: "pages",
+            unit: Unit.RESULT,
+            consumes: { credit: "default", amount: 0.0006 },
+            label: "results",
         },
         estimate: ({ data }) => ({
-            counts: { PAGE: data.input.body.pages ?? 1 },
+            counts: {
+                RESULT: Math.min(data.input.body.limit ?? 20, 20) *
+                    (data.input.body.pages ?? 1),
+            },
         }),
         evidence: ({ data, utils }) => ({
             counts: {
-                PAGE: utils.json.optionalNum(data.output, "$.costUsd") === 0
-                    ? 0
-                    : (data.input.body.pages ?? 1),
+                RESULT: Math.min(
+                    utils.json.optionalNum(data.output, "$.items") ?? 0,
+                    20 * (data.input.body.pages ?? 1),
+                ),
             },
         }),
     },

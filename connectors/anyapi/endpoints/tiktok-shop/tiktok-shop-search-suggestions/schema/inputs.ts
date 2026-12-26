@@ -6,7 +6,7 @@ import { shared } from "../../../../schema/shared.ts";
 export const zBody = z.strictObject({
     allowFallbacks: shared.allowFallbacks,
     country: z.string().describe(
-        'Two-letter country code of the TikTok Shop market (e.g. US). Default `"US"`.',
+        'Two-letter country code of the TikTok Shop market (e.g. US). Without it we return suggestions for the US shop only. Default `"US"`.',
     ).optional(),
     ignoreSources: shared.ignoreSources,
     language: z.string().describe(

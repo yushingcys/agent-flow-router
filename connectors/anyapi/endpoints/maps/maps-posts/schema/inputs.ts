@@ -15,7 +15,7 @@ export const zBody = z.strictObject({
             "^ChIJ[A-Za-z0-9_-]{10}[AEIMQUYcgkosw048]R[A-Za-z0-9_-]{11}$",
         ),
     ).describe(
-        "The Google Maps place ID of the business (e.g. ChIJQUDJNjzEyIAR_BJ0mv20ZIg). The Google Maps Search and Place SKUs return it as placeId.",
+        "The Google Maps place ID of the business (e.g. ChIJByq0twMKlVQRL5HMcgiC2GA). The Google Maps Search and Place SKUs return it as placeId.",
     ),
     preferLatencyUnderMs: shared.preferLatencyUnderMs,
     preferQuality: shared.preferQuality,

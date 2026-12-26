@@ -24,7 +24,6 @@ export const zBody = z.strictObject({
         "jobs",
         "live-videos",
         "documents",
-        "collaborative-articles",
     ]).describe("Only return posts carrying this content type.").optional(),
     datePosted: z.enum([
         "last-hour",

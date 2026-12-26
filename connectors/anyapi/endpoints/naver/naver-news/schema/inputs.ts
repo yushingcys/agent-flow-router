@@ -14,8 +14,8 @@ export const zBody = z.strictObject({
     query: z.string().min(1).describe(
         "The Naver News search query, usually in Korean, e.g. 삼성전자.",
     ),
-    sort: z.enum(["relevance", "recent"]).describe(
-        'Order of the articles: relevance (the default, Naver\'s ranking) or recent (newest first). Default `"relevance"`.',
+    sort: z.enum(["relevance"]).describe(
+        'Order of the articles: relevance, Naver\'s own ranking, the only one a source offers. Default `"relevance"`.',
     ).optional(),
     source: shared.source,
 });

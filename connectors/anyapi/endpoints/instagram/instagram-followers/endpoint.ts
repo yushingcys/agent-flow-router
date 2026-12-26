@@ -16,7 +16,6 @@ export default defineEndpoint({
     endpoint: "/instagram.followers",
     request: { method: "POST", path: "/v1/run/instagram.followers" },
     input: { schema: { body: zBody, queryParams: zQuery } },
-    timeouts: { requestMs: 300_000, runMs: 300_000 },
     usage: {
         model: {
             kind: UsageModelKind.PER_UNIT,

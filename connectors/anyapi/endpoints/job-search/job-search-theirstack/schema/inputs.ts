@@ -256,14 +256,8 @@ export const zBody = z.strictObject({
     onlyJobsWithHiringManagers: z.boolean().describe(
         "Only return jobs with a hiring manager. If True, only return jobs with a hiring manager. If False, only return jobs without a hiring manager. If None, return all jobs.",
     ).optional(),
-    onlyJobsWithReportsTo: z.boolean().describe(
-        "The source no longer filters on who the hired person would report to, so `true` is refused, free of charge.",
-    ).optional(),
     onlyYcCompanies: z.boolean().describe("Only return YC companies")
         .optional(),
-    orderBy: z.array(z.string()).describe(
-        "Jobs always come back newest first. Send `date_posted` or leave this out: any other order is refused, free of charge, because the source no longer sorts jobs another way.",
-    ).optional(),
     page: z.number().int().describe(
         "Page number. Required when using page-based pagination.",
     ).optional(),
@@ -288,9 +282,6 @@ export const zBody = z.strictObject({
     ).optional(),
     remote: z.boolean().describe(
         "True: only show remote jobs. False: only show non-remote jobs. None: show all jobs.",
-    ).optional(),
-    reportsToExists: z.boolean().describe(
-        "The source no longer filters on who the hired person would report to, so a request with this field is refused, free of charge.",
     ).optional(),
     scraperNamePatternOr: z.array(z.string()).describe(
         "Regex patterns to match job sources. Case-insensitive.",

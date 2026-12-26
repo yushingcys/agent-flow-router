@@ -20,7 +20,7 @@ export default defineEndpoint({
         model: {
             kind: UsageModelKind.PER_UNIT,
             unit: Unit.PAGE,
-            consumes: { credit: "default", amount: 0.00026 },
+            consumes: { credit: "default", amount: 0.00025 },
             label: "pages",
         },
         estimate: ({ data }) => ({

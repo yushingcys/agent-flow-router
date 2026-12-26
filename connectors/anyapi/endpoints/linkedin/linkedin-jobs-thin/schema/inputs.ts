@@ -18,7 +18,7 @@ export const zBody = z.strictObject({
         "internship",
         "temporary",
     ]).describe(
-        "Filter by employment type. Will be removed from December 27, 2026: no source of this API applies it, so results can include jobs outside it. A request that still sends it is then refused without charge. From that day on, linkedin.jobs applies every value but temporary.",
+        "Filter by employment type. Until December 27, 2026, results can include jobs outside it. From that day on, full-time goes only to a source that applies it. The other values will be removed then, because no source of this API applies them: a request that still sends one then runs without it. linkedin.jobs applies all of them but temporary from that day on.",
     ).optional(),
     experienceLevel: z.enum([
         "internship",
@@ -28,7 +28,7 @@ export const zBody = z.strictObject({
         "director",
         "executive",
     ]).describe(
-        "Filter by required seniority/experience level. Will be removed from December 27, 2026: no source of this API applies it, so results can include jobs outside it. A request that still sends it is then refused without charge. From that day on, linkedin.jobs applies entry, director and executive.",
+        "Filter by required seniority/experience level. Will be removed from December 27, 2026: no source of this API applies it, so results can include jobs outside it. A request that still sends it then runs without it. From that day on, linkedin.jobs applies all of them but associate.",
     ).optional(),
     geoId: z.string().describe(
         "LinkedIn geo id to target a precise location (e.g. 103644278 for the United States); more exact than the free-text location.",
@@ -51,6 +51,6 @@ export const zBody = z.strictObject({
     ).optional(),
     source: shared.source,
     workplaceType: z.enum(["remote", "hybrid", "onsite"]).describe(
-        "Filter by workplace type (remote, hybrid, or onsite). Until December 27, 2026, results can include jobs outside it. From that day on, remote goes only to a source that applies it. hybrid and onsite will be removed then, because no source of this API applies them: a request that still sends one is refused without charge. linkedin.jobs applies all three from that day on.",
+        "Filter by workplace type (remote, hybrid, or onsite). Until December 27, 2026, results can include jobs outside it. From that day on, remote goes only to a source that applies it. hybrid and onsite will be removed then, because no source of this API applies them: a request that still sends one then runs without it. linkedin.jobs applies all three from that day on.",
     ).optional(),
 });
