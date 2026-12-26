@@ -773,9 +773,7 @@ Deno.test("litescrape gates: the OpenAPI mirrors keep the vendor's formats and n
     await rejects("litescrape#amazon/product", { asin: "b072mq5brx" });
     await rejects("litescrape#amazon/product", {});
     await rejects("litescrape#steam/app", { app_id: "portal" });
-    await rejects("litescrape#x/community-posts", {
-        url: "https://example.com/communities/1",
-    });
+    await rejects("litescrape#x/community-posts", { community_id: "x1" });
     await rejects("litescrape#zillow/search", {
         q: "Austin, TX",
         property_types: ["castle"],
