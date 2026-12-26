@@ -1,0 +1,44 @@
+{
+    "name": "synthetic-agent-failed",
+    "description": "SYNTHETIC (no gamma key was available to record): the job runs past its deadline. Gamma reports 504 inside a 200, with the credits it had spent. Shapes from the OpenAPI blocks on developers.gamma.app, 2026-12-25; ids and urls are placeholders.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 202,
+                "body": {
+                    "generationId": "gen_abc123",
+                    "status": "pending",
+                    "warnings": []
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.origin}}/v1.0/agent/generations/gen_abc123"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "generationId": "gen_abc123",
+                    "status": "failed",
+                    "warnings": [],
+                    "updatedTime": "2026-12-25T12:00:00.000Z",
+                    "error": {
+                        "reason": "timeout",
+                        "message": "The generation took too long.",
+                        "statusCode": 504
+                    },
+                    "credits": {
+                        "deducted": 31,
+                        "remaining": 4969
+                    }
+                }
+            }
+        }
+    ]
+}

@@ -1,0 +1,77 @@
+{
+    "name": "synthetic-succeeded",
+    "description": "SYNTHETIC (no higgsfield key was available to record): the happy chain every generator shares: the free price quote, the submit, one queued and one running status, then the video. 2.3112 is the list price of five seconds of 720p Cinema Studio; for Genjutsu the test binds its own quote. Shapes from docs.higgsfield.ai (requests, billing and each model page), 2026-12-25; ids and urls are placeholders.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{estimate.url}}"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "usd": "{{usd}}"
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "status": "queued",
+                    "request_id": "d7e6c0f3-6699-4f6c-bb45-2ad7fd9158ff",
+                    "status_url": "https://api.higgsfield.ai/requests/d7e6c0f3-6699-4f6c-bb45-2ad7fd9158ff/status",
+                    "cancel_url": "https://api.higgsfield.ai/requests/d7e6c0f3-6699-4f6c-bb45-2ad7fd9158ff/cancel",
+                    "expires_after": 604800
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.origin}}/requests/d7e6c0f3-6699-4f6c-bb45-2ad7fd9158ff/status"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "status": "queued",
+                    "request_id": "d7e6c0f3-6699-4f6c-bb45-2ad7fd9158ff"
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.origin}}/requests/d7e6c0f3-6699-4f6c-bb45-2ad7fd9158ff/status"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "status": "in_progress",
+                    "request_id": "d7e6c0f3-6699-4f6c-bb45-2ad7fd9158ff"
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.origin}}/requests/d7e6c0f3-6699-4f6c-bb45-2ad7fd9158ff/status"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "status": "completed",
+                    "request_id": "d7e6c0f3-6699-4f6c-bb45-2ad7fd9158ff",
+                    "expires_at": "2027-01-01T12:05:12.481Z",
+                    "video": {
+                        "url": "https://cdn.higgsfield.test/redacted/video.mp4"
+                    }
+                }
+            }
+        }
+    ]
+}

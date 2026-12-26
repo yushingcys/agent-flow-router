@@ -1,0 +1,51 @@
+{
+    "name": "synthetic-classic-succeeded",
+    "description": "SYNTHETIC (no gamma key was available to record): the Classic generator's happy chain, read under its own route. Shapes from the OpenAPI blocks on developers.gamma.app, 2026-12-25; ids and urls are placeholders.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "generationId": "cls123"
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.url}}/cls123"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "generationId": "cls123",
+                    "status": "pending"
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.url}}/cls123"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "generationId": "cls123",
+                    "status": "completed",
+                    "gammaId": "g_xyz",
+                    "gammaUrl": "https://gamma.test/docs/redacted",
+                    "exportUrl": "https://assets.gamma.test/redacted/deck.pdf",
+                    "credits": {
+                        "deducted": 22,
+                        "remaining": 4978
+                    }
+                }
+            }
+        }
+    ]
+}

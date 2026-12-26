@@ -805,4 +805,9 @@ export const LEAF_CATEGORIES = defineLeafCategories([
         displayName: "SoundCloud",
         description: "SoundCloud data: artists and their tracks.",
     },
+    {
+        id: "presentations",
+        displayName: "Presentations & Documents",
+        description: "Generate slide decks, documents, and web pages.",
+    },
 ]);
