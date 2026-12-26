@@ -1,5 +1,6 @@
 import { assert, assertAlmostEquals, assertEquals } from "@std/assert";
 import { fromFileUrl } from "@std/path";
+import type { Json } from "@shared/core";
 import {
     estimateEndpoint,
     loadFixture,
@@ -15,7 +16,7 @@ const CENT = 1e-12;
 /** The PNG signature - a pretend image. */
 const PNG = { base64: "iVBORw0KGgo=", contentType: "image/png" };
 
-Deno.test("openai: six catalog endpoints, shared fns", async () => {
+Deno.test("openai: ten catalog endpoints, shared fns", async () => {
     const bundle = await testBundle();
     const ids = Object.keys(bundle.endpoints)
         .filter((id) => id.startsWith("openai#")).sort();
@@ -26,6 +27,10 @@ Deno.test("openai: six catalog endpoints, shared fns", async () => {
         "openai#v1/image/gpt-image-2.5-flare-edit",
         "openai#v1/image/gpt-image-2.5-sunburst",
         "openai#v1/image/gpt-image-2.5-sunburst-edit",
+        "openai#v1/image/gpt-image-2.6-flare",
+        "openai#v1/image/gpt-image-2.6-flare-edit",
+        "openai#v1/image/gpt-image-2.6-sunburst",
+        "openai#v1/image/gpt-image-2.6-sunburst-edit",
     ]);
     const keys = (pick: (id: string) => string | undefined) =>
         new Set(ids.map(pick).filter((k) => k !== undefined));
@@ -81,6 +86,14 @@ Deno.test("openai: the hold follows model, quality, size and n", async () => {
         }),
         { text_input_token: 2, image_input_token: 0, image_output_token: 7024 },
     );
+    // 2.6 costs more than 2.5 at low and medium
+    assertEquals(
+        (await out("openai#v1/image/gpt-image-2.6-flare", {
+            quality: "low",
+            complexity: "low",
+        })).image_output_token,
+        824,
+    );
     // auto holds high; 2048x1024 is twice the area, n = 2 twice again
     assertEquals(
         (await out("openai#v1/image/gpt-image-2", {
@@ -91,7 +104,8 @@ Deno.test("openai: the hold follows model, quality, size and n", async () => {
     );
 });
 
-Deno.test("openai#v1/image/gpt-image-2-edit: URL sources are fetched and uploaded as files", async () => {
+/** Run an edit against a fake network; what was fetched and uploaded. */
+async function runEdit(id: string, body: Record<string, Json>) {
     let form: FormData | undefined;
     const seen: string[] = [];
     const loaded = await new Engine({
@@ -113,19 +127,22 @@ Deno.test("openai#v1/image/gpt-image-2-edit: URL sources are fetched and uploade
                 });
             },
         }),
-    }).load(await testSealedUnit("openai#v1/image/gpt-image-2-edit"));
-    const result = await loaded.run({
-        body: {
-            prompt: "put them in a basket",
-            image: [
-                "https://images.example.com/a.png",
-                { ...PNG, filename: "b.png" },
-            ],
-            mask: "https://images.example.com/m.png",
-            quality: "low",
-        },
-    });
+    }).load(await testSealedUnit(id));
+    const result = await loaded.run({ body });
     assertEquals(result.httpStatus, 200);
+    return { form, seen };
+}
+
+Deno.test("openai#v1/image/gpt-image-2-edit: URL sources are fetched and uploaded as files", async () => {
+    const { form, seen } = await runEdit("openai#v1/image/gpt-image-2-edit", {
+        prompt: "put them in a basket",
+        image: [
+            "https://images.example.com/a.png",
+            { ...PNG, filename: "b.png" },
+        ],
+        mask: "https://images.example.com/m.png",
+        quality: "low",
+    });
     assertEquals(seen, [
         "https://images.example.com/a.png",
         "https://images.example.com/m.png",
@@ -140,6 +157,28 @@ Deno.test("openai#v1/image/gpt-image-2-edit: URL sources are fetched and uploade
     );
     assertEquals((form.get("mask") as File).name, "mask.png");
     assertEquals(form.get("image"), null);
+});
+
+Deno.test("openai#v1/image/gpt-image-2.6-flare-edit: markup and complexity ride the form", async () => {
+    const { form, seen } = await runEdit(
+        "openai#v1/image/gpt-image-2.6-flare-edit",
+        {
+            prompt: "swap the circled mug for a vase",
+            image: [PNG],
+            markup: "https://images.example.com/notes.png",
+            complexity: "low",
+        },
+    );
+    assertEquals(seen, [
+        "https://images.example.com/notes.png",
+        "https://api.openai.com/v1/images/edits",
+    ]);
+    assert(form instanceof FormData);
+    assertEquals(form.get("model"), "gpt-image-2.6-flare");
+    assertEquals(form.get("complexity"), "low");
+    assertEquals((form.get("image") as File).name, "image-0.png");
+    assertEquals((form.get("markup") as File).name, "markup.png");
+    assertEquals(form.get("mask"), null);
 });
 
 Deno.test("openai: an edit source that is not an image fails before OpenAI, unbilled", async () => {
