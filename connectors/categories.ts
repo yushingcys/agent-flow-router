@@ -424,6 +424,13 @@ export const LEAF_CATEGORIES = defineLeafCategories([
             "threads, drafts, and custom sending domains.",
     },
     {
+        id: "agentic-messaging",
+        displayName: "Agentic Messaging",
+        description:
+            "Chat with people as an AI agent on messaging apps such as " +
+            "iMessage and Telegram.",
+    },
+    {
         id: "token-prices",
         displayName: "Token Prices",
         description:
