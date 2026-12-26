@@ -1,0 +1,50 @@
+{
+    "name": "synthetic-empty",
+    "description": "SYNTHETIC EveryInfra 200 that found nothing: `charged: false`, zero credits, and the refund object. Shapes from the vendor's OpenAPI SocialResponse, values invented. ",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "id": "req_synthetic0001",
+                    "platform": "ebay",
+                    "action": "seller_feedback",
+                    "count": 0,
+                    "results": [],
+                    "empty_reason": {
+                        "code": "no_results",
+                        "message": "No feedback found"
+                    },
+                    "next_page_token": null,
+                    "pagination": {
+                        "page": 1,
+                        "has_more": false,
+                        "stop_reason": "end_of_list"
+                    },
+                    "billing": {
+                        "charged": false,
+                        "credits": 0,
+                        "cny": 0.0,
+                        "list_price_credits": 48,
+                        "charged_usd": 0.0,
+                        "balance_after_usd": 9.5,
+                        "tier_credits": 48,
+                        "reason": "empty_result_refunded"
+                    },
+                    "refund": {
+                        "status": "succeeded",
+                        "credits": 48
+                    },
+                    "quota": {
+                        "remaining_cny": 63.5,
+                        "remaining_credits": 684000
+                    }
+                }
+            }
+        }
+    ]
+}

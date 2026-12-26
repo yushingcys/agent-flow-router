@@ -1,0 +1,38 @@
+{
+    "name": "synthetic-live-profile",
+    "description": "SYNTHETIC - from the documented response shape (api.fiber.ai/openapi.json 1.52.0, 2026-12-25): a live profile, 2 credits.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "output": {
+                        "found": true,
+                        "profile": {
+                            "name": "Jane Doe",
+                            "headline": "VP of Marketing",
+                            "primary_slug": "jane-doe",
+                            "url": "https://www.linkedin.com/in/jane-doe"
+                        },
+                        "isCached404": false
+                    },
+                    "chargeInfo": {
+                        "method": "charged-now",
+                        "creditsCharged": 2,
+                        "lowCreditAlert": {
+                            "getMoreCreditsUrl": "https://fiber.ai/app/billing",
+                            "message": "Low credits",
+                            "availableCredits": 12
+                        }
+                    },
+                    "warnings": null,
+                    "advice": null
+                }
+            }
+        }
+    ]
+}

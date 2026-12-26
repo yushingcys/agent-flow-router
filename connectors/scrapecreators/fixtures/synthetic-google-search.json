@@ -1,0 +1,27 @@
+{
+    "name": "synthetic-google-search",
+    "description": "SYNTHETIC happy chain for scrapecreators#v1/google/search (1 credit): the documented example, scrubbed and trimmed.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.url}}?query=example"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "success": true,
+                    "credits_remaining": 24000,
+                    "credits_charged": 1,
+                    "results": [
+                        {
+                            "url": "https://example.com/url",
+                            "title": "example title",
+                            "description": "example description"
+                        }
+                    ]
+                }
+            }
+        }
+    ]
+}

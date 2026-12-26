@@ -1,0 +1,62 @@
+{
+    "name": "synthetic-checkout",
+    "description": "SYNTHETIC - not recorded (no key held, 2026-12-25). A ready checkout with the documented payment parameters an unprotected trip carries.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "https://api.gojinko.com/v1/checkout",
+                "body": {
+                    "trip_id": "1048576"
+                }
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "quote_id": "q_77",
+                    "quoted_cart_id": 77,
+                    "status": "ready",
+                    "payment_type": "intent",
+                    "checkout_url": "https://pay.jinko.example/c/abc",
+                    "checkout_url_expires_at": "2027-01-01T10:15:00Z",
+                    "expires_at": "2027-01-01T10:15:00Z",
+                    "session_id": "cs_1",
+                    "total_amount_money": {
+                        "value": 41250,
+                        "currency": "USD",
+                        "decimal_places": 2,
+                        "display": "USD 412.50"
+                    },
+                    "accepted_payment_types": [
+                        {
+                            "type": "card",
+                            "collector": "jinko",
+                            "submit_url": "https://pay.example/submit",
+                            "submit_token": "tok_secret",
+                            "requires": {},
+                            "authentication": "customer_handoff"
+                        }
+                    ],
+                    "agent_spt_params": {
+                        "max_amount": 41250,
+                        "currency": "usd",
+                        "stripe_profile": "profile_1",
+                        "expires_at": "2027-01-01T10:15:00Z"
+                    },
+                    "items": [
+                        {
+                            "item_id": "it_1",
+                            "kind": "flight",
+                            "price_money": {
+                                "value": 41250,
+                                "currency": "USD",
+                                "decimal_places": 2,
+                                "display": "USD 412.50"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ]
+}

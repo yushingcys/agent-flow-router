@@ -3,6 +3,7 @@ import { fromFileUrl } from "@std/path";
 import type { Json } from "@shared/core";
 import {
     estimateEndpoint,
+    type Fixture,
     liveSkip,
     loadFixture,
     runEndpoint,
@@ -14,12 +15,12 @@ const fixtures = fromFileUrl(new URL("./fixtures/", import.meta.url));
 const fixture = (name: string) =>
     loadFixture(`${fixtures}synthetic-${name}.json`);
 
-Deno.test("scrapecreators: all 108 social endpoints share auth, consolidate, fromResponse, fromError, and one credit pool", async () => {
+Deno.test("scrapecreators: all 210 endpoints share auth, consolidate, fromResponse, fromError, and one credit pool", async () => {
     const bundle = await testBundle();
     const ids = Object.keys(bundle.endpoints).filter((id) =>
         id.startsWith("scrapecreators#")
     );
-    assertEquals(ids.length, 108);
+    assertEquals(ids.length, 210);
     const first = bundle.endpoints[ids[0]];
     const auth = first.auth.inject.$fn.key;
     const consolidate = first.usage.consolidate?.$fn.key;
@@ -184,6 +185,200 @@ Deno.test("scrapecreators: YouTube transcript, Twitter profile, and Facebook pos
         const out = result.output as Record<string, Json>;
         assertEquals(out.credits_remaining, undefined, id);
     }
+});
+
+/** One representative call per platform: [path, fixture, query, output field]. */
+const PLATFORMS: [string, string, Record<string, Json>, string][] = [
+    ["v1/linkedin/profile", "linkedin-profile", {
+        url: "https://www.linkedin.com/in/example/",
+    }, "name"],
+    [
+        "v1/linkedin/ads/search",
+        "linkedin-ads-search",
+        { company: "Example" },
+        "ads",
+    ],
+    ["v1/google/ad-library/advertisers/search", "google-ads-advertisers", {
+        query: "example",
+    }, "advertisers"],
+    ["v1/google/search", "google-search", { query: "example" }, "results"],
+    [
+        "v1/threads/user/posts",
+        "threads-user-posts",
+        { handle: "example" },
+        "posts",
+    ],
+    [
+        "v1/bluesky/profile",
+        "bluesky-profile",
+        { handle: "example.bsky.social" },
+        "did",
+    ],
+    [
+        "v1/truthsocial/profile",
+        "truthsocial-profile",
+        { handle: "example" },
+        "username",
+    ],
+    ["v1/pinterest/search", "pinterest-search", { query: "example" }, "pins"],
+    [
+        "v1/snapchat/profile",
+        "snapchat-profile",
+        { handle: "example" },
+        "userProfile",
+    ],
+    ["v1/telegram/channel/posts", "telegram-channel-posts", {
+        handle: "example",
+    }, "posts"],
+    ["v1/kwai/profile", "kwai-profile", { handle: "example" }, "data"],
+    ["v1/flickr/search", "flickr-search", { query: "example" }, "posts"],
+    ["v1/cosmos/search", "cosmos-search", { query: "example" }, "items"],
+    [
+        "v1/twitch/user/videos",
+        "twitch-user-videos",
+        { handle: "example" },
+        "handle",
+    ],
+    ["v1/kick/video", "kick-video", {
+        url: "https://kick.com/example/videos/1",
+    }, "video"],
+    ["v1/rumble/search", "rumble-search", { query: "example" }, "videos"],
+    ["v1/spotify/track", "spotify-track", { id: "example" }, "name"],
+    [
+        "v1/apple-music/search",
+        "apple-music-search",
+        { query: "example" },
+        "data",
+    ],
+    ["v1/soundcloud/track", "soundcloud-track", {
+        url: "https://soundcloud.com/example/track",
+    }, "duration"],
+    ["v1/github/user/repositories", "github-user-repositories", {
+        handle: "example",
+    }, "repositories"],
+    ["v1/amazon/shop", "amazon-shop", {
+        url: "https://www.amazon.com/shop/example",
+    }, "lists"],
+    ["v1/linktree", "linktree", { url: "https://linktr.ee/example" }, "links"],
+    ["v1/find-social-profiles", "find-social-profiles", {
+        platform: "instagram",
+        handle: "example",
+    }, "profiles"],
+];
+
+Deno.test("scrapecreators: every platform settles its documented price and hides the meter", async () => {
+    for (const [path, name, queryParams, field] of PLATFORMS) {
+        const id = `scrapecreators#${path}`;
+        const result = await runEndpoint({
+            unit: await testSealedUnit(id),
+            input: { queryParams },
+            mode: "replay",
+            fixture: await fixture(name),
+        });
+        assertEquals(result.httpStatus, 200, id);
+        assertEquals(result.usage, {
+            credits: { default: path === "v1/find-social-profiles" ? 10 : 1 },
+            evidence: { CALL: 1 },
+        }, id);
+        const out = result.output as Record<string, Json>;
+        assert(out[field] !== undefined, `${id}: ${field}`);
+        assertEquals(out.credits_remaining, undefined, id);
+        assertEquals(out.credits_charged, undefined, id);
+    }
+});
+
+/** A run whose documented price depends on the input or the result. */
+async function settle(
+    path: string,
+    queryParams: Record<string, string | boolean>,
+    body: Record<string, Json>,
+) {
+    const unit = await testSealedUnit(`scrapecreators#${path}`);
+    const chain: Fixture = {
+        name: "synthetic-inline",
+        description: "SYNTHETIC inline chain.",
+        calls: [{
+            req: {
+                method: "GET",
+                url: "{{request.url}}?" + Object.entries(queryParams)
+                    .map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join("&"),
+            },
+            res: { status: 200, body: { success: true, ...body } },
+        }],
+    };
+    const result = await runEndpoint({
+        unit,
+        input: { queryParams },
+        mode: "replay",
+        fixture: chain,
+    });
+    return {
+        estimate: (await estimateEndpoint(unit, { queryParams })).credits,
+        usage: result.usage,
+    };
+}
+
+Deno.test("scrapecreators: creator emails hold 10 credits and settle 1 when none is found", async () => {
+    const query = { platform: "instagram", handle: "example" };
+    const found = await settle("v1/find-creator-emails", query, {
+        credits_charged: 10,
+        emails: [{ email: "booking@example.com", sources: [] }],
+    });
+    assertEquals(found.estimate, { default: 10 });
+    assertEquals(found.usage, {
+        credits: { default: 10 },
+        evidence: { call: 1, emails_found: 1 },
+    });
+    const none = await settle("v1/find-creator-emails", query, {
+        credits_charged: 1,
+        emails: [],
+    });
+    assertEquals(none.estimate, { default: 10 });
+    assertEquals(none.usage, {
+        credits: { default: 1 },
+        evidence: { call: 1 },
+    });
+});
+
+Deno.test("scrapecreators: Google company ads cost 25 credits with ad details, 1 without", async () => {
+    const list = await settle("v1/google/company/ads", {
+        domain: "example.com",
+    }, { credits_charged: 1, ads: [] });
+    assertEquals(list.estimate, { default: 1 });
+    assertEquals(list.usage.credits, { default: 1 });
+    const details = await settle("v1/google/company/ads", {
+        domain: "example.com",
+        get_ad_details: "true",
+    }, { credits_charged: 25, ads: [] });
+    assertEquals(details.estimate, { default: 25 });
+    assertEquals(details.usage, {
+        credits: { default: 25 },
+        evidence: { call: 1, ad_details: 1 },
+    });
+});
+
+Deno.test("scrapecreators: Truth Social media downloads cost 10 credits only when media is found", async () => {
+    const query = {
+        url: "https://truthsocial.com/@example/1",
+        download_media: true,
+    };
+    const found = await settle("v1/truthsocial/post", query, {
+        credits_charged: 10,
+        media_attachments: [{ id: "1" }],
+    });
+    assertEquals(found.estimate, { default: 10 });
+    assertEquals(found.usage, {
+        credits: { default: 10 },
+        evidence: { call: 1, download_media: 1 },
+    });
+    const none = await settle("v1/truthsocial/post", query, {
+        credits_charged: 1,
+        media_attachments: [],
+    });
+    assertEquals(none.usage, {
+        credits: { default: 1 },
+        evidence: { call: 1 },
+    });
 });
 
 Deno.test("scrapecreators: 401 and 402 errors digest message/code and bill nothing", async () => {

@@ -1,0 +1,48 @@
+{
+    "name": "synthetic-table-rows",
+    "description": "SYNTHETIC - not recorded (no key held, 2026-12-25). The documented example rows of the ETFG/FUND table.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://data.nasdaq.com/api/v3/datatables/ETFG/FUND.json?ticker=SPY&date.gte=2014-01-01&qopts.columns=date%2Cticker%2Cnav&qopts.per_page=2"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "datatable": {
+                        "data": [
+                            [
+                                "2014-01-02",
+                                "SPY",
+                                182.935913
+                            ],
+                            [
+                                "2014-01-03",
+                                "SPY",
+                                182.879181
+                            ]
+                        ],
+                        "columns": [
+                            {
+                                "name": "date",
+                                "type": "Date"
+                            },
+                            {
+                                "name": "ticker",
+                                "type": "String"
+                            },
+                            {
+                                "name": "nav",
+                                "type": "BigDecimal(36,14)"
+                            }
+                        ]
+                    },
+                    "meta": {
+                        "next_cursor_id": "abc="
+                    }
+                }
+            }
+        }
+    ]
+}

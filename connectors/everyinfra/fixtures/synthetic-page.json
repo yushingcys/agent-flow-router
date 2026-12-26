@@ -1,0 +1,68 @@
+{
+    "name": "synthetic-page",
+    "description": "SYNTHETIC EveryInfra 200, one page of a list priced per page: `results`, the paging token and a `billing` receipt without `units` (absent means 1). Shapes from the vendor's OpenAPI SocialResponse, values invented. ",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "id": "req_synthetic0001",
+                    "platform": "ebay",
+                    "action": "seller_feedback",
+                    "count": 2,
+                    "results": [
+                        {
+                            "rank": "1",
+                            "id": "fb-1",
+                            "feedback_type": "positive",
+                            "text": "Fast delivery, exactly as described",
+                            "is_automated": false,
+                            "username": "a***b",
+                            "item_id": "110000000001",
+                            "title": "Synthetic CD",
+                            "sold_price": 3.49,
+                            "currency": "GBP",
+                            "platform": "ebay"
+                        },
+                        {
+                            "rank": "2",
+                            "id": "fb-2",
+                            "feedback_type": "positive",
+                            "text": null,
+                            "is_automated": true,
+                            "username": "c***d",
+                            "item_id": "110000000002",
+                            "title": "Synthetic DVD",
+                            "sold_price": 5.0,
+                            "currency": "GBP",
+                            "platform": "ebay"
+                        }
+                    ],
+                    "next_page_token": "synthetic-token-2",
+                    "pagination": {
+                        "page": 1,
+                        "has_more": true,
+                        "stop_reason": null
+                    },
+                    "billing": {
+                        "charged": true,
+                        "credits": 48,
+                        "cny": 0.004459,
+                        "list_price_credits": 48,
+                        "charged_usd": 0.000667,
+                        "balance_after_usd": 9.5,
+                        "tier_credits": 48
+                    },
+                    "quota": {
+                        "remaining_cny": 63.5,
+                        "remaining_credits": 684000
+                    }
+                }
+            }
+        }
+    ]
+}

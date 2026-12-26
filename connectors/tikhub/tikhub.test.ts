@@ -18,7 +18,7 @@ Deno.test("tikhub: generated endpoints share one auth, one pool, and a flat USD 
     const ids = Object.keys(bundle.endpoints).filter((id) =>
         id.startsWith("tikhub#")
     );
-    assertEquals(ids.length, 900);
+    assertEquals(ids.length, 997);
     const auth = bundle.endpoints[ids[0]].auth.inject.$fn.key;
     const fromError = bundle.endpoints[ids[0]].output.fromError?.$fn.key;
     for (const id of ids) {
@@ -104,6 +104,18 @@ const CASES: [string, string, Record<string, Json>, number][] = [
     ["toutiao/app/get_user_info", "toutiao-user", {
         queryParams: { user_id: "1352838578180211" },
     }, 0.001],
+    ["instagram/v3/search_users", "instagram-v3-users", {
+        queryParams: { query: "example" },
+    }, 0.008],
+    ["threads/web/search_profiles_v2", "threads-profiles-v2", {
+        queryParams: { query: "example" },
+    }, 0.004],
+    ["bilibili/huahuo/search_upper", "bilibili-huahuo-creators", {
+        body: { nickname_or_mids: "example", page: 1 },
+    }, 0.01],
+    ["douyin/xingtu/author_tags_v1", "douyin-xingtu-tags", {
+        queryParams: { starAuthorId: "7048929565493690398" },
+    }, 0.02],
     ["telegram/web/fetch_channel_info", "telegram-channel", {
         queryParams: { channel: "durov" },
     }, 0.001],

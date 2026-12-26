@@ -1,0 +1,89 @@
+{
+    "name": "synthetic-job-done",
+    "description": "SYNTHETIC job chain from the documented Jobs section: accepted, one running poll, done with the rows cut at the size limit, the rest read at results_next as one JSON object per line.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "tool": "site",
+                    "request_id": "req_4",
+                    "took_ms": 80,
+                    "usage": {
+                        "credits": 0.6
+                    },
+                    "data": {
+                        "job_id": "j_eu-1",
+                        "poll": "/tools/jobs/j_eu-1",
+                        "status": "pending"
+                    }
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.crawl4ai.com/tools/jobs/j_eu-1?include=results"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "job_id": "j_eu-1",
+                    "status": "running",
+                    "counts": {
+                        "total": 3,
+                        "done": 1
+                    },
+                    "usage": {
+                        "cost": 0.7
+                    }
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.crawl4ai.com/tools/jobs/j_eu-1?include=results"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "job_id": "j_eu-1",
+                    "status": "done",
+                    "counts": {
+                        "total": 3,
+                        "done": 3
+                    },
+                    "usage": {
+                        "cost": 0.9
+                    },
+                    "results": [
+                        {
+                            "seq": 0,
+                            "url": "https://example.com/0",
+                            "status": 200,
+                            "title": "Page 0",
+                            "markdown": "# Page 0"
+                        }
+                    ],
+                    "results_truncated": true,
+                    "results_next": "/tools/jobs/j_eu-1/results?after=1"
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.crawl4ai.com/tools/jobs/j_eu-1/results?after=1"
+            },
+            "res": {
+                "status": 200,
+                "body": "{\"seq\": 1, \"url\": \"https://example.com/1\", \"status\": 200, \"title\": \"Page 1\", \"markdown\": \"# Page 1\"}\n{\"seq\": 2, \"url\": \"https://example.com/2\", \"status\": 200, \"title\": \"Page 2\", \"markdown\": \"# Page 2\"}\n"
+            }
+        }
+    ]
+}

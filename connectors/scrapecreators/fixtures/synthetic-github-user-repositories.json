@@ -1,0 +1,39 @@
+{
+    "name": "synthetic-github-user-repositories",
+    "description": "SYNTHETIC happy chain for scrapecreators#v1/github/user/repositories (1 credit): the documented example, scrubbed and trimmed.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.url}}?handle=example"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "success": true,
+                    "credits_remaining": 24000,
+                    "credits_charged": 1,
+                    "repositories": [
+                        {
+                            "id": 100,
+                            "node_id": "example node_id",
+                            "name": "example name",
+                            "full_name": "example full_name",
+                            "owner": {
+                                "id": 100,
+                                "login": "example login",
+                                "avatar_url": "https://example.com/avatar_url",
+                                "url": "https://example.com/url",
+                                "type": "example type"
+                            },
+                            "private": false,
+                            "url": "https://example.com/url",
+                            "description": "example description"
+                        }
+                    ],
+                    "cursor": 100
+                }
+            }
+        }
+    ]
+}

@@ -1,0 +1,35 @@
+{
+    "name": "synthetic-linkedin-ads-search",
+    "description": "SYNTHETIC happy chain for scrapecreators#v1/linkedin/ads/search (1 credit): the documented example, scrubbed and trimmed.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.url}}?company=Example"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "success": true,
+                    "credits_remaining": 24000,
+                    "credits_charged": 1,
+                    "ads": [
+                        {
+                            "id": "1234567890",
+                            "description": "example description",
+                            "headline": "example headline",
+                            "poster": "example poster",
+                            "posterTitle": null,
+                            "promotedBy": null,
+                            "targeting": {},
+                            "image": null
+                        }
+                    ],
+                    "paginationToken": "example paginationToken",
+                    "isLastPage": false,
+                    "totalAds": 100
+                }
+            }
+        }
+    ]
+}

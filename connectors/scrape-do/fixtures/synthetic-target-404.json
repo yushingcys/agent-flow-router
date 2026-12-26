@@ -1,0 +1,19 @@
+{
+    "name": "synthetic-target-404",
+    "description": "SYNTHETIC target 404: a charged fetch per the documented status table, so it settles as a successful run.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.scrape.do/?url=https%3A%2F%2Fexample.com%2Fmissing&token=test-key"
+            },
+            "res": {
+                "status": 404,
+                "headers": {
+                    "scrape.do-request-cost": "1"
+                },
+                "body": "<h1>Not Found</h1>"
+            }
+        }
+    ]
+}

@@ -1,0 +1,27 @@
+{
+    "name": "synthetic-estimate-rejected",
+    "description": "SYNTHETIC (no higgsfield key was available to record): the quote refuses the input, so nothing is submitted. Shapes from docs.higgsfield.ai (requests, billing and each model page), 2026-12-25; ids and urls are placeholders.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{estimate.url}}"
+            },
+            "res": {
+                "status": 422,
+                "body": {
+                    "detail": [
+                        {
+                            "loc": [
+                                "body",
+                                "video_url"
+                            ],
+                            "msg": "Source video must be at least 4 seconds",
+                            "type": "value_error"
+                        }
+                    ]
+                }
+            }
+        }
+    ]
+}

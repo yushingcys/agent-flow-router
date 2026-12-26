@@ -1,0 +1,53 @@
+{
+    "name": "synthetic-direct-page",
+    "description": "SYNTHETIC EveryInfra 200 of jd/shop asked for page 3 directly at limit 60: charged as pages 1 to 3, 3 + 3 + 2 blocks of 24 rows (the vendor's own worked example). Shapes from the vendor's OpenAPI SocialResponse, values invented. ",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "id": "req_synthetic0001",
+                    "platform": "jd",
+                    "action": "shop",
+                    "count": 1,
+                    "results": [
+                        {
+                            "item_id": "100386940168",
+                            "url": "https://item.jd.com/100386940168.html",
+                            "title": "Synthetic watch",
+                            "price": 2688,
+                            "currency": "CNY",
+                            "shop_id": "1000004259",
+                            "platform": "jd"
+                        }
+                    ],
+                    "next_page_token": null,
+                    "pagination": {
+                        "page": 3,
+                        "has_more": false,
+                        "stop_reason": "depth_limit"
+                    },
+                    "billing": {
+                        "charged": true,
+                        "credits": 16592,
+                        "cny": 1.541397,
+                        "list_price_credits": 16592,
+                        "charged_usd": 0.230444,
+                        "balance_after_usd": 9.5,
+                        "tier_credits": 2074,
+                        "units": 8,
+                        "rows_per_unit": 24
+                    },
+                    "quota": {
+                        "remaining_cny": 63.5,
+                        "remaining_credits": 684000
+                    }
+                }
+            }
+        }
+    ]
+}

@@ -1,0 +1,26 @@
+{
+    "name": "synthetic-animations-library",
+    "description": "SYNTHETIC (no Meshy key was available to record): one entry of the bare-array animation library. Shapes from the v2 OpenAPI and the Creative Lab pages, 2026-12-25; ids, times and urls are placeholders.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 200,
+                "body": [
+                    {
+                        "action_id": 28,
+                        "name": "Big Wave Hello",
+                        "key": "Big_Wave_Hello",
+                        "category": "DailyActions",
+                        "sub_category": "Interacting",
+                        "preview_url": "https://assets.meshy.test/redacted/wave.gif",
+                        "rig_type": "biped"
+                    }
+                ]
+            }
+        }
+    ]
+}

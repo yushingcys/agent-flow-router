@@ -1,0 +1,55 @@
+{
+    "name": "synthetic-array-targets",
+    "description": "SYNTHETIC EveryInfra 200 of a batch charged per array element, one target of three missed and not charged: `partial`, `missed`, `units: 2`. Shapes from the vendor's OpenAPI SocialResponse, values invented. ",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "id": "req_synthetic0001",
+                    "platform": "reddit",
+                    "action": "posts_batch",
+                    "count": 2,
+                    "partial": true,
+                    "missed": [
+                        "https://www.reddit.com/r/test/comments/zzz/"
+                    ],
+                    "results": [
+                        {
+                            "id": "aaa",
+                            "url": "https://www.reddit.com/r/test/comments/aaa/",
+                            "title": "First",
+                            "like_count": 3,
+                            "platform": "reddit"
+                        },
+                        {
+                            "id": "bbb",
+                            "url": "https://www.reddit.com/r/test/comments/bbb/",
+                            "title": "Second",
+                            "like_count": 5,
+                            "platform": "reddit"
+                        }
+                    ],
+                    "billing": {
+                        "charged": true,
+                        "credits": 80,
+                        "cny": 0.007432,
+                        "list_price_credits": 80,
+                        "charged_usd": 0.001111,
+                        "balance_after_usd": 9.5,
+                        "tier_credits": 40,
+                        "units": 2
+                    },
+                    "quota": {
+                        "remaining_cny": 63.5,
+                        "remaining_credits": 684000
+                    }
+                }
+            }
+        }
+    ]
+}

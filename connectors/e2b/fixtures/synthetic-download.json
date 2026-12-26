@@ -1,0 +1,43 @@
+{
+    "name": "synthetic-download",
+    "description": "SYNTHETIC download through envd's GET /files: octet-stream bytes.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "https://api.e2b.app/v2/sandboxes/sbx1/connect",
+                "body": {
+                    "timeout": 60
+                }
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "templateID": "nlhz8vlwyupq845jsdg9",
+                    "sandboxID": "sbx1",
+                    "clientID": "6532622b",
+                    "alias": "code-interpreter-v1",
+                    "envdVersion": "0.12.0",
+                    "envdAccessToken": "envd-token",
+                    "trafficAccessToken": "traffic-token",
+                    "domain": null,
+                    "cpuCount": 2,
+                    "memoryMB": 1024
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://49983-sbx1.e2b.app/files?path=out.bin"
+            },
+            "res": {
+                "status": 200,
+                "headers": {
+                    "content-type": "application/octet-stream"
+                },
+                "body": "AAEC"
+            }
+        }
+    ]
+}

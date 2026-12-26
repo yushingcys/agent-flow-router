@@ -1,0 +1,27 @@
+{
+    "name": "synthetic-create-sandbox",
+    "description": "SYNTHETIC create chain: one POST /v2/sandboxes in the documented Sandbox shape.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 201,
+                "body": {
+                    "templateID": "nlhz8vlwyupq845jsdg9",
+                    "sandboxID": "sbx1",
+                    "clientID": "6532622b",
+                    "alias": "code-interpreter-v1",
+                    "envdVersion": "0.12.0",
+                    "envdAccessToken": "envd-token",
+                    "trafficAccessToken": "traffic-token",
+                    "domain": null,
+                    "cpuCount": 2,
+                    "memoryMB": 1024
+                }
+            }
+        }
+    ]
+}

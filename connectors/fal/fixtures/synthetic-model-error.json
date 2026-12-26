@@ -1,0 +1,59 @@
+{
+    "name": "synthetic-model-error",
+    "description": "SYNTHETIC (no fal key was available to record): the request runs and the model rejects the input. The status still says COMPLETED, with error set, and the result answers with the model's own 422. Shapes from the queue API reference and each model's OpenAPI, 2026-12-25; ids and urls are placeholders. {{app.url}} is the owner and app the request routes live under.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "request_id": "764cabcf-b745-4b3e-ae38-1200304cf45b",
+                    "response_url": "https://queue.fal.test/redacted",
+                    "status_url": "https://queue.fal.test/redacted/status",
+                    "cancel_url": "https://queue.fal.test/redacted/cancel",
+                    "queue_position": 0
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{app.url}}/requests/764cabcf-b745-4b3e-ae38-1200304cf45b/status"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "status": "COMPLETED",
+                    "request_id": "764cabcf-b745-4b3e-ae38-1200304cf45b",
+                    "error": "Failed to download the file.",
+                    "error_type": "bad_request",
+                    "metrics": {}
+                }
+            }
+        },
+        {
+            "req": {
+                "method": "GET",
+                "url": "{{app.url}}/requests/764cabcf-b745-4b3e-ae38-1200304cf45b"
+            },
+            "res": {
+                "status": 422,
+                "body": {
+                    "detail": [
+                        {
+                            "loc": [
+                                "body",
+                                "image_url"
+                            ],
+                            "msg": "Failed to download the file.",
+                            "type": "file_download_error"
+                        }
+                    ]
+                }
+            }
+        }
+    ]
+}

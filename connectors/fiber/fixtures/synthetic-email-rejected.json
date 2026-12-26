@@ -1,0 +1,31 @@
+{
+    "name": "synthetic-email-rejected",
+    "description": "SYNTHETIC - from the documented response shape (api.fiber.ai/openapi.json 1.52.0, 2026-12-25): a role address with nobody behind it: free.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "output": {
+                        "data": [],
+                        "rejection": {
+                            "reason": "role_based_mailbox",
+                            "message": "Role-based mailbox"
+                        }
+                    },
+                    "chargeInfo": {
+                        "method": "free",
+                        "message": "No charge",
+                        "lowCreditAlert": null
+                    },
+                    "warnings": null,
+                    "advice": null
+                }
+            }
+        }
+    ]
+}

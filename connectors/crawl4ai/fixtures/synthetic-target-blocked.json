@@ -1,0 +1,27 @@
+{
+    "name": "synthetic-target-blocked",
+    "description": "SYNTHETIC 424 target_blocked: the site refused, the call is free.",
+    "calls": [
+        {
+            "req": {
+                "method": "POST",
+                "url": "{{request.url}}"
+            },
+            "res": {
+                "status": 424,
+                "body": {
+                    "error": "blocked",
+                    "message": "The site refused every fetch.",
+                    "tool": "scrape",
+                    "request_id": "req_3",
+                    "failure": {
+                        "reason": "target_blocked",
+                        "failed_by": "target",
+                        "message": "The site or platform refused the request.",
+                        "retry": true
+                    }
+                }
+            }
+        }
+    ]
+}
