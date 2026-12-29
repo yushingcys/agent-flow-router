@@ -100,6 +100,7 @@ const CATEGORY_ALSO: Record<string, string> = {
     "token-prices": "crypto coin bitcoin ethereum",
     "onchain-data": "crypto blockchain",
     "defi": "crypto",
+    "image-search": "photo picture",
 };
 
 const FIELDS = new WeakMap<object, Map<string, number>>();

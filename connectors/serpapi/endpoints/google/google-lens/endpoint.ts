@@ -5,11 +5,13 @@ import { zGoogleLensQuery } from "./schema/inputs.ts";
 /** GET /search?engine=google_lens */
 export default defineEndpoint({
     meta: {
-        displayName: "Identify Image Contents",
+        displayName: "Find Similar Products from a Photo",
         summary:
-            "Run Google Lens on an image URL to find visual and exact matches.",
+            "Reverse image search with Google Lens: identify what is in an " +
+            "image, find similar products, or find pages with that image.",
         description:
-            "Run Google Lens on an image URL to find visual and exact matches. Runs SerpApi's `google_lens` engine. Requires `url`, `type`.",
+            "Run Google Lens on a photo's URL to find similar products and " +
+            "pages with the exact image. Runs SerpApi's `google_lens` engine. Requires `url`, `type`.",
         docsUrl: "https://serpapi.com/google-lens-api",
         categories: ["image-search"],
     },

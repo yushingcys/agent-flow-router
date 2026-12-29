@@ -1,0 +1,31 @@
+{
+    "name": "recall-models-ok",
+    "description": "Recorded 2026-12-29, trimmed. nhtsa#recalls/models: Ford models with recalls in 2022",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.nhtsa.gov/products/vehicle/models?modelYear=2022&make=ford&issueType=r"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "count": 18,
+                    "message": "Results returned successfully",
+                    "results": [
+                        {
+                            "modelYear": "2022",
+                            "make": "FORD",
+                            "model": "BRONCO"
+                        },
+                        {
+                            "modelYear": "2022",
+                            "make": "FORD",
+                            "model": "BRONCO"
+                        }
+                    ]
+                }
+            }
+        }
+    ]
+}

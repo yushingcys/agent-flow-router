@@ -1,0 +1,20 @@
+{
+    "name": "recalls-by-vehicle-none",
+    "description": "Recorded 2026-12-29, trimmed. nhtsa#recalls/by-vehicle: a misspelled model. The vendor answers 400 with Count 0 and a success message.",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.nhtsa.gov/recalls/recallsByVehicle?make=ford&model=bronco+sprot&modelYear=2022"
+            },
+            "res": {
+                "status": 400,
+                "body": {
+                    "Count": 0,
+                    "Message": "Results returned successfully",
+                    "results": []
+                }
+            }
+        }
+    ]
+}
