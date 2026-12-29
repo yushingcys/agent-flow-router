@@ -1,0 +1,55 @@
+{
+    "name": "recalls-by-campaign-ok",
+    "description": "Recorded 2026-12-29, trimmed. nhtsa#recalls/by-campaign: the short form of 26V782000",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.nhtsa.gov/recalls/campaignNumber?campaignNumber=26V782"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "Count": 7,
+                    "Message": "Results returned successfully",
+                    "results": [
+                        {
+                            "Manufacturer": "Ford Motor Company",
+                            "NHTSACampaignNumber": "26V782000",
+                            "parkIt": false,
+                            "parkOutSide": false,
+                            "overTheAirUpdate": false,
+                            "ReportReceivedDate": "24/11/2026",
+                            "Component": "ENGINE AND ENGINE COOLING:EXHAUST SYSTEM:EMISSION CONTROL:CATALYTIC CONVERTER",
+                            "PotentialNumberofUnitsAffected": 704152,
+                            "Summary": "Ford Motor Company (Ford) is recalling certain 2020–2022 Escape and 2021-2024 Bronco Sport vehicles equipped with 1.5L engines. The catalytic converter may develop cracks and allow carbon monoxide to leak inside the vehicle cabin, especially when the vehicle sits idling.",
+                            "Consequence": "A carbon monoxide leak inside the cabin increases the risk of injury or death from carbon monoxide poisoning.",
+                            "Remedy": "The remedy is currently under development. Interim letters, notifying owners of the safety risk, were mailed December 10, 2026. Additional letters will be sent once the remedy is available, anticipated in August 2027. Owners may contact Ford customer service at 1-866-436-7332. Ford's number for this recall is 26S84. Vehicle Identification Numbers (VINs) involved in this recall became searchable on NHTSA.gov on December 2, 2026.",
+                            "Notes": null,
+                            "ModelYear": "2020",
+                            "Make": "FORD",
+                            "Model": "ESCAPE"
+                        },
+                        {
+                            "Manufacturer": "Ford Motor Company",
+                            "NHTSACampaignNumber": "26V782000",
+                            "parkIt": false,
+                            "parkOutSide": false,
+                            "overTheAirUpdate": false,
+                            "ReportReceivedDate": "24/11/2026",
+                            "Component": "ENGINE AND ENGINE COOLING:EXHAUST SYSTEM:EMISSION CONTROL:CATALYTIC CONVERTER",
+                            "PotentialNumberofUnitsAffected": 704152,
+                            "Summary": "Ford Motor Company (Ford) is recalling certain 2020–2022 Escape and 2021-2024 Bronco Sport vehicles equipped with 1.5L engines. The catalytic converter may develop cracks and allow carbon monoxide to leak inside the vehicle cabin, especially when the vehicle sits idling.",
+                            "Consequence": "A carbon monoxide leak inside the cabin increases the risk of injury or death from carbon monoxide poisoning.",
+                            "Remedy": "The remedy is currently under development. Interim letters, notifying owners of the safety risk, were mailed December 10, 2026. Additional letters will be sent once the remedy is available, anticipated in August 2027. Owners may contact Ford customer service at 1-866-436-7332. Ford's number for this recall is 26S84. Vehicle Identification Numbers (VINs) involved in this recall became searchable on NHTSA.gov on December 2, 2026.",
+                            "Notes": null,
+                            "ModelYear": "2024",
+                            "Make": "FORD",
+                            "Model": "BRONCO SPORT"
+                        }
+                    ]
+                }
+            }
+        }
+    ]
+}

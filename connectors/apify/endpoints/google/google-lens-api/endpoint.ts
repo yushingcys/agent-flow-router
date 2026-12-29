@@ -15,13 +15,13 @@ export default defineEndpoint({
     meta: {
         displayName: "Search Google Lens",
         summary:
-            "Reverse image search with Google Lens: visual matches, product " +
-            "matches with prices, or exact-match pages.",
+            "Reverse image search with Google Lens: find similar products " +
+            "from a photo, or pages with the exact image.",
         description:
             "Runs a Google Lens lookup on an image given by public URL, " +
             "upload, or base64 (up to 10 per run) and returns visual " +
-            "matches, product matches with prices and merchants, or the " +
-            "pages carrying that exact image, with optional keyword " +
+            "matches such as similar products, or the pages carrying that " +
+            "exact image, with optional keyword " +
             "narrowing and country/language targeting. One row per match.",
         docsUrl: "https://apify.com/johnvc/google-lens-api",
         categories: ["image-search"],

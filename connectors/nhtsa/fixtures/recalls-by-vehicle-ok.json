@@ -1,0 +1,53 @@
+{
+    "name": "recalls-by-vehicle-ok",
+    "description": "Recorded 2026-12-29, trimmed. nhtsa#recalls/by-vehicle: a Ford with recalls",
+    "calls": [
+        {
+            "req": {
+                "method": "GET",
+                "url": "https://api.nhtsa.gov/recalls/recallsByVehicle?make=ford&model=bronco+sport&modelYear=2022"
+            },
+            "res": {
+                "status": 200,
+                "body": {
+                    "Count": 16,
+                    "Message": "Results returned successfully",
+                    "results": [
+                        {
+                            "Manufacturer": "Ford Motor Company",
+                            "NHTSACampaignNumber": "21V625000",
+                            "parkIt": false,
+                            "parkOutSide": false,
+                            "overTheAirUpdate": false,
+                            "ReportReceivedDate": "10/08/2021",
+                            "Component": "FUEL SYSTEM, GASOLINE:DELIVERY:FUEL PUMP:CONTROL/DRIVE MODULE",
+                            "Summary": "Ford Motor Company (Ford) is recalling certain 2021 Escape, Lincoln Corsair, and 2021-2022 Bronco Sport vehicles.  The fuel delivery module may leak inside the fuel tank, causing low fuel pressure which could result in an engine stall.",
+                            "Consequence": "An engine stall increases the risk of a crash.",
+                            "Remedy": "Dealers will replace the fuel delivery module, free of charge.  Interim notification letters (remedy not available) were mailed on September 30, 2021.  Owner notification letters were mailed on December 14, 2021.  Owners may contact Ford customer service at 1-866-436-7332.  Ford's number for this recall is 21S38.",
+                            "Notes": "Owners may also contact the National Highway Traffic Safety Administration Vehicle Safety Hotline at 1-888-327-4236 (TTY 1-800-424-9153), or go to www.nhtsa.gov.",
+                            "ModelYear": "2022",
+                            "Make": "FORD",
+                            "Model": "BRONCO SPORT"
+                        },
+                        {
+                            "Manufacturer": "Ford Motor Company",
+                            "NHTSACampaignNumber": "21V922000",
+                            "parkIt": false,
+                            "parkOutSide": false,
+                            "overTheAirUpdate": false,
+                            "ReportReceivedDate": "24/11/2021",
+                            "Component": "SERVICE BRAKES, HYDRAULIC:FOUNDATION COMPONENTS:DISC:CALIPER",
+                            "Summary": "Ford Motor Company (Ford) is recalling certain 2021-2022 Bronco Sport and Escape vehicles.  The rear brake linings may have been manufactured incorrectly, which can affect braking performance.  As such, these vehicles fail to comply with the requirements of Federal Motor Vehicle Safety Standard number 135, \"Light Vehicle Brake Systems.\"",
+                            "Consequence": "During certain situations, the driver may have to apply more brake pedal force, and the distance required to stop the vehicle may be extended, increasing the risk of a crash.",
+                            "Remedy": "Dealers will replace the front brake pads, free of charge.   Owner notification letters were mailed August 17, 2022.  Owners may contact Ford customer service at 1-866-436-7332.  Ford's number for this recall is 21C31.",
+                            "Notes": "Owners may also contact the National Highway Traffic Safety Administration Vehicle Safety Hotline at 1-888-327-4236 (TTY 1-800-424-9153), or go to www.nhtsa.gov.",
+                            "ModelYear": "2022",
+                            "Make": "FORD",
+                            "Model": "BRONCO SPORT"
+                        }
+                    ]
+                }
+            }
+        }
+    ]
+}

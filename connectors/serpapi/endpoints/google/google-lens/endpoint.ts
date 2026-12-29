@@ -7,9 +7,11 @@ export default defineEndpoint({
     meta: {
         displayName: "Identify Image Contents",
         summary:
-            "Run Google Lens on an image URL to find visual and exact matches.",
+            "Reverse image search with Google Lens: find similar products " +
+            "from a photo, or pages with the exact image.",
         description:
-            "Run Google Lens on an image URL to find visual and exact matches. Runs SerpApi's `google_lens` engine. Requires `url`, `type`.",
+            "Run Google Lens on a photo's URL to find similar products and " +
+            "pages with the exact image. Runs SerpApi's `google_lens` engine. Requires `url`, `type`.",
         docsUrl: "https://serpapi.com/google-lens-api",
         categories: ["image-search"],
     },
