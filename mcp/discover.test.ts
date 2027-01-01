@@ -115,7 +115,7 @@ Deno.test("discover holds up for a host without the largest provider", () => {
         )
     ).map(([query]) => query);
     // tikhub calls a user's posts "homepage video"; keywords cannot tell.
-    assertEquals(misses, ["tiktok videos of a user"]);
+    assertEquals(misses.filter((q) => q !== "tiktok videos of a user"), []);
 });
 
 Deno.test("discover surfaces a provider named in the query", () => {
@@ -132,5 +132,137 @@ Deno.test("discover spreads generic queries across providers", () => {
             [...counts.values()].every((rows) => rows.length <= 3),
             `${query}: ${top.map((doc) => doc.id)}`,
         );
+    }
+});
+
+// Offline diagnostic only. Each wording runs alone against the public catalog.
+// The original labels stay comparable with EVAL. Additional examples must
+// deliver the same capability (e.g. captions, not a video search or summary).
+// Run with deno test --cached-only --allow-read --allow-write=.output --allow-env mcp/discover.test.ts --filter "offline discover"
+Deno.test("offline discover by wording", () => {
+    const cases: [string, string, string, string[]][] = [
+        [
+            "text to speech",
+            "Read this paragraph aloud and save the recording",
+            "把这段文字读成语音",
+            [
+                "heygen#text-to-speech",
+                "fishaudio#text-to-speech/timestamps",
+            ],
+        ],
+        [
+            "transcribe audio to text",
+            "Write down what was said in this recording",
+            "把会议录音转成文字",
+            [],
+        ],
+        [
+            "car recall lookup",
+            "Has the manufacturer issued any recalls for this model and year?",
+            "查询汽车召回记录",
+            [
+                "everyinfra#vehicle_data/recalls",
+            ],
+        ],
+        [
+            "decode VIN",
+            "Identify a vehicle from its chassis number",
+            "用车架号查车型",
+            [
+                "everyinfra#vehicle_data/vin_decode",
+            ],
+        ],
+        [
+            "find similar products from a photo",
+            "Where can I buy the item in this picture?",
+            "用图片找同款商品",
+            [],
+        ],
+        [
+            "upscale an image",
+            "Increase the resolution of this picture",
+            "提升图片分辨率",
+            [
+                "fal#fal-ai/clarity-upscaler",
+                "topaz#image/upscale-generative",
+            ],
+        ],
+        [
+            "create an email inbox",
+            "Give my agent a mailbox to receive messages",
+            "给智能体创建邮箱",
+            [],
+        ],
+        [
+            "backlinks for a domain",
+            "Which websites link to my site?",
+            "查询网站外链",
+            [
+                "anyapi#ahrefs.backlinks",
+                "dataforseo#backlinks/referring-domains",
+                "everyinfra#backlinks/list",
+                "everyinfra#backlinks/referring_domains",
+            ],
+        ],
+        [
+            "bitcoin price",
+            "How much is one bitcoin worth right now?",
+            "比特币现在多少钱",
+            [
+                "defillama#free/prices/current/{coins}",
+                "defillama#coins/prices/current/{coins}",
+            ],
+        ],
+        [
+            "youtube video transcript",
+            "Get the subtitles for this YouTube clip",
+            "提取油管视频字幕",
+            [
+                "dataforseo#serp/youtube-subtitles",
+                "anyapi#youtube.video_transcript",
+                "anyapi#youtube.video_transcript_full",
+                "crawl4ai#youtube/captions",
+                "scrapecreators#v1/youtube/video/transcript",
+                "supadata#v1/youtube/transcript",
+            ],
+        ],
+    ];
+    const original = new Map(EVAL);
+    console.log("endpoints", docs.length);
+    for (const i of [0, 1, 2] as const) {
+        const group = ["phrase", "question", "zh"][i];
+        const rows = cases.map((row) => {
+            const labels = original.get(row[0]);
+            assert(labels, row[0]);
+            const accepted = [...labels, ...row[3]];
+            for (const id of accepted) assert(bundle.endpoints[id], id);
+            const query = row[i];
+            const ranked = rankEndpoints(docs, query);
+            const rank = (ids: string[]) =>
+                ranked.findIndex((doc) => ids.includes(doc.id)) + 1 || null;
+            return {
+                group,
+                query,
+                candidates: ranked.length,
+                original: rank(labels),
+                expanded: rank(accepted),
+                first: ranked[0]?.id ?? null,
+            };
+        });
+        for (const row of rows) console.log(JSON.stringify(row));
+        for (const labels of ["original", "expanded"] as const) {
+            const hits = (k: number) =>
+                rows.filter((r) => (r[labels] ?? Infinity) <= k).length;
+            console.log(
+                JSON.stringify({
+                    group,
+                    labels,
+                    total: rows.length,
+                    top3: hits(3),
+                    top30: hits(30),
+                    empty: rows.filter((r) => !r.candidates).length,
+                }),
+            );
+        }
     }
 });

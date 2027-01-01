@@ -174,11 +174,9 @@ const TOOLS: Tool[] = [
     {
         name: "discover",
         description:
-            "Find a connector endpoint for a job your built-in tools cannot do " +
-            "or do poorly: platform data, company or people data, SEO, market " +
-            "data, media generation. For ordinary web search or reading a " +
-            "page, use your built-in tools instead. Searches this router's " +
-            "installed catalog.",
+            "Search the installed catalog by keyword (letters a-z and digits " +
+            "0-9). Returns endpoint IDs, names and summaries. Omit secrets " +
+            "and personal details. Discovery makes no provider calls.",
         inputSchema: {
             type: "object",
             properties: {
@@ -224,18 +222,11 @@ export const ROUTER_INSTRUCTIONS = [
     "platforms, company and people data, SEO, finance and crypto, legal, " +
     "media generation) with the user's own provider keys, through " +
     "discover, inspect and run.",
-    "Use your built-in tools first for ordinary web search, reading a " +
-    "public page, or general questions. Prefer a dedicated tool or MCP " +
-    "server the user already has for a service.",
-    "Use this router when built-in tools cannot do the job or do it " +
-    "poorly: platform data (TikTok, Instagram, LinkedIn, YouTube, " +
-    "Xiaohongshu...), company or people enrichment, SEO metrics, market " +
-    "data, statutes, structured or bulk results, generating images, video " +
-    "or audio, long crawls, or when a built-in fetch was blocked. Also " +
-    "when the user asks for it.",
-    "Runs bill the user's own provider accounts. Check an endpoint with " +
-    "inspect before run, keep result limits small (5 to 10), send one " +
-    "query per call, and ask the user before large or repeated runs.",
+    "discover searches the catalog with one query. A match does not " +
+    "guarantee credentials are configured. inspect shows input schemas, " +
+    "credential field names and provider usage.",
+    "Runs bill the user's own provider accounts. Check the inputs and " +
+    "usage before running and ask the user before large or repeated runs.",
 ].join("\n\n");
 
 /** Standalone BYOK host. No persistent credential store, account, or billing. */

@@ -91,7 +91,7 @@ Deno.test("standalone router discovers, inspects and executes using caller-suppl
     }
 });
 
-Deno.test("the standalone router tells the agent when to use it", async () => {
+Deno.test("standalone instructions explain access and provider charges", async () => {
     const server = createRouterServer(
         {
             endpoints: {},
@@ -105,7 +105,9 @@ Deno.test("the standalone router tells the agent when to use it", async () => {
     try {
         const text = client.getInstructions() ?? "";
         assertEquals(text, ROUTER_INSTRUCTIONS);
-        assertMatch(text, /built-in tools first for ordinary web search/);
+        assertMatch(text, /one query/);
+        assertMatch(text, /bill the user's own provider accounts/);
+        assertMatch(text, /ask the user before large or repeated runs/);
     } finally {
         await client.close();
         await server.close();
